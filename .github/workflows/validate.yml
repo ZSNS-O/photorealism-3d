@@ -54,7 +54,7 @@ jobs:
       - name: Ten-second production pilot
         if: (github.event_name == 'workflow_dispatch' && inputs.full_video) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[video-pilot]'))
         run: |
-          python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/2k/hdr --out assets/local/sky.hdr
+          python scripts/fetch_asset.py lythwood_field --choice hdri/4k/hdr --out assets/local/sky.hdr
           python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --hdri /assets/local/sky.hdr --out runs/hdri-calibration
           python scripts/image_qc.py runs/hdri-calibration --out runs/hdri-qc.json --limits starter/qc-limits.example.json --static
           exposure=$(python -c "import json; print(json.load(open('runs/hdri-calibration/calibration.json'))['exposure'])")

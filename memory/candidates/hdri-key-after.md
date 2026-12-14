@@ -9,3 +9,6 @@ Actual log excerpts:
 2026-12-14T19:33:43.9619486Z OK
 ```
 These tests use a fixture and mock the API. They establish selection/error-handling regression behavior only. The same run failed the newly enforced exposure gate on the original lighting; the separate live HDRI pilot is not yet verified. Independent review remains required.
+
+## Live integration regression
+Run [49375310006](https://github.com/ZSNS-O/photorealism-3d/actions/runs/49375310006), commit `a452c9f`, completed successfully. Logs record the `hdri/2k/hdr` selection, measured calibration, 240 actual frames, passing frame QC and 240 decoded frames. Downloaded artifact 16802525996 was independently decoded locally by the implementing assistant; the user's external review separately confirmed successful live acquisition and the corrected invalid-choice message. The HDRI key regression is resolved. A distinct authorized reviewer must explicitly promote the candidate; numeric pass does not resolve other scene defects.

@@ -13,7 +13,7 @@
   "after_evidence": [
     "memory/candidates/hdri-key-after.md"
   ],
-  "regression_check": "python -m unittest discover -s tests -p test_asset_and_sync.py -v (mocked API selection and error handling; live provider run separately required)",
+  "regression_check": "Unit tests for valid and invalid API keys, plus successful live Poly Haven download and 240-frame HDRI pilot in run 49375310006",
   "regression_result": "pass",
   "status": "candidate",
   "reviewer": ""
