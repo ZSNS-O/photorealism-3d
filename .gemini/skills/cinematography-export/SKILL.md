@@ -14,3 +14,19 @@ Define sensor/focal length, exposure, shutter, aperture, focus, camera rig and n
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+```js
+const camera = new THREE.PerspectiveCamera(45,1920/1080,.1,1000);
+camera.filmGauge=35;
+camera.setFocalLength(40);
+const fps=24, shutterAngle=180;
+const shutterSeconds=shutterAngle/360/fps;
+const sampleTime=(frame,i,n)=>frame/fps+((i+.5)/n-.5)*shutterSeconds;
+```
+Use initial 35–50 mm establishing lens, f/8 intent for depth, 24 fps and 180° shutter (1/48 s), not universal settings. PerspectiveCamera does not implement aperture exposure/DOF/motion blur; explicitly implement and verify. Keep camera trajectory eased and mechanically plausible; clamp or restore simulation for negative/out-of-order samples. Use the starter for deterministic capture.
+```sh
+python scripts/render_starter.py --seconds 10 --fps 24 --motion --out runs/shot
+python scripts/encode_starter.py runs/shot output/starter.mp4
+```
+Avoid abrupt orbit, unnecessary rack focus and fake jitter. Check output color transform, contiguous frames and duration; FFmpeg script explicitly converts sRGB screenshots to Rec.709. No motion blur is implemented by the starter; do not claim it.

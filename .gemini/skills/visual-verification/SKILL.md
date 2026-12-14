@@ -14,3 +14,10 @@ Use matched camera/lighting/time A/B, six representative frames, close-ups and p
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+```sh
+python scripts/image_qc.py runs/after --out runs/qc.json --static
+python scripts/image_qc.py runs/after --out runs/gated.json --limits starter/qc-limits.example.json --static
+```
+Use aligned reference photo/render only with matched framing/lighting and dimensions; `--reference` reports RGB MAE and PSNR, not perceptual truth. Calibrate per shot, not universal thresholds. Example static calibration start: dark fraction <.15, bright fraction <.10, grey ROI channel spread <.18, interframe luma change <.003. These are unvalidated starter limits, never a photorealism pass by themselves. Sharpness uses Laplacian variance; compare equal-resolution matched crops. Dynamic interframe differences are diagnostic, not flicker unless motion compensated. Review actual frames and motion; inspect clipping, reflection, temporal shimmer, contact and silhouettes. Technical threshold pass cannot override obvious visual defects. Report independent vs self-review.

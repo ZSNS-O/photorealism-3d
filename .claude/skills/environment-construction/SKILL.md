@@ -14,3 +14,17 @@ Research geography, DEM/CRS and historical changes. Use metric geometry, layered
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+```js
+// Terrain heights in meters; supply real DEM-derived sample(x,z) and valid grid spacing.
+const terrain = new THREE.PlaneGeometry(200,200,128,128);
+terrain.rotateX(-Math.PI/2);
+const p = terrain.attributes.position;
+for(let i=0;i<p.count;i++) p.setY(i,sample(p.getX(i),p.getZ(i)));
+p.needsUpdate=true;
+terrain.computeVertexNormals();
+const land = new THREE.Mesh(terrain,terrainMaterial);
+land.receiveShadow=true; scene.add(land);
+```
+Use asset registry for buildings, palms, ships; instanced mesh for repeated validated trees with seeded orientation/scale, e.g. .85–1.15 only if species data permits. Ground layers vary with slope, soil and shoreline; realistic erosion requires data or justified approximation. Use real metric DEM projection, vertical datum and historical caveat; no invented elevations. Avoid sphere-on-stick hero trees. Start with 1–2 m terrain sample spacing for near terrain if source supports; increase resolution only for data/shot. Check silhouette and ground contact. Floating buildings: sample ground at foundation footprint, not just origin. Visible tiling: blend material masks with stable world-space sampling. Inspect matched wide/close and motion frames.

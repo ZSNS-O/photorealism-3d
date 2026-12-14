@@ -18,3 +18,13 @@ For full video production activate `production-workflow` and use `production/wor
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+Select team or explicit solo mode (`production/solo-mode.md`); keep evidence and rights gates. Start by running:
+```sh
+python scripts/validate.py
+npm run check
+python scripts/render_starter.py --seconds 0.041667 --out runs/baseline
+python scripts/image_qc.py runs/baseline --out runs/baseline-qc.json
+```
+Install prerequisites per starter README first. Don't start expensive shots until actual one-frame smoke passes. Use reference-first construction, then 2–5 second motion pilot, then final 10-second benchmark. Record render manifest and QC; verify independent visual acceptance. Use `production/renderer-policy.md`: WebGL2 remains required, WebGPU is proposed only. Never confuse synthetic light-stage success with actual photorealistic environment.

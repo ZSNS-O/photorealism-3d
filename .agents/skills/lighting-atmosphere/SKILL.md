@@ -14,3 +14,18 @@ Calibrate neutral color and exposure first; match sun/sky/weather, HDRI and PMRE
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe (Three.js r170)
+Copy the runnable helpers in `starter/lookdev.js`:
+```js
+const renderer = makeRenderer(1920,1080,1.0);
+const env = await makeEnvironment(renderer, scene, '/assets/local/sky.hdr');
+const sun = addSun(scene);
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.bias = -0.00015;
+sun.shadow.normalBias = 0.015;
+```
+Imports: `makeRenderer, makeEnvironment, addSun` from the starter helper. Keep PMREM target alive. Start at exposure 1, environment intensity 1, sun intensity 2.5 in the calibration scale; not a measured lux prescription. Fit shadow frustum tightly around subjects. Check sun direction against HDRI; avoid double lighting from an HDRI containing the sun.
+- Stripes/acne: test small bias steps (e.g. -0.00005), then normalBias; inspect contact detachment. Do not mask with excess ambient.
+- Flat light: inspect environment assignment, material normals and roughness; validate indirect and contact shadows separately. HDRI/IBL does not compute GI occlusion. Atmospheric haze depends on distance, not a global colored overlay.
+- Test: render same camera with and without sun and review shadows. Use grey/chrome/glass spheres, HDRI and real reference; record settings and compare.
