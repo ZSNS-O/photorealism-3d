@@ -16,6 +16,17 @@ Ask your agent: “Use the photorealistic-studio skill. Audit my target repo, re
 ## Runnable calibration
 See [starter](starter/README.md) for a grey/chrome/glass sphere scene, chart, HDRI support, Playwright capture, quantitative QC and MP4 encoding. Run `npm install`, `python -m pip install -r requirements-dev.txt`, and `python -m playwright install chromium` before the starter. Run the one-frame test before a full video. No rendered sample is claimed until actual capture succeeds.
 
+Current reference scene: the 4K CC0 [Lythwood Field](https://polyhaven.com/a/lythwood_field) panorama, ground-projected with `GroundedSkybox`, with no extra sun on the overcast sky. Exposure is calibrated by bisection until the 18% grey sphere reads display luma about 0.46 (`--calibrate`). The spheres are seated in the lawn with occlusion decals and instanced grass blades. `--lens` adds depth of field, vignette, colour fringing and seeded grain. CI renders a ten-second 24 fps clip and a 1920×1080 still with `--lens` on `[video-pilot]` commits or on manual dispatch, and uploads them as `calibration-evidence`. Quality gates check clipping, grey balance, grey luma 0.38–0.55, sharpness and static flicker; a deliberately overexposed render must fail them. See [validation status](starter/validation-status.md) for what has actually been verified and the known visual limits.
+
+Quick start:
+```bash
+python scripts/fetch_asset.py lythwood_field --choice hdri/4k/hdr --out assets/local/sky.hdr
+python scripts/render_starter.py --calibrate --seconds 0.125 --hdri /assets/local/sky.hdr --out runs/cal
+python scripts/render_starter.py --lens --exposure <from runs/cal/calibration.json> --width 1920 --height 1080 --seconds 0.041667 --hdri /assets/local/sky.hdr --out runs/still
+python scripts/render_starter.py --lens --motion --seconds 10 --exposure <same> --hdri /assets/local/sky.hdr --out runs/shot
+python scripts/encode_starter.py runs/shot output/shot.mp4
+```
+
 ## Solo mode and renderer policy
 [Lightweight solo mode](production/solo-mode.md) keeps the evidence gates without unnecessary agent handoffs. [Renderer policy](production/renderer-policy.md) retains WebGL2 by default; WebGPU is a proposal only.
 
