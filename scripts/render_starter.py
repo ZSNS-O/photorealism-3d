@@ -27,6 +27,7 @@ def main():
     parser.add_argument("--hdri", default="", help="Local URL relative to repository server, e.g. /assets/local/sky.hdr")
     parser.add_argument("--variant", choices=["corrected", "overexposed"], default="corrected")
     parser.add_argument("--exposure", type=float, help="Override the initial exposure")
+    parser.add_argument("--lens", action="store_true", help="Add depth of field, vignette, lateral fringing and seeded grain")
     parser.add_argument("--calibrate", action="store_true", help="Measure the neutral grey sphere and lock exposure before capture")
     parser.add_argument("--motion", action="store_true")
     parser.add_argument("--software", action="store_true", help="Use SwiftShader for CI; not a GPU performance benchmark")
@@ -61,7 +62,7 @@ def main():
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             page.on("response", lambda resp: errors.append(f"HTTP {resp.status}: {resp.url}") if resp.status >= 400 and not resp.url.endswith("/favicon.ico") else None)
             query = urlencode({"width": args.width, "height": args.height, "variant": args.variant,
-                               "motion": int(args.motion), **({"hdri": args.hdri} if args.hdri else {}),
+                               "motion": int(args.motion), "lens": int(args.lens), **({"hdri": args.hdri} if args.hdri else {}),
                                **({"exposure": args.exposure} if args.exposure is not None else {})})
             page.goto(f"http://127.0.0.1:{server.server_port}/starter/?{query}")
             page.wait_for_function("window.studioReady === true", timeout=60000)
@@ -101,7 +102,7 @@ def main():
             browser.close()
         (args.out / "manifest.json").write_text(json.dumps({"fps": args.fps, "frame_count": count,
             "seconds": count / args.fps, "renderer": "Three.js r170 WebGL2", "frames": metadata,
-            "software": args.software, "hdri": args.hdri or None, "calibration": calibration}, indent=2))
+            "software": args.software, "hdri": args.hdri or None, "lens": args.lens, "calibration": calibration}, indent=2))
     finally:
         server.shutdown()
         server.server_close()

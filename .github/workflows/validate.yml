@@ -58,9 +58,11 @@ jobs:
           python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --hdri /assets/local/sky.hdr --out runs/hdri-calibration
           python scripts/image_qc.py runs/hdri-calibration --out runs/hdri-qc.json --limits starter/qc-limits.example.json --static
           exposure=$(python -c "import json; print(json.load(open('runs/hdri-calibration/calibration.json'))['exposure'])")
-          python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --exposure "$exposure" --hdri /assets/local/sky.hdr --out runs/shot
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --lens --exposure "$exposure" --hdri /assets/local/sky.hdr --out runs/shot
           python scripts/image_qc.py runs/shot --out runs/shot-qc.json --limits starter/qc-limits.example.json
           python scripts/encode_starter.py runs/shot output/starter.mp4
+          python scripts/render_starter.py --software --width 1920 --height 1080 --seconds 0.041667 --lens --exposure "$exposure" --hdri /assets/local/sky.hdr --out runs/still-1080p
+          python scripts/image_qc.py runs/still-1080p --out runs/still-1080p-qc.json --limits starter/qc-limits.example.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -72,6 +74,7 @@ jobs:
             runs/before-gated.json
             runs/hdri-calibration/
             runs/shot/manifest.json
+            runs/still-1080p/
             assets/local/sky.hdr.json
             output/
           if-no-files-found: warn
