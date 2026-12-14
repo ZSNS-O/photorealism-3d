@@ -35,6 +35,8 @@ def download(asset, choice, dest, max_bytes):
     if choice is None:
         print(json.dumps({key: value.get("size") for key,value in entries.items()}, indent=2))
         return
+    if choice not in entries:
+        raise ValueError(f"unknown choice {choice!r}; valid keys: {', '.join(sorted(entries))}")
     entry = entries[choice]
     url = entry["url"]
     parsed = urlparse(url)
@@ -97,4 +99,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.choice and not args.out:
         parser.error("--out required when downloading")
-    download(args.asset, args.choice, args.out, args.max_mib * 1024 * 1024)
+    try:
+        download(args.asset, args.choice, args.out, args.max_mib * 1024 * 1024)
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f"error: {exc}\n")

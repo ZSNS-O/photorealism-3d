@@ -3,5 +3,7 @@
   "bright_fraction": 0.1,
   "grey_channel_spread": 0.18,
   "max_static_flicker": 0.003,
-  "min_laplacian_variance": 0.000001
+  "min_laplacian_variance": 0.000001,
+  "min_grey_luma": 0.38,
+  "max_grey_luma": 0.55
 }

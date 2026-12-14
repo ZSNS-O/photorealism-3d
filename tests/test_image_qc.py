@@ -22,6 +22,14 @@ class QualityTests(unittest.TestCase):
         image[:,:,0] = .8
         self.assertAlmostEqual(measure(image, [2,2,5,5])["grey_channel_spread"], .3)
 
+    def test_grey_luma_gate(self):
+        limits = {"min_grey_luma": .38, "max_grey_luma": .55}
+        for level, expected_failure in ((.25, True), (.46, False), (.75, True)):
+            row = measure(np.full((20, 20, 3), level), [2, 2, 5, 5])
+            self.assertAlmostEqual(row["grey_luma"], level)
+            self.assertEqual(bool(gate({"frames": [row], "temporal": {}}, limits, False)), expected_failure)
+        self.assertTrue(gate({"frames": [{}], "temporal": {}}, limits, False))
+
     def test_reference(self):
         image = np.zeros((20,20,3))
         self.assertTrue(compare(image,image)["identical"])

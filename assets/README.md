@@ -4,7 +4,7 @@ Poly Haven assets are CC0; API terms are separate and require clear source attri
 ```bash
 python scripts/fetch_asset.py sunset_jhbcentral
 # inspect returned keys, then use an exact key (example; confirm before use)
-python scripts/fetch_asset.py sunset_jhbcentral --choice hdr/1k/hdr --out assets/local/sky.hdr
+python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/1k/hdr --out assets/local/sky.hdr
 python scripts/render_starter.py --hdri /assets/local/sky.hdr --out runs/hdri --seconds 0.041667
 ```
 For a scan choose a suitable self-contained GLB where available. Multi-file glTF and ambientCG ZIP packages require manual acquisition and license manifest; no automatic unpacking. ambientCG: https://ambientcg.com/ (CC0 assets). Always check item and rights. Preserve originals. With an explicitly installed compatible glTF Transform CLI and KTX-Software:

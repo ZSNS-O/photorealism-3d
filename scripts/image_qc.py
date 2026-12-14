@@ -33,6 +33,7 @@ def measure(rgb, roi=None):
             raise ValueError("ROI out of frame")
         means = rgb[y0:y0+h,x:x+w].mean(axis=(0,1))
         result["grey_rgb"] = means.tolist()
+        result["grey_luma"] = float(luma(means))
         result["grey_channel_spread"] = float(np.max(means)-np.min(means))
     return result
 
@@ -77,6 +78,14 @@ def gate(report, limits, static):
                     failures.append(f"frame {i}: required {key} missing")
                 elif row[key] > limits[key]:
                     failures.append(f"frame {i}: {key} exceeds {limits[key]}")
+        for key, bound in (("min_grey_luma", "min"), ("max_grey_luma", "max")):
+            if key not in limits:
+                continue
+            value = row.get("grey_luma")
+            if value is None or not np.isfinite(value):
+                failures.append(f"frame {i}: required grey_luma missing or invalid")
+            elif (bound == "min" and value < limits[key]) or (bound == "max" and value > limits[key]):
+                failures.append(f"frame {i}: grey_luma {value:.4f} violates {key} {limits[key]}")
         if "min_laplacian_variance" in limits and row["laplacian_variance"] < limits["min_laplacian_variance"]:
             failures.append(f"frame {i}: below calibrated sharpness floor")
     if static and "max_static_flicker" in limits:

@@ -21,7 +21,7 @@ List and choose a CC0 file explicitly:
 ```sh
 python scripts/fetch_asset.py sunset_jhbcentral
 # exact returned key, example only
-python scripts/fetch_asset.py sunset_jhbcentral --choice hdr/1k/hdr --out assets/local/sky.hdr
+python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/1k/hdr --out assets/local/sky.hdr
 python scripts/optimize_glb.py assets/local/scan.glb assets/local/scan-browser.glb --ktx2
 ```
 Read `assets/README.md`. A self-contained GLB can be loaded with:
