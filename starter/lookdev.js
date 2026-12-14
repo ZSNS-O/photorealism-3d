@@ -20,11 +20,11 @@ export function makeRenderer(width, height, exposure = 1) {
 export async function makeEnvironment(renderer, scene, url) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   let target;
+  let hdr = null;
   if (url) {
-    const hdr = await new RGBELoader().loadAsync(url);
+    hdr = await new RGBELoader().loadAsync(url);
     hdr.mapping = THREE.EquirectangularReflectionMapping;
     target = pmrem.fromEquirectangular(hdr);
-    hdr.dispose();
   } else {
     // Neutral synthetic light stage, NOT a real photograph or downloaded HDRI.
     const room = new RoomEnvironment();
@@ -32,14 +32,14 @@ export async function makeEnvironment(renderer, scene, url) {
     room.dispose();
   }
   scene.environment = target.texture;
-  scene.environmentIntensity = 1;
+  scene.environmentIntensity = 0.6;
   pmrem.dispose();
   // Retain target for entire scene lifetime.
-  return target;
+  return { target, hdr, dispose() { target.dispose(); hdr?.dispose(); } };
 }
 
 export function addSun(scene) {
-  const sun = new THREE.DirectionalLight(0xfff5e6, 2.5);
+  const sun = new THREE.DirectionalLight(0xfff5e6, 1.2);
   sun.position.set(-4, 7, 5);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);

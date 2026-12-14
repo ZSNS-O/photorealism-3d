@@ -32,8 +32,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Capture actual before and after frames
         run: |
-          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --variant overexposed --out runs/before
-          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --out runs/after
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --out runs/after
+          exposure=$(python -c "import json; print(json.load(open('runs/after/calibration.json'))['exposure'])")
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --exposure "$exposure" --variant overexposed --out runs/before
           python scripts/image_qc.py runs/before --out runs/before-qc.json --static
           set +e
           python scripts/image_qc.py runs/before --out runs/before-gated.json --limits starter/qc-limits.example.json --static
@@ -47,7 +48,10 @@ jobs:
         if: (github.event_name == 'workflow_dispatch' && inputs.full_video) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[video-pilot]'))
         run: |
           python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/1k/hdr --out assets/local/sky.hdr
-          python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --hdri /assets/local/sky.hdr --out runs/shot
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --hdri /assets/local/sky.hdr --out runs/hdri-calibration
+          python scripts/image_qc.py runs/hdri-calibration --out runs/hdri-qc.json --limits starter/qc-limits.example.json --static
+          exposure=$(python -c "import json; print(json.load(open('runs/hdri-calibration/calibration.json'))['exposure'])")
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --exposure "$exposure" --hdri /assets/local/sky.hdr --out runs/shot
           python scripts/image_qc.py runs/shot --out runs/shot-qc.json
           python scripts/encode_starter.py runs/shot output/starter.mp4
       - uses: actions/upload-artifact@v4
@@ -59,6 +63,7 @@ jobs:
             runs/after/
             runs/*-qc.json
             runs/before-gated.json
+            runs/hdri-calibration/
             runs/shot/manifest.json
             assets/local/sky.hdr.json
             output/
