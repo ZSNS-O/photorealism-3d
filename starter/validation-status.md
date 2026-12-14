@@ -1,0 +1,5 @@
+# Validation status at initial implementation
+- Actual local command: npm view three@0.170.0 version --fetch-retries=0 --fetch-timeout=6000; failed EAI_AGAIN resolving registry.npmjs.org. Direct Git connection also failed DNS. No local browser render, photographic HDRI download, or complete 10-second 3D video was produced.
+- Actual independent encoding fixture: two 64x64 synthetic grey PNGs encoded using the same zscale/sRGB-to-Rec.709 and libx264 command as the starter; ffprobe reported 2 decoded frames, bt709 color space and transfer. This tests that FFmpeg command on the available build only; not a Three.js or visual benchmark.
+- The CI configuration is intended to run static checks, unit tests, real-tokenizer packing, three actual WebGL2 frames per A/B variant and encode. A manual workflow run can render 240 frames. Check actual run status and artifacts; this file does not claim CI success.
+- Numerical thresholds are initial examples, not calibrated acceptance metrics. Before/after exposure is deliberately injected, not a real-world production improvement. Independent reviewer and approved lessons remain pending.

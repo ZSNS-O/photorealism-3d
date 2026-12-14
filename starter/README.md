@@ -28,3 +28,5 @@ Use --software for headless software WebGL2. Use --hdri /assets/local/sky.hdr to
 
 ## Evidence
 Use actual captures, QC reports, ffprobe and full playback review. Record software/device, source HDRI license and render settings. Never approve a lesson until an independent reviewer inspects the actual evidence. Run state may be blocked if dependencies are missing.
+
+CI: `.github/workflows/validate.yml` checks the package on pushes and PRs; the manual workflow input `full_video` runs the ten-second software-WebGL2 pilot. Download calibration-evidence from the actual successful run. See `starter/validation-status.md` for verified and blocked checks. No independent review is implied by CI success.

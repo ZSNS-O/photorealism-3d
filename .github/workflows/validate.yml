@@ -1,0 +1,57 @@
+name: Validate and render
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_video:
+        description: Render a 10-second calibration MP4 (software WebGL2)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: python scripts/validate.py
+      - run: python -m unittest discover -s tests -v
+      - run: npm run check
+      - run: python scripts/context_pack.py --skill lighting-atmosphere --task-id CI-01 --budget 6000 --require-tokenizer --output runs-context.md
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Capture actual before and after frames
+        run: |
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --variant overexposed --out runs/before
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --out runs/after
+          python scripts/image_qc.py runs/before --out runs/before-qc.json --static
+          python scripts/image_qc.py runs/after --out runs/after-qc.json --static
+          python scripts/encode_starter.py runs/after output/smoke.mp4
+      - name: Ten-second production pilot
+        if: github.event_name == 'workflow_dispatch' && inputs.full_video
+        run: |
+          python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --out runs/shot
+          python scripts/image_qc.py runs/shot --out runs/shot-qc.json
+          python scripts/encode_starter.py runs/shot output/starter.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calibration-evidence
+          path: |
+            runs/before/
+            runs/after/
+            runs/*-qc.json
+            runs/shot/manifest.json
+            output/
+          if-no-files-found: warn
+          retention-days: 7

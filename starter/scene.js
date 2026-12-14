@@ -51,7 +51,7 @@ for (let i=0; i<colors.length; i++) {
   tile.position.set((i%6-2.5)*.33,1.9-Math.floor(i/6)*.26,-.95);
   scene.add(tile);
 }
-// Separate unlit display reference, neutral RGB balance; tone mapping bypassed intentionally.
+// Separate unlit neutral reference patch; final OutputPass still applies its display transform.
 const patch = new THREE.Mesh(new THREE.PlaneGeometry(.34,.26),
   new THREE.MeshBasicMaterial({color:0x808080,toneMapped:false}));
 patch.position.set(-2.2,1.9,-.85);
