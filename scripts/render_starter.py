@@ -1,0 +1,73 @@
+"""Capture actual deterministic Three.js frames; fail if browser/render fails."""
+import argparse
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+import threading
+from urllib.parse import urlencode
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--seconds", type=float, default=10)
+    parser.add_argument("--fps", type=int, default=24)
+    parser.add_argument("--width", type=int, default=960)
+    parser.add_argument("--height", type=int, default=540)
+    parser.add_argument("--hdri", default="", help="Local URL relative to repository server, e.g. /assets/local/sky.hdr")
+    parser.add_argument("--variant", choices=["corrected", "overexposed"], default="corrected")
+    parser.add_argument("--motion", action="store_true")
+    parser.add_argument("--software", action="store_true", help="Use SwiftShader for CI; not a GPU performance benchmark")
+    args = parser.parse_args()
+    count = round(args.seconds * args.fps)
+    if count < 1 or args.fps < 1:
+        parser.error("positive frame count and FPS required")
+    if args.hdri and (not args.hdri.startswith("/") or args.hdri.startswith("//")):
+        parser.error("HDRI must be a local server path")
+    args.out.mkdir(parents=True, exist_ok=False)
+    if not (ROOT / "node_modules/three/build/three.module.js").is_file():
+        raise SystemExit("Three.js missing: run npm install from repository root")
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    metadata = []
+    errors = []
+    try:
+        with sync_playwright() as playwright:
+            flags = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] if args.software else []
+            options = {"headless": True, "args": flags}
+            if os.environ.get("CHROMIUM_PATH"):
+                options["executable_path"] = os.environ["CHROMIUM_PATH"]
+            browser = playwright.chromium.launch(**options)
+            page = browser.new_page(viewport={"width": args.width, "height": args.height}, device_scale_factor=1)
+            page.on("pageerror", lambda exc: errors.append(str(exc)))
+            page.on("response", lambda resp: errors.append(f"HTTP {resp.status}: {resp.url}") if resp.status >= 400 and not resp.url.endswith("/favicon.ico") else None)
+            query = urlencode({"width": args.width, "height": args.height, "variant": args.variant,
+                               "motion": int(args.motion), **({"hdri": args.hdri} if args.hdri else {})})
+            page.goto(f"http://127.0.0.1:{server.server_port}/starter/?{query}")
+            page.wait_for_function("window.studioReady === true", timeout=60000)
+            for i in range(count):
+                info = page.evaluate("(t) => window.renderFrame(t)", i / args.fps)
+                if errors or not info["webgl2"]:
+                    raise RuntimeError(f"WebGL2 render failed: {errors}")
+                page.locator("canvas").screenshot(path=str(args.out / f"{i:06d}.png"), timeout=60000)
+                metadata.append(info)
+            browser.close()
+        (args.out / "manifest.json").write_text(json.dumps({"fps": args.fps, "frame_count": count,
+            "seconds": count / args.fps, "renderer": "Three.js r170 WebGL2", "frames": metadata,
+            "software": args.software, "hdri": args.hdri or None}, indent=2))
+    finally:
+        server.shutdown()
+        server.server_close()
+    print(f"Captured {count} actual frames to {args.out}")
+
+
+if __name__ == "__main__":
+    main()

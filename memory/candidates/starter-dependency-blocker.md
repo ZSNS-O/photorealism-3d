@@ -1,0 +1,2 @@
+# Candidate: dependency availability before render
+Observed in the chat execution environment: npm view three@0.170.0 failed with EAI_AGAIN resolving registry.npmjs.org; direct git access could not resolve github.com. No actual 3D frame or MP4 was generated in that environment. Proposed prevention: install pinned dependencies and run the actual one-frame browser smoke test before starting a 240-frame render. A working run and independent review are still required; not approved memory.

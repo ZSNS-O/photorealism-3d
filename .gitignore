@@ -7,3 +7,6 @@ runs/
 output/
 .local/
 context-packet*.md
+node_modules/
+assets/local/
+.venv/

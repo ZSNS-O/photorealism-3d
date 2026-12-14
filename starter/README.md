@@ -1,0 +1,30 @@
+# Executable calibration starter
+
+Three.js r170 is pinned for reproducibility. This scene is a diagnostic light stage, not a demonstration of photographic realism. Grey dielectric, chrome, transmission glass, an illustrative color chart, a neutral reference patch, floor and contact shadows. By default lighting is a synthetic RoomEnvironment; use a licensed local photographic .hdr for real HDRI tests. The transmission shader is a raster approximation; transparent shadows, caustics and multi-bounce GI are not implemented.
+
+## Setup
+From root, with Python 3.10+ and Node LTS:
+```bash
+npm install
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+npm run check
+python -m unittest discover -s tests -v
+```
+Install FFmpeg separately (libx264 and zscale required for the supplied encode script). Verify with ffmpeg -filters and ffmpeg -encoders. To view: npm run serve, open http://127.0.0.1:8000/starter/.
+
+## Render, compare and encode
+```bash
+python scripts/render_starter.py --seconds 0.041667 --out runs/one
+python scripts/render_starter.py --seconds 1 --variant overexposed --out runs/before
+python scripts/render_starter.py --seconds 1 --out runs/after
+python scripts/image_qc.py runs/before --out runs/before-qc.json
+python scripts/image_qc.py runs/after --out runs/after-qc.json --static
+python scripts/render_starter.py --seconds 10 --fps 24 --motion --out runs/shot
+python scripts/image_qc.py runs/shot --out runs/shot-qc.json
+python scripts/encode_starter.py runs/shot output/starter.mp4
+```
+Use --software for headless software WebGL2. Use --hdri /assets/local/sky.hdr to load an actual HDRI downloaded with the asset script. Never silently fall back if that file fails. For an explicit numerical gate, pass --limits starter/qc-limits.example.json after calibrating limits for this scene. Sharpness depends on resolution and framing; grey balance depends on the illuminant. Inter-frame difference is only a flicker gate for stationary, unchanging imagery. The deliberate overexposure variant is a diagnostic A/B, not proof of improvement on a production scene. Reference comparison requires matched viewpoint, timing, crop and display transform; arbitrary photographs require human visual analysis.
+
+## Evidence
+Use actual captures, QC reports, ffprobe and full playback review. Record software/device, source HDRI license and render settings. Never approve a lesson until an independent reviewer inspects the actual evidence. Run state may be blocked if dependencies are missing.

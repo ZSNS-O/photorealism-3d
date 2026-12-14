@@ -1,0 +1,12 @@
+{
+  "name": "photorealism-3d-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python -m http.server 8000 --bind 127.0.0.1",
+    "check": "node --check starter/scene.js && node --check starter/lookdev.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}
