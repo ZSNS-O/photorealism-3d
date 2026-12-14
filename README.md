@@ -1,8 +1,8 @@
 # Aby Studio Skills
-Portable, reference-driven Three.js/WebGL2 cinematic production skills for Claude Code, Codex, Gemini CLI and Antigravity. Contains the full production handbook, modular standards, 17 reusable skills, learning workflow, context tooling and task templates. This is a workflow/skill kit, not an implemented renderer or multi-agent launcher.
+Portable, reference-driven Three.js/WebGL2 cinematic production skills for Claude Code, Codex, Gemini CLI and Antigravity. Contains the full production handbook, modular standards, 17 reusable skills, learning workflow, context tooling and task templates. Includes an executable calibration starter and production tooling; not a full scene-generation engine or multi-agent launcher.
 
 ## Start
-Clone this repository and open it in your agent, or copy its instruction/skill/standards/context files into an existing target repository after checking for conflicts. Do not overwrite existing AGENTS.md, CLAUDE.md or GEMINI.md; merge consciously. If used as a separate reference repo, tell the agent the target path and use read-only kit references. Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`. Python 3.10+; no external Python dependencies.
+Clone this repository and open it in your agent, or copy its instruction/skill/standards/context files into an existing target repository after checking for conflicts. Do not overwrite existing AGENTS.md, CLAUDE.md or GEMINI.md; merge consciously. If used as a separate reference repo, tell the agent the target path and use read-only kit references. Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`. Python 3.10+. Install `requirements-dev.txt` for image checks, browser capture and tokenizer.
 
 | Runtime | Instructions | Skill path |
 |---|---|---|
@@ -12,6 +12,15 @@ Clone this repository and open it in your agent, or copy its instruction/skill/s
 | Antigravity | AGENTS.md (explicit if not discovered) | .agents/skills |
 
 Ask your agent: “Use the photorealistic-studio skill. Audit my target repo, render a verified baseline, plan the next work packages, and use the learn and context-management skills at handoff.” Runtime-native invocation varies: Codex may accept `$photorealistic-studio`; Claude and Antigravity may expose `/photorealistic-studio`; Gemini supports skill activation. If discovery fails, explicitly read the SKILL.md. Antigravity has its own `/learn`; use the repository skill by path to avoid conflicts.
+
+## Runnable calibration
+See [starter](starter/README.md) for a grey/chrome/glass sphere scene, chart, HDRI support, Playwright capture, quantitative QC and MP4 encoding. Run `npm install`, `python -m pip install -r requirements-dev.txt`, and `python -m playwright install chromium` before the starter. Run the one-frame test before a full video. No rendered sample is claimed until actual capture succeeds.
+
+## Solo mode and renderer policy
+[Lightweight solo mode](production/solo-mode.md) keeps the evidence gates without unnecessary agent handoffs. [Renderer policy](production/renderer-policy.md) retains WebGL2 by default; WebGPU is a proposal only.
+
+## Assets
+Use [asset pipeline](assets/README.md) to fetch selected CC0 Poly Haven files and optimize local GLBs with installed glTF Transform and KTX tooling. Keep source files and licenses.
 
 ## End-to-end video production
 Activate `production-workflow` for a complete video, from research/animatic through rendering, optional local enhancement, audio, editing, captions and final QC. See [production DAG](production/workflow.json), [open tool registry](production/tools.json), [workflow standard](standards/modules/production-workflow.md) and [tool guide](standards/modules/open-video-tools.md). All 3D frames remain Three.js/WebGL2. Use `templates/production.json` for a per-run record. No paid services or platform upload by default. This is an agent-executed workflow specification, not an installed NLE, GPU renderer or autonomous scheduler.

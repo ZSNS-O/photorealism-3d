@@ -63,3 +63,6 @@ max_correction_rounds: 3
 ```
 
 Route trivial mechanical checks to scripts (glTF validation, license fields, hashes, frame counts, typechecks); use strong models for complex decisions, ambiguity and visual judgment. Escalate from workers to leaders on two failed approaches, cross-subsystem conflicts or high-risk decisions. No need to run all specialists for every shot.
+
+### A.4 Solo mode
+When the user selects solo mode, collapse planning and implementation roles into one agent and use one working branch. Follow `production/solo-mode.md`. Keep actual visual and technical evidence, rights checks, and human or independent acceptance when required. Self-review is not independent review; never promote one's own lessons. Team mode remains the default.
