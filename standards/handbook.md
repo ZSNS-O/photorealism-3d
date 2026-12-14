@@ -346,3 +346,57 @@ Read `AGENTS.md`, this handbook and existing architecture. Identify user goal, a
 - Official license/data pages linked in Section 4. Specific asset availability, commercial rights and API limits must be validated at acquisition time.
 
 **Verification boundary:** Official documentation, data and licensing sources were consulted for the main technology choices and source policies. This is a proposed architecture/handbook, not an audit of the actual repository or a working implementation. No model alias, exact runtime model pricing, hardware capability, path tracer compatibility, benchmark score, render time or historical scene accuracy has been tested. The user supplied the model routing labels; the Claude worker variant, initial concurrency, gate thresholds, sample settings, role split and phased implementation are design choices for review. Some linked supplemental providers were not individually inspected in this research run. Verify their current terms before acquisition. No paid services were activated, no repository was modified and no actual video was generated.
+
+## 18. Construction L — end-to-end video production workflow
+
+Use `production/workflow.json` as the dependency graph and `production/tools.json` as the local/free-first registry. Three.js + WebGL2 remains the exclusive source of final 3D imagery. Tools outside the renderer may edit, mix, encode, and optionally enhance rendered media; never substitute generated imagery for the verified scene. Preserve the immutable source frame sequence and original render settings.
+
+### Pre-production and editorial
+- Define the audience, promise, story beats, fact/fiction boundary, runtime, aspect ratio, language, FPS and delivery format. Build a claim-to-source table for documentary statements.
+- Create a shot ledger: shot ID, start/end frame, action, camera/lens, world references, asset list, lighting, sound cues, continuity constraints, intended emotional beat and acceptance criteria. Build a timed animatic with placeholder voice; confirm narration fits before high-cost rendering. Use an ordinary JSON timeline or OpenTimelineIO if supported; use Kdenlive for manual review/editing. Avoid excessive cuts, camera moves, transitions, effects or fake documentary footage.
+- Use low-resolution raster proxies for edit and camera review, then lock shots. Render representative beginning/middle/end frames and a 2–5 second motion segment including the highest-risk effects. Independent visual reviewer must see actual evidence. Fix geometry, materials, simulation and light upstream before grading or enhancing.
+
+### Production and post
+- Assign existing construction skills by the shot DAG. Lock reference, asset, world, motion, lookdev and render gates. Frame-index simulation and shutter samples; cache assets and simulation by content hash, invalidate downstream outputs when inputs change. Keep shot boundaries and consistent frame numbering; record shader versions, device, seeds and color transform.
+- Render approved shots to original lossless frames (PNG or EXR where the pipeline supports it). Record actual output transfer function, primaries and range. Never label an unverified source as Rec.709 or apply duplicate tone mapping. Compose only after confirming the output pipeline.
+- Produce separate dialogue, ambience, Foley, effects and music stems in 48 kHz WAV where practical. Prefer a recorded or rights-cleared voice; local Kokoro or Piper are optional after verifying the chosen voice/model rights and language quality. Use Audacity or FFmpeg for cleanup; whisper.cpp for captions, not factual validation. Obtain explicit rights for voice cloning and music. Use Freesound/Commons only after item-level license review.
+- Use optional enhancement only after a native-render baseline. Prefer more accurate source rendering, sampling and resolution over invented detail. Video2X/Real-ESRGAN can upscale, RIFE can interpolate; evaluate on short segments with foliage, thin rigging, reflections, smoke, moving faces and water. Never interpolate across edits. Avoid soap-opera cadence for a 24 fps cinematic master. Maintain original audio timing and frame duration. Compare at matched output resolution and playback speed; reject hallucinated details, texture flicker, geometry warping, double edges, temporal ghosting, inconsistent faces or fake historical details. If worse or unverified, bypass and record why.
+- Lock edit, review captions, maintain separate master and delivery derivatives. For SDR YouTube-style delivery, a confirmed Rec.709 output with H.264/yuv420p and AAC is a reasonable configurable default; preserve original cadence and aspect ratio. Do not silently crop vertical variants. Loudness target is project-specific; -14 LUFS integrated and -1 dBTP are suggested starting values, not platform requirements. Use measured two-pass loudness when applicable.
+- Require full decode, duration/frame-count checks, A/V sync, caption review, license manifest, technical report and independent playback review. Use VMAF/SSIM only for matched reference compression comparisons; neither proves realism. Review on a normal screen at native playback speed, and inspect hard cuts and high-motion regions. Deliver only actual files. Do not upload without authorization.
+
+### Agent roles and handoffs
+Chief orchestrator owns brief, dependencies, budget and final delivery; technical director owns reproducibility and renderer compatibility; visual director independently approves picture and motion. Assign editorial to Claude worker, local tooling and QC to Codex worker, references and independent review to Antigravity worker (use configured aliases only after resolution). Audio/rights review should not be solely the builder. Start with at most three concurrent workers and avoid parallel GPU-heavy render/enhancement jobs on one device. Use task contracts, scoped context packets and the learn skill for verified failures. Track actual cost and compute; open-source software does not eliminate hardware or electricity costs.
+
+### Evidence contract
+Use `templates/production.json` and `production/workflow.json`. Every stage records status, inputs, output paths, hashes where useful, exact tool/version/model, command, reviewer, evidence and blockers. Candidate or blocked is not passed. The agent must not invent a render, approval, transcript, license or benchmark. This is a workflow spec; the target repository must implement the renderer and any automation.
+
+## 19. Construction M — open-source video production tools
+
+Tool registry: `production/tools.json`. Official project links below are discovery references, not blanket commercial permissions. Pin versions and model hashes, inspect licenses/voice cards, verify installed binaries and required GPU support, and use only approved local packages. No automatically downloaded executables or paid APIs. A missing optional dependency means use the native fallback; a missing required dependency blocks delivery.
+
+| Tool | Production purpose | Fallback |
+|---|---|---|
+| [FFmpeg](https://ffmpeg.org/ffmpeg-filters.html) / [ffprobe](https://ffmpeg.org/ffprobe.html) | Encode, probe, filter, audio and technical QC | Block automated export if unavailable |
+| [Kdenlive](https://kdenlive.org/) / [OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | Editorial, shot interchange | JSON shot timeline + FFmpeg |
+| [Audacity](https://www.audacityteam.org/) | Audio cleanup and mixing | FFmpeg filters or manual recording |
+| [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) / [Piper](https://github.com/OHF-Voice/piper1-gpl) | Optional local TTS | Rights-cleared human narration |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Local speech captions | Script-based captions + manual alignment |
+| [Video2X](https://github.com/k4yt3x/video2x) / [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | Optional super-resolution | Native render or ordinary scaler |
+| [RIFE](https://github.com/hzwer/ECCV2022-RIFE) | Optional intermediate frames | Native output cadence |
+| [VMAF](https://github.com/Netflix/vmaf) | Compression quality regression | Visual review + decode and matched SSIM |
+| [OpenColorIO](https://opencolorio.org/) | Optional color transforms | Existing verified Three.js color pipeline |
+
+### Example reproducible commands
+Run from the target project's working directory; examples require existing inputs and a compatible FFmpeg build. Inspect `ffmpeg -version`, `ffmpeg -encoders`, and `ffmpeg -filters` first. Do not overwrite masters; `-n` refuses existing outputs.
+```sh
+ffprobe -v error -show_streams -show_format -of json master.mp4
+ffmpeg -v error -xerror -i master.mp4 -map 0:v:0 -map '0:a?' -f null -
+# Example: zero-based contiguous PNGs; already display-transformed Rec.709 source only.
+ffmpeg -n -framerate 24 -start_number 0 -i frames/%06d.png -i mix.wav -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart delivery.mp4
+# Loudness analysis only; use measured values for second pass.
+ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -
+```
+Color metadata is not a color conversion; ensure the input transform and RGB-to-YUV conversion are appropriate before tagging. Check frame and audio duration rather than using -shortest to hide mismatch. The video enhancement CLI differs by version; read installed help and record the actual invocation rather than copying an unverified command.
+
+### Release and budget defaults
+Suggested short test: 3 seconds, native 24 fps, 720p preview, one matched 1080p crop/segment, review before 1080p final. Prefer local software and no paid services; track actual render and post times and disk space. Benchmark Apple Silicon/Windows/Linux hardware independently; Vulkan/CUDA/model support is not guaranteed. License terms for code, weights, audio, assets and adapters differ. Record commercial-use basis, attribution, source URL, version/hash, and any restrictions in the asset manifest. Never use an ambiguous voice or noncommercial media for a monetized release.

@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "mode": "agent-executed DAG specification, not a multi-agent launcher",
+  "stages": [
+    {
+      "id": "brief",
+      "skill": "production-workflow",
+      "depends_on": [],
+      "owner": "orchestrator",
+      "exit": "Approved brief, target format, audience, fact claims, budget, shot list"
+    },
+    {
+      "id": "references",
+      "skill": "reference-assets",
+      "depends_on": [
+        "brief"
+      ],
+      "owner": "reference researcher",
+      "exit": "Licensed reference and asset manifest"
+    },
+    {
+      "id": "animatic",
+      "skill": "editorial-story",
+      "depends_on": [
+        "brief",
+        "references"
+      ],
+      "owner": "editorial worker",
+      "exit": "Timed narration, storyboard, shot IDs, proxy edit"
+    },
+    {
+      "id": "assets",
+      "skill": "environment-construction",
+      "depends_on": [
+        "references"
+      ],
+      "owner": "construction workers",
+      "exit": "Validated geometry/materials and licensed assets"
+    },
+    {
+      "id": "lookdev",
+      "skill": "lighting-atmosphere",
+      "depends_on": [
+        "assets",
+        "animatic"
+      ],
+      "owner": "render worker",
+      "exit": "Matched reference frames and camera/color approvals"
+    },
+    {
+      "id": "motion",
+      "skill": "physics-animation",
+      "depends_on": [
+        "lookdev"
+      ],
+      "owner": "simulation worker",
+      "exit": "Deterministic short motion test, simulation/camera state"
+    },
+    {
+      "id": "preview",
+      "skill": "visual-verification",
+      "depends_on": [
+        "motion"
+      ],
+      "owner": "independent visual director",
+      "exit": "Reviewed preview, no major defects; failed shots go to responsible worker"
+    },
+    {
+      "id": "render",
+      "skill": "webgl2-rendering",
+      "depends_on": [
+        "preview"
+      ],
+      "owner": "render worker",
+      "exit": "Original lossless frame sequence and immutable render manifest"
+    },
+    {
+      "id": "audio",
+      "skill": "audio-narration",
+      "depends_on": [
+        "animatic"
+      ],
+      "owner": "audio worker",
+      "exit": "Licensed dialogue, ambience, SFX and music stems, checked pronunciation"
+    },
+    {
+      "id": "enhance",
+      "skill": "video-enhancement",
+      "depends_on": [
+        "render"
+      ],
+      "owner": "post worker",
+      "exit": "Optional A/B test and approval or explicit bypass retaining native renders"
+    },
+    {
+      "id": "edit",
+      "skill": "editorial-story",
+      "depends_on": [
+        "enhance",
+        "audio"
+      ],
+      "owner": "editorial worker",
+      "exit": "Locked timeline, sync and color-managed master"
+    },
+    {
+      "id": "captions",
+      "skill": "audio-narration",
+      "depends_on": [
+        "edit"
+      ],
+      "owner": "audio worker",
+      "exit": "Reviewed SRT/VTT aligned to locked edit"
+    },
+    {
+      "id": "master",
+      "skill": "cinematography-export",
+      "depends_on": [
+        "edit",
+        "captions"
+      ],
+      "owner": "export worker",
+      "exit": "Preserved master, delivery encode, metadata"
+    },
+    {
+      "id": "qc",
+      "skill": "delivery-qc",
+      "depends_on": [
+        "master"
+      ],
+      "owner": "independent QA",
+      "exit": "Decoded output inspected, technical checks, rights and evidence"
+    },
+    {
+      "id": "release",
+      "skill": "production-workflow",
+      "depends_on": [
+        "qc"
+      ],
+      "owner": "orchestrator",
+      "exit": "Deliver local files; no platform upload without authorization; retrospective and learn"
+    }
+  ],
+  "blocking": "Missing evidence or dependency = blocked. Repair upstream and invalidate dependent approvals. Enhancement can be bypassed with evidence; no other gate silently skipped."
+}

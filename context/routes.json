@@ -2,7 +2,8 @@
   "photorealistic-studio": [
     "constitution",
     "orchestration",
-    "implementation"
+    "implementation",
+    "production-workflow"
   ],
   "reference-assets": [
     "references",
@@ -37,5 +38,31 @@
     "benchmarks"
   ],
   "learn": [],
-  "context-management": []
+  "context-management": [],
+  "production-workflow": [
+    "production-workflow",
+    "open-video-tools",
+    "orchestration"
+  ],
+  "open-source-video-tools": [
+    "open-video-tools",
+    "open-assets"
+  ],
+  "editorial-story": [
+    "production-workflow",
+    "cinematography"
+  ],
+  "audio-narration": [
+    "production-workflow",
+    "open-video-tools"
+  ],
+  "video-enhancement": [
+    "open-video-tools",
+    "verification"
+  ],
+  "delivery-qc": [
+    "production-workflow",
+    "open-video-tools",
+    "verification"
+  ]
 }

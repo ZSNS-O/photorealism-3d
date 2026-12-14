@@ -1,0 +1,196 @@
+{
+  "production_id": "",
+  "target": {
+    "duration_seconds": null,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "language": "",
+    "color_pipeline": "",
+    "loudness_target_lufs": -14
+  },
+  "budget": {
+    "paid_services_authorized": false,
+    "max_render_hours": null
+  },
+  "source_claims": [],
+  "shot_ledger": [],
+  "asset_manifest": "",
+  "tools": [],
+  "stages": [
+    {
+      "id": "brief",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "references",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "animatic",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "assets",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "lookdev",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "motion",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "preview",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "render",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "enhance",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "edit",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "captions",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "master",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "qc",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "release",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    }
+  ],
+  "delivery": {
+    "master": "",
+    "mp4": "",
+    "captions": "",
+    "qc_report": "",
+    "license_manifest": "",
+    "sha256": ""
+  },
+  "lessons": []
+}

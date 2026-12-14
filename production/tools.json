@@ -1,0 +1,133 @@
+{
+  "policy": "Local/free-first. No paid services, automatic installs or unapproved weight downloads. Tool source licenses, model weights, voice and media rights are separate. Check versions and capabilities before use.",
+  "tools": [
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg + ffprobe",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html",
+      "purpose": "Core encoding, probing, filters, loudness, technical QC",
+      "priority": "required for automated delivery",
+      "license_check": "Build-dependent LGPL/GPL; codec/patent considerations; check installed encoders and filters"
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "url": "https://kdenlive.org/",
+      "purpose": "Timeline editing, pacing, transitions and sound mix",
+      "priority": "optional editor",
+      "license_check": "Open-source application; project media licenses separate"
+    },
+    {
+      "id": "otio",
+      "name": "OpenTimelineIO",
+      "url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "purpose": "Editorial interchange and shot timing",
+      "priority": "optional",
+      "license_check": "Check adapter compatibility and license; not an editor or renderer"
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "url": "https://www.audacityteam.org/",
+      "purpose": "Narration cleanup, editing, audio inspection",
+      "priority": "optional",
+      "license_check": "Open-source application; plugins and recordings separate"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro-82M",
+      "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "purpose": "Local narration candidate",
+      "priority": "optional",
+      "license_check": "Model repository advertises Apache-2.0; verify selected voice, language, dependency and commercial-use rights"
+    },
+    {
+      "id": "piper",
+      "name": "Piper",
+      "url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md",
+      "purpose": "Local narration alternative",
+      "priority": "optional",
+      "license_check": "GPL software; voice licenses and commercial-use questions are separate; block unclear rights"
+    },
+    {
+      "id": "whisper",
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "purpose": "Local captions and speech transcription",
+      "priority": "optional",
+      "license_check": "Verify model, language and license; manually correct names and timings"
+    },
+    {
+      "id": "video2x",
+      "name": "Video2X",
+      "url": "https://github.com/k4yt3x/video2x",
+      "purpose": "Optional local upscaling/interpolation orchestration",
+      "priority": "optional",
+      "license_check": "AGPL project; check model licenses, device and version"
+    },
+    {
+      "id": "realesrgan",
+      "name": "Real-ESRGAN",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "purpose": "Optional super-resolution",
+      "priority": "optional",
+      "license_check": "Check selected checkpoint and dependencies; generated detail is not ground truth"
+    },
+    {
+      "id": "rife",
+      "name": "RIFE",
+      "url": "https://github.com/hzwer/ECCV2022-RIFE",
+      "purpose": "Optional motion interpolation",
+      "priority": "optional",
+      "license_check": "Check checkpoint rights; never interpolate across cuts"
+    },
+    {
+      "id": "vmaf",
+      "name": "VMAF",
+      "url": "https://github.com/Netflix/vmaf",
+      "purpose": "Compression fidelity against a matched reference master",
+      "priority": "optional",
+      "license_check": "Not a photorealism metric; matched dimensions and timing required"
+    },
+    {
+      "id": "ocio",
+      "name": "OpenColorIO",
+      "url": "https://opencolorio.org/",
+      "purpose": "Optional color pipeline and display transform",
+      "priority": "optional",
+      "license_check": "Verify configuration and supported transforms; never double tone-map"
+    },
+    {
+      "id": "freesound",
+      "name": "Freesound",
+      "url": "https://freesound.org/",
+      "purpose": "Licensed sound effects and ambience",
+      "priority": "optional asset source",
+      "license_check": "Per-file license; prefer CC0 or compatible CC BY with attribution; exclude NC for monetized use"
+    },
+    {
+      "id": "commons",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/",
+      "purpose": "Reference photos and supplementary licensed media",
+      "priority": "optional asset source",
+      "license_check": "Per-file license and attribution; historical evidence is not permission to reuse"
+    },
+    {
+      "id": "polyhaven",
+      "name": "Poly Haven",
+      "url": "https://polyhaven.com/",
+      "purpose": "PBR assets, HDRIs and models",
+      "priority": "optional asset source",
+      "license_check": "CC0 assets; API access terms separate"
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientCG",
+      "url": "https://ambientcg.com/",
+      "purpose": "PBR texture sets and materials",
+      "priority": "optional asset source",
+      "license_check": "CC0 assets; verify individual download provenance"
+    }
+  ]
+}
