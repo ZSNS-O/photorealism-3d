@@ -15,3 +15,13 @@ Load the stage DAG, create a production record and assign only relevant speciali
 
 ## Output
 Actual artifacts, commands, observed evidence, limitations, reviewer status and compact handoff; do not fabricate results.
+
+## Executable production pilot
+Run the starter's complete sequence before scheduling a large production:
+```sh
+python scripts/render_starter.py --seconds 0.041667 --out runs/one
+python scripts/render_starter.py --seconds 10 --fps 24 --motion --out runs/shot
+python scripts/image_qc.py runs/shot --out runs/shot-qc.json
+python scripts/encode_starter.py runs/shot output/starter.mp4
+```
+At 24 fps the ten-second shot must contain 240 frames. Validate one still and a short motion preview before final. This calibration pipeline does not implement full narrative/audio production. Record actual artifacts in templates/production.json, not just commands. In solo mode use production/solo-mode.md and one branch; independent status remains pending until human or distinct reviewer sees actual output. If frame capture fails, stop and fix dependencies rather than encode synthetic substitutes.

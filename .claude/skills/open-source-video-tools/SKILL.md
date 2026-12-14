@@ -14,3 +14,15 @@ Read production/tools.json. Choose minimum tools per task, check installed versi
 
 ## Output
 Actual artifacts, commands, observed evidence, limitations, reviewer status and compact handoff; do not fabricate results.
+
+## Tool setup and diagnostic recipe
+```sh
+node --version
+npm install
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+ffmpeg -version
+ffmpeg -filters
+ffmpeg -encoders
+```
+Use local FFmpeg with zscale and libx264 for the supplied starter encode. Verify Kdenlive, Video2X, voice checkpoints and other optional programs separately; do not install them by default. Prefer the native render over upscalers. Missing tool: report exact missing binary and either use permitted fallback or block. Record actual version and license; verify model weights separately. Download one selected asset through scripts/fetch_asset.py and preserve original.

@@ -15,3 +15,11 @@ Probe and fully decode the actual master and delivery; verify duration, resoluti
 
 ## Output
 Actual artifacts, commands, observed evidence, limitations, reviewer status and compact handoff; do not fabricate results.
+
+## Implementation recipe
+```sh
+ffprobe -v error -count_frames -show_streams -show_format -of json output/starter.mp4
+ffmpeg -v error -xerror -i output/starter.mp4 -f null -
+python scripts/image_qc.py runs/shot --out runs/final-qc.json
+```
+240 decoded frames at 24 fps for a 10-second benchmark; reject mismatches. Compare expected width, height, cadence, color tags, duration and audio/caption streams to locked brief. Full decode must exit zero; do not equate that to visual acceptance. Use frame diagnostics, watch cuts and high-motion sections, inspect license manifest, then mark review state. No uploader or publication by default.

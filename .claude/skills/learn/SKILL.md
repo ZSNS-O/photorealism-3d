@@ -13,3 +13,12 @@ Read `context/LEARNING.md`. Search existing lessons using `python scripts/lesson
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+```sh
+python scripts/lessons.py search shadows
+python scripts/lessons.py validate shadow-acne
+# Only a genuinely different reviewer after inspecting evidence:
+python scripts/lessons.py approve shadow-acne --reviewer reviewer-01
+```
+Use templates/lesson.json, not an invented result. Record version, cause confidence, baseline and fixed evidence, actual regression command. A missing dependency is a blocker; propose a lesson but keep it candidate until tested. Solo mode can record self-reviewed notes only, never self-approve shared memory. Avoid copying secret logs or large image arrays into context.

@@ -13,3 +13,9 @@ Read `context/CONTEXT.md`. Use `scripts/context_pack.py` with task ID, skill, bu
 
 ## Output
 Return actual artifacts or precise blockers, commands and results, evidence paths, remaining uncertainties, and a compact handoff. Do not claim unexecuted tests or uninspected visual evidence.
+
+## Implementation recipe
+```sh
+python scripts/context_pack.py --skill lighting-atmosphere --task-id LIGHT-01 --budget 6000 --require-tokenizer --query lighting --output context-packet.md
+```
+Install requirements-dev.txt and cache tiktoken o200k_base first. Counted tokens are not exact provider-specific counts; use runtime usage for cost. Without tokenizer the default mode explicitly reports heuristic fallback; --require-tokenizer fails instead. Use 2–3k tokens for small tasks, 6k for core work as starting points. Preserve mandatory brief/handoff, retrieve omitted standards on demand. Do not attach full handbook or all skill mirrors. If a budget cannot fit required context, increase explicitly or split work, never truncate silently.
