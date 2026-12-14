@@ -1,6 +1,8 @@
-# Validation status at initial implementation
-- Actual local command: npm view three@0.170.0 version --fetch-retries=0 --fetch-timeout=6000; failed EAI_AGAIN resolving registry.npmjs.org. Direct Git connection also failed DNS. No local browser render, photographic HDRI download, or complete 10-second 3D video was produced.
-- Actual independent encoding fixture: two 64x64 synthetic grey PNGs encoded using the same zscale/sRGB-to-Rec.709 and libx264 command as the starter; ffprobe reported 2 decoded frames, bt709 color space and transfer. This tests that FFmpeg command on the available build only; not a Three.js or visual benchmark.
-- The CI configuration is intended to run static checks, unit tests, real-tokenizer packing, three actual WebGL2 frames per A/B variant and encode. A manual workflow run can render 240 frames. Check actual run status and artifacts; this file does not claim CI success.
-- Numerical thresholds are initial examples, not calibrated acceptance metrics. Before/after exposure is deliberately injected, not a real-world production improvement. Independent reviewer and approved lessons remain pending.
-- Initial CI run was observed in progress, not successful yet. A one-off [video-pilot] commit also requests the full 10-second test with a photographic HDRI. The complete result must be inspected in Actions; no MP4 or approved lesson is asserted here.
+# Validation status
+
+- Initial smoke run [49372370921](https://github.com/ZSNS-O/photorealism-3d/actions/runs/49372370921) completed successfully, including browser capture and encoding. This is technical smoke evidence, not independent visual acceptance.
+- Original photographic pilot [49372509265](https://github.com/ZSNS-O/photorealism-3d/actions/runs/49372509265) failed in the ten-second step with `KeyError: 'hdr/1k/hdr'`.
+- The first correction [49373981962](https://github.com/ZSNS-O/photorealism-3d/actions/runs/49373981962) passed all 15 Python unit tests, including the new grey-luma and invalid-provider-key tests. It rejected the overexposed variant, but also failed the corrected-frame gate with the original lighting. Do not report that run as passing.
+- Commit `1db8f5b88e3b6f10839a682472eebbaf7a29365b` adds lower initial lighting, bounded measured exposure calibration, visible GroundedSkybox and a shadow-only floor. [New video pilot 49374147206](https://github.com/ZSNS-O/photorealism-3d/actions/runs/49374147206) was observed in progress. Actual calibration values, final quality result, MP4 playback inspection and sun alignment are not verified here.
+- Local npm DNS failure prevented local Three.js installation. A two-frame synthetic FFmpeg fixture was encoded and decoded successfully earlier; that is not a 3D render.
+- Lesson `polyhaven-hdri-key` is a candidate with unit regression evidence. Do not promote until a distinct reviewer checks the evidence; live acquisition still needs verification.

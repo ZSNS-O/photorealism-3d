@@ -1,0 +1,20 @@
+{
+  "id": "polyhaven-hdri-key",
+  "title": "Discover provider keys before downloading an HDRI",
+  "scope": "Poly Haven file API selection and actionable invalid-key handling",
+  "author": "chatgpt-implementation",
+  "symptom": "Pilot aborted with KeyError: 'hdr/1k/hdr'.",
+  "cause": "The caller and test fixture used hdr instead of the provider's hdri category. The downloader indexed an unvalidated choice.",
+  "cause_confidence": "verified",
+  "correction": "Use hdri/1k/hdr after inspecting the provider listing; keep fixtures consistent; reject unknown choices with the valid key list and a clean CLI error.",
+  "before_evidence": [
+    "memory/candidates/hdri-key-before.md"
+  ],
+  "after_evidence": [
+    "memory/candidates/hdri-key-after.md"
+  ],
+  "regression_check": "python -m unittest discover -s tests -p test_asset_and_sync.py -v (mocked API selection and error handling; live provider run separately required)",
+  "regression_result": "pass",
+  "status": "candidate",
+  "reviewer": ""
+}
