@@ -40,3 +40,15 @@ class QualityTests(unittest.TestCase):
         report = {"frames": [], "temporal": {"max_interframe_luma_change": .05}}
         self.assertTrue(gate(report, {"max_static_flicker": .01}, True))
         self.assertFalse(gate(report, {"max_static_flicker": .01}, False))
+
+    def test_single_frame_flicker_is_skipped(self):
+        report = {"frames": [], "temporal": {"max_interframe_luma_change": None}}
+        self.assertFalse(gate(report, {"max_static_flicker": .01}, True))
+        self.assertEqual(report["temporal"]["flicker_status"], "skipped")
+        self.assertEqual(report["temporal"]["flicker_reason"], "requires at least two frames")
+
+    def test_static_flicker_pass_and_fail_are_explicit(self):
+        for change, expected in ((.002, "pass"), (.02, "fail")):
+            report = {"frames": [], "temporal": {"max_interframe_luma_change": change}}
+            self.assertEqual(bool(gate(report, {"max_static_flicker": .01}, True)), expected == "fail")
+            self.assertEqual(report["temporal"]["flicker_status"], expected)

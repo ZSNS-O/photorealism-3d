@@ -29,7 +29,14 @@ jobs:
       - run: npm run check && node --check starter/load-assets.js
       - run: python scripts/context_pack.py --skill lighting-atmosphere --task-id CI-01 --budget 6000 --require-tokenizer --output runs-context.md
       - run: python -m playwright install --with-deps chromium
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Verify FFmpeg or install with bounded retries
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! ffmpeg -hide_banner -filters 2>&1 | grep -q ' zscale ' || ! ffmpeg -hide_banner -encoders 2>&1 | grep -q ' libx264 '; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -y ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - name: Capture actual before and after frames
         run: |
           python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --out runs/after
@@ -47,12 +54,12 @@ jobs:
       - name: Ten-second production pilot
         if: (github.event_name == 'workflow_dispatch' && inputs.full_video) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[video-pilot]'))
         run: |
-          python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/1k/hdr --out assets/local/sky.hdr
+          python scripts/fetch_asset.py sunset_jhbcentral --choice hdri/2k/hdr --out assets/local/sky.hdr
           python scripts/render_starter.py --software --width 640 --height 360 --seconds 0.125 --calibrate --hdri /assets/local/sky.hdr --out runs/hdri-calibration
           python scripts/image_qc.py runs/hdri-calibration --out runs/hdri-qc.json --limits starter/qc-limits.example.json --static
           exposure=$(python -c "import json; print(json.load(open('runs/hdri-calibration/calibration.json'))['exposure'])")
           python scripts/render_starter.py --software --width 640 --height 360 --seconds 10 --fps 24 --motion --exposure "$exposure" --hdri /assets/local/sky.hdr --out runs/shot
-          python scripts/image_qc.py runs/shot --out runs/shot-qc.json
+          python scripts/image_qc.py runs/shot --out runs/shot-qc.json --limits starter/qc-limits.example.json
           python scripts/encode_starter.py runs/shot output/starter.mp4
       - uses: actions/upload-artifact@v4
         if: always()

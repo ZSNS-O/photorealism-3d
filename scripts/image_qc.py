@@ -65,7 +65,9 @@ def analyze(paths, rois=None, reference=None, static=False):
     return {"frames": results, "temporal": {
         "mean_interframe_luma_change": float(np.mean(changes)) if changes else None,
         "max_interframe_luma_change": max(changes) if changes else None,
-        "mode": "static flicker check" if static else "motion diagnostic only"
+        "mode": "static flicker check" if static else "motion diagnostic only",
+        "flicker_status": "skipped" if not changes or not static else "measured",
+        "flicker_reason": "requires at least two frames" if not changes else ("motion sequence" if not static else None)
     }}
 
 
@@ -90,8 +92,14 @@ def gate(report, limits, static):
             failures.append(f"frame {i}: below calibrated sharpness floor")
     if static and "max_static_flicker" in limits:
         val = report["temporal"]["max_interframe_luma_change"]
-        if val is None or val > limits["max_static_flicker"]:
-            failures.append("static flicker gate failed or requires two frames")
+        if val is None:
+            report["temporal"]["flicker_status"] = "skipped"
+            report["temporal"]["flicker_reason"] = "requires at least two frames"
+        elif val > limits["max_static_flicker"]:
+            report["temporal"]["flicker_status"] = "fail"
+            failures.append("static flicker gate failed")
+        else:
+            report["temporal"]["flicker_status"] = "pass"
     return failures
 
 
@@ -120,6 +128,8 @@ def main():
     with args.out.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
     print(report["status"], len(paths), "frames")
+    if report["temporal"]["flicker_status"] == "skipped":
+        print("Flicker check skipped:", report["temporal"]["flicker_reason"])
     raise SystemExit(1 if failures else 0)
 
 

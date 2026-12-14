@@ -38,10 +38,10 @@ export async function makeEnvironment(renderer, scene, url) {
   return { target, hdr, dispose() { target.dispose(); hdr?.dispose(); } };
 }
 
-export function addSun(scene) {
-  const sun = new THREE.DirectionalLight(0xfff5e6, 1.2);
+export function addSun(scene, { intensity = 1.2 } = {}) {
+  const sun = new THREE.DirectionalLight(0xfff5e6, intensity);
   sun.position.set(-4, 7, 5);
-  sun.castShadow = true;
+  sun.castShadow = intensity > 0;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 });
   sun.shadow.camera.updateProjectionMatrix();
