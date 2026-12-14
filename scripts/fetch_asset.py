@@ -39,7 +39,7 @@ def download(asset, choice, dest, max_bytes):
     url = entry["url"]
     parsed = urlparse(url)
     suffix = Path(parsed.path).suffix.lower()
-    if parsed.scheme != "https" or not parsed.hostname or not (parsed.hostname == "polyhaven.com" or parsed.hostname.endswith(".polyhaven.com")) or suffix not in ALLOWED:
+    if parsed.scheme != "https" or not parsed.hostname or not (parsed.hostname == "polyhaven.com" or parsed.hostname.endswith(".polyhaven.com") or parsed.hostname == "dl.polyhaven.org") or suffix not in ALLOWED:
         raise ValueError("unapproved download host or file type")
     if suffix == ".gltf" or entry.get("include"):
         raise ValueError("multi-file glTF not supported; acquire referenced files manually and package to GLB")
@@ -61,7 +61,7 @@ def download(asset, choice, dest, max_bytes):
     try:
         with request(url) as response, partial.open("xb") as stream:
             final = urlparse(response.geturl())
-            if final.scheme != "https" or not final.hostname or not (final.hostname == "polyhaven.com" or final.hostname.endswith(".polyhaven.com")):
+            if final.scheme != "https" or not final.hostname or not (final.hostname == "polyhaven.com" or final.hostname.endswith(".polyhaven.com") or final.hostname == "dl.polyhaven.org"):
                 raise ValueError("download redirected outside provider")
             while chunk := response.read(1024 * 1024):
                 total += len(chunk)
