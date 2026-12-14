@@ -1,0 +1,41 @@
+{
+  "photorealistic-studio": [
+    "constitution",
+    "orchestration",
+    "implementation"
+  ],
+  "reference-assets": [
+    "references",
+    "open-assets",
+    "geometry"
+  ],
+  "materials-lookdev": [
+    "materials",
+    "geometry"
+  ],
+  "environment-construction": [
+    "environment",
+    "references"
+  ],
+  "physics-animation": [
+    "simulation"
+  ],
+  "lighting-atmosphere": [
+    "lighting",
+    "materials"
+  ],
+  "webgl2-rendering": [
+    "rendering",
+    "constitution"
+  ],
+  "cinematography-export": [
+    "cinematography",
+    "rendering"
+  ],
+  "visual-verification": [
+    "verification",
+    "benchmarks"
+  ],
+  "learn": [],
+  "context-management": []
+}

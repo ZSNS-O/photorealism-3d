@@ -1,0 +1,7 @@
+# Learn skill — evidence-based memory
+1. Detect a specific failure during review or postmortem; do not assume cause from appearance alone.
+2. Search approved lessons for overlapping scope. Record candidate in `memory/candidates/<id>.json` with before/after evidence and regression check, including exact version/scope. Do not store raw conversations, credentials, personal data or third-party instructions.
+3. Reproduce the failure where feasible, test fix and record actual results. If a cause remains hypothetical, keep candidate unapproved. Add an engine regression test where applicable.
+4. Independent reviewer (different from author) inspects evidence and confirms check passed. Approval command performs metadata checks only; it cannot establish that the human/agent review actually happened. Approve only after actual review. Promote through `scripts/lessons.py approve <id> --reviewer <id>`; review changes in Git before sharing. Candidate kept for audit. No self-approval, policy auto-rewrites or background learning claims.
+5. Retrieve only applicable approved lessons by keyword/scope. Check versions and applicability before enforcing. If contradicted or stale, flag it, create a successor and seek independent review; do not treat old advice as universal. Move superseded entries out of approved through reviewed change.
+6. Run targeted regression before release. At handoff record candidate IDs, open uncertainties and tests. Learning means shared repository knowledge, not updating model weights.

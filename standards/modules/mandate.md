@@ -1,0 +1,5 @@
+## 0. Executive mandate
+
+Reconstruct reality, simulate it, then film it. Photographic fidelity is an emergent property of geometry, optical surface response, light transport, physical behavior, camera and temporal consistency. A beautiful screenshot, high polygon count, high resolution, a cinematic LUT or an AI score is not sufficient. Every production must be reference-driven, reproducible, licensed, and visually verified. Real-world evidence outranks artistic guesses. Clearly identify reconstructed historical details, approximate physics and unavailable evidence. Do not claim that a scene is indistinguishable from reality without evidence; even a passing quality gate is not proof of that claim.
+
+This handbook separates **construction standards** (what must exist), **implementation work packages** (how agents deliver it), and **production gates** (how it is approved). The agent roster is a proposed design for the user's existing multi-runtime workflow; model labels are user-supplied aliases, not independently verified model IDs or price tiers. All numerical budgets and thresholds below are starting policies to calibrate, not measured performance.

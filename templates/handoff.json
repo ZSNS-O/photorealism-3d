@@ -1,0 +1,15 @@
+{
+  "task_id": "",
+  "status": "",
+  "summary": "",
+  "decisions": [],
+  "changed_paths": [],
+  "commands_and_actual_results": [],
+  "evidence_paths_and_hashes": [],
+  "open_defects": [],
+  "lesson_candidates": [],
+  "next_action": "",
+  "effective_model": "unknown",
+  "token_usage": "unknown",
+  "cost": "unknown"
+}

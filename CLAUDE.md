@@ -1,0 +1,2 @@
+# Claude Code entrypoint
+Read `AGENTS.md` once at task start. Use native `.claude/skills/<name>/SKILL.md` (generated adapters for the canonical `.agents/skills` library). Do not preload the handbook or all skills. Use the role assigned by the orchestration task; never self-approve your own construction. See `orchestration/models.json` for requested leader/worker preferences. `/photorealistic-studio`, `/learn`, and `/context-management` are skill names; verify discovery in your installed CLI. If `/learn` is reserved, explicitly request the repository `learn` skill by path.

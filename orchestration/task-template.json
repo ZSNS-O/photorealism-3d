@@ -1,0 +1,23 @@
+{
+  "id": "TASK-001",
+  "skill": "webgl2-rendering",
+  "owner": "worker-id",
+  "reviewer": "different-reviewer-id",
+  "dependencies": [],
+  "allowed_paths": [],
+  "input_artifacts": [],
+  "acceptance_checks": [],
+  "expected_outputs": [],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 2000,
+    "max_attempts": 3,
+    "spend_limit": "user-approved"
+  },
+  "status": "ready",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability"
+  ]
+}

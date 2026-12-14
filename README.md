@@ -1,1 +1,29 @@
-# photorealism-3d
+# Aby Studio Skills
+Portable, reference-driven Three.js/WebGL2 cinematic production skills for Claude Code, Codex, Gemini CLI and Antigravity. Contains the full production handbook, modular standards, 11 reusable skills, learning workflow, context tooling and task templates. This is a workflow/skill kit, not an implemented renderer or multi-agent launcher.
+
+## Start
+Clone this repository and open it in your agent, or copy its instruction/skill/standards/context files into an existing target repository after checking for conflicts. Do not overwrite existing AGENTS.md, CLAUDE.md or GEMINI.md; merge consciously. If used as a separate reference repo, tell the agent the target path and use read-only kit references. Run `python scripts/validate.py` and `python -m unittest discover -s tests -v`. Python 3.10+; no external Python dependencies.
+
+| Runtime | Instructions | Skill path |
+|---|---|---|
+| Codex | AGENTS.md | .agents/skills |
+| Claude Code | CLAUDE.md | .claude/skills |
+| Gemini CLI | GEMINI.md | .gemini/skills |
+| Antigravity | AGENTS.md (explicit if not discovered) | .agents/skills |
+
+Ask your agent: “Use the photorealistic-studio skill. Audit my target repo, render a verified baseline, plan the next work packages, and use the learn and context-management skills at handoff.” Runtime-native invocation varies: Codex may accept `$photorealistic-studio`; Claude and Antigravity may expose `/photorealistic-studio`; Gemini supports skill activation. If discovery fails, explicitly read the SKILL.md. Antigravity has its own `/learn`; use the repository skill by path to avoid conflicts.
+
+## Example scoped context
+`python scripts/context_pack.py --skill lighting-atmosphere --task-id LIGHT-01 --budget 6000 --query lighting --output context-packet.md`
+
+Add `--task-file brief.md --handoff previous.json` when resuming; these are mandatory packet inputs when supplied.
+
+## Learn
+Copy `templates/lesson.json` to `memory/candidates/<id>.json`; fill with actual evidence. Run `python scripts/lessons.py validate <id>`. A different reviewer confirms the regression and then runs `python scripts/lessons.py approve <id> --reviewer <reviewer-id>`. Search via `python scripts/lessons.py search lighting`. Candidate and approved files are auditable; no auto-promotion. See `context/LEARNING.md`.
+
+## Maintenance
+Edit canonical `.agents/skills`, run `python scripts/sync_skills.py`, then validate and test. `standards/handbook.md` is the original production specification; modular copies are for progressive disclosure. Update corresponding module and handbook together (validator detects drift). Role/model preferences are not verified; orchestration requires runtime integration in the target engine. No credentials or downloaded third-party assets are included.
+
+## Sources
+- [Codex skills](https://developers.openai.com/codex/skills/), [Claude Code skills](https://code.claude.com/docs/en/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/), [Antigravity skills](https://antigravity.google/docs/skills/), [Agent Skills specification](https://agentskills.io/specification).
+- Rendering, asset licensing and GIS references are in `standards/modules/sources.md` and `standards/modules/open-assets.md`.

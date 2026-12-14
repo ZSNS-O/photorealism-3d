@@ -1,0 +1,16 @@
+{
+  "id": "example-id",
+  "title": "",
+  "scope": "",
+  "author": "",
+  "symptom": "",
+  "cause": "",
+  "cause_confidence": "hypothesis",
+  "correction": "",
+  "before_evidence": [],
+  "after_evidence": [],
+  "regression_check": "",
+  "regression_result": "not-run",
+  "status": "candidate",
+  "reviewer": ""
+}

@@ -1,0 +1,21 @@
+## 8. Construction G — vehicles, ships, characters and physical simulation
+
+### G.1 Cars and vehicle scenes
+
+Obtain correct make/model/year and actual dimensions (wheelbase, track, tire size, height); use multi-angle photos or approved GLB. Separate body, wheels, steering hubs, suspension, windows, cabin, lights and articulated components. Correct panel gaps, bevels, tire sidewall/tread, glass thickness, cabin materials and paint roughness/clearcoat. Wheel angular speed follows v/r without slip (allow slip where modeled); synchronize steering, suspension travel, tire contact, braking pitch and acceleration squat. Use appropriate vehicle dynamics (raycast wheels or more detailed model); calibrate mass, COM, damping, friction, steering and speed. Road and wheel interactions produce dust, spray, tire marks and headlight response as relevant. Camera rigs: fixed roadside, tracking car, cabin, wheel-level or crane, with realistic motion; don't attach to uncontrolled orbit camera. Validate parked car on neutral HDRI turntable, close-up tire, acceleration/braking, cornering and night lighting. A physically accurate vehicle model cannot be inferred merely from appearance.
+
+### G.2 Ships and marine scenes
+
+Research class/era, dimensions, hull form, displacement, sail plan, masts, rigging, deck layout and material aging. Use actual hull shape and waterline; model ropes, canvas seams and sail curvature where visible. Couple wind field to cloth/sails/foam and water height to buoyancy, roll, pitch and heave. Wakes follow velocity and hull motion, not fixed textures. Prevent dry hull below water or floating keel. Validate at dock, calm sea, moderate waves and close-up. Use appropriate simplified hydrodynamic forces for animation; disclose when not engineering-grade. Historical rigging and ship placement are assumptions unless supported.
+
+### G.3 Humans, animals and movement
+
+Reference anatomy, joint ranges, body dimensions, skin/hair/eyes/clothing and period context. Prefer validated rigs and licensed motion clips or motion capture; retarget to target skeleton, use IK for feet/hands, preserve weight transfer, gait timing, balance and secondary motion. Add subtle blinking, breathing, facial movement and cloth/hair motion only when supported. Test full body, close-up and contact; no foot sliding, joint inversion, penetration or inconsistent faces across shots. Use lower-detail crowds with seeded variation and convincing movement. Do not use identifying likeness without appropriate rights.
+
+### G.4 Physical simulation core
+
+Use a fixed physics tick (e.g. 1/120 s as initial benchmark, not a universal requirement) and sample interpolated deterministic state by exact timeline time. Use [Rapier](https://rapier.rs/) JS/WASM for suitable rigid-body collision, constraints and dynamics. Separate collision mesh from render mesh. Set realistic units, mass, inertia, friction, damping, restitution, buoyancy and wind. Control seeds and cache state to support out-of-order frame rendering. Validate against analytic cases (free fall, pendulum, wheel roll) and scene-specific motion references. Cloth, soft bodies, fracture, fluids and smoke need separate methods; do not imply Rapier supplies all of them. Use GPU ping-pong textures via Three.js `GPUComputationRenderer` or custom GLSL for appropriate simulation fields.
+
+### G.5 Fluid and disaster systems
+
+Gerstner or FFT represents ordinary waves; shallow-water solver with bathymetry represents long-wave coastal inundation; breaking/overturning waves require particle/hybrid geometry treatment rather than heightfields alone. Maintain water mass and plausible flow velocity to the extent of chosen solver. Advect foam from turbulence/curvature and breaking regions; shoreline swash, spray and floating-object coupling must follow flow. Tsunamis can appear as rapidly rising water/surges; do not assume a giant uniform breaking wall. For smoke/fire/ash, use 3D density, advection, buoyancy, turbulence, light extinction, emission and scattering approximations with temporal consistency. Use ray-marched volumes where needed, never obvious flat sprites for hero volumes. Distinguish artistic visual simulation from scientifically validated hazard simulation. See [NOAA tsunami education](https://www.noaa.gov/jetstream/tsunamis).

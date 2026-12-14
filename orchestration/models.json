@@ -1,0 +1,38 @@
+{
+  "status": "requested aliases; not verified model IDs or pricing",
+  "leaders": {
+    "orchestrator": {
+      "runtime": "claude",
+      "alias": "Opus 5.5",
+      "effort": "medium"
+    },
+    "technical_director": {
+      "runtime": "codex",
+      "alias": "Astra 6.3",
+      "effort": "high"
+    },
+    "visual_director": {
+      "runtime": "antigravity",
+      "alias": "Neon",
+      "effort": "high"
+    }
+  },
+  "workers": {
+    "claude": {
+      "alias": "Sonnet 5.5",
+      "effort": "high",
+      "note": "proposed variant"
+    },
+    "codex": {
+      "alias": "Sol 6.2",
+      "effort": "high"
+    },
+    "antigravity": {
+      "alias": "Hydron",
+      "effort": "high"
+    }
+  },
+  "concurrency_default": 3,
+  "fallback": "blocked until authorized; resolve installed IDs and capability first",
+  "runtime_adapters": "not implemented by this kit"
+}
