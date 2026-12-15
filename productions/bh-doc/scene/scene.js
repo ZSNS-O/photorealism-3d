@@ -53,7 +53,7 @@ window.renderFrame = (frame) => {
   const t = frame / FPS;
   const c = frameAt(frame);
   const f = norm(c.fwd);
-  let right = norm(cross(f, [0, 1, 0]));
+  let right = norm(cross(f, c.up || [0, 1, 0]));
   let up = cross(right, f);
   const cr = Math.cos(c.roll), sr = Math.sin(c.roll);
   const r2 = right.map((x, i) => x * cr + up[i] * sr), u2 = up.map((x, i) => x * cr - right[i] * sr);

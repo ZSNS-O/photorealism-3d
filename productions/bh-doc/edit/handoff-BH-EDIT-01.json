@@ -1,6 +1,6 @@
 {
  "task_id": "BH-EDIT-01",
- "status": "correction round 1 applied (D1 crossing, D2 probe); awaiting independent re-review; D3/D4 pending round 2",
+ "status": "correction round 2 applied (N1 ring in frame, D3 S11/S12 cut); awaiting independent re-review; D4 and minors untouched",
  "summary": "17-shot frame-accurate ledger (0..1440, 24 fps, 2.0-5.25 s shots), 10 narration lines from claims.json safe wording timed with real Kokoro am_michael durations (51.67 s of speech, last line ends 58.39 s), scene timeline driven by the ledger, 1440 proxy frames at 480x270, review/animatic.mp4 (voice + burned captions), contact sheet and measured report.",
  "decisions": [
   "narration condensed (speed 1.25) because full safe wording is about 75 s of speech; omitted details (C3 'about a fifth', C4 'underside', C5 'moving away dimmer' + 'Doppler beaming', C8 'as you near the horizon') are on screen instead; see narration.json wording_changes",
@@ -28,7 +28,8 @@
   "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 960 --end 1440 --width 480 --height 270 --fps 24",
   "python3 productions/bh-doc/edit/build_animatic.py   (captions.ass, animatic.srt, voice-placeholder.wav, animatic.mp4 libx264 crf20 yuv420p + aac 128k 48 kHz, contact sheet)",
   "ffprobe -count_frames ... review/animatic.mp4 ; ffmpeg -v error -i review/animatic.mp4 -f null -",
-  "python3 productions/bh-doc/edit/measure_animatic.py"
+  "python3 productions/bh-doc/edit/measure_animatic.py",
+  "round 2: python3 productions/bh-doc/edit/make_ledger.py; node productions/bh-doc/render.cjs (three ranges 0-480, 480-960, 960-1440); python3 productions/bh-doc/edit/build_animatic.py; python3 productions/bh-doc/edit/measure_animatic.py (PASS 0 failures); python3 productions/bh-doc/edit/round2_fix_report.py -> edit/round2-fix-report.json"
  ],
  "evidence_paths_and_hashes": [
   {

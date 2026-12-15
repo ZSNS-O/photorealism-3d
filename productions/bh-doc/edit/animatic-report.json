@@ -27,6 +27,26 @@
   ],
   "hero_assets_all_in_assets_json": true
  },
+ "sentence_boundary_check": {
+  "line": "L07",
+  "sentence_gap_abs_s": [
+   39.31,
+   39.86
+  ],
+  "S11_S12_cut_frame": 950,
+  "cut_s": 39.583,
+  "cut_inside_gap": true,
+  "silent_runs_in_wav_s_over_0.15": [
+   [
+    1.96,
+    2.29
+   ],
+   [
+    4.56,
+    5.11
+   ]
+  ]
+ },
  "narration": {
   "voice": "am_michael",
   "engine": "Kokoro (kokoro-onnx, local, Apache-2.0 model)",
@@ -358,11 +378,11 @@
   ],
   "node": "v22.23.5",
   "all_480x270": true,
-  "frames_sha256_of_per_frame_sha256": "fe7b1e180f7b8c20f843ca18bdd716214ab0c0c1d98216c31aeaaa4e7deb4b86",
+  "frames_sha256_of_per_frame_sha256": "f8879aa0e08c347365029ffaf60f670e3a3eee978c04f6f1bcf9a79df701966f",
   "all_webgl2": true,
   "shot_id_matches_ledger_every_frame": true,
-  "max_ms_per_frame": 1086,
-  "mean_ms_per_frame": 171.0,
+  "max_ms_per_frame": 1129,
+  "mean_ms_per_frame": 168.4,
   "near_black_frames_mean_luma_lt_1_of_255": [
    [
     0,
@@ -393,19 +413,14 @@
     "690": 30.19,
     "744": 54.51,
     "828": 65.64,
-    "912": 72.4,
-    "1014": 72.34,
+    "950": 72.25,
+    "1014": 72.3,
     "1104": 47.79,
-    "1170": 12.98,
-    "1254": 21.45,
-    "1332": 1.6
+    "1170": 2.58,
+    "1254": 26.79,
+    "1332": 1.79
    },
    "largest_non_cut_frame_diffs": [
-    {
-     "frame": 1198,
-     "shot": "S15-interior",
-     "diff": 31.61
-    },
     {
      "frame": 1148,
      "shot": "S14-dive",
@@ -430,20 +445,41 @@
      "frame": 1146,
      "shot": "S14-dive",
      "diff": 21.12
+    },
+    {
+     "frame": 1155,
+     "shot": "S14-dive",
+     "diff": 20.47
     }
    ],
-   "median_non_cut_diff": 3.784
+   "median_non_cut_diff": 3.439
+  },
+  "ring_in_frame": {
+   "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
+   "frames_out_of_frame_1150_1332": 2,
+   "limit_frames": 9,
+   "ranges": [
+    [
+     1331,
+     1332
+    ]
+   ]
+  },
+  "max_frame_diff_S15_S16_excluding_cuts": {
+   "value": 5.26,
+   "frame": 1321,
+   "limit": 20
   },
   "luma_step_inside_S14_S15": {
    "max_abs_step_mean_luma_of_255": 8.14,
-   "step_at_S14_S15_cut_1169_to_1170": -1.93,
+   "step_at_S14_S15_cut_1169_to_1170": -0.2,
    "limit": 12
   }
  },
  "encoded": {
   "file": "review/animatic.mp4",
-  "bytes": 10324946,
-  "sha256": "1ffccd43fc9432ea855c984236e7ac0e6791b959acc4f96394cf8725d7ec81b3",
+  "bytes": 9954255,
+  "sha256": "e142af5e45af0c51d0bcbd62605dfbbce69e6a093c1257e3dae21174bd26a7b0",
   "container_duration_s": 60.0,
   "video": {
    "codec_name": "h264",
@@ -496,7 +532,7 @@
    }
   }
  },
- "ledger_sha256": "1e4da173315354c97ffe85795dfc8e8d1dae1ab634fb97e48a572d4a1097d8a5",
+ "ledger_sha256": "243124ad3da13fa8fe5ea41da7019e4799c93aac244eee1e832b102dcd0e5ee3",
  "narration_sha256": "0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9",
  "versions": {
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
@@ -513,7 +549,7 @@
    "soundfile": "0.14.0",
    "numpy": "2.5.5"
   },
-  "git_head_at_measure": "7e0e0809e308eb07d6516276d7a240d7bf87ca9d",
+  "git_head_at_measure": "c9235f3a1c18e253bbe7b139861934bda7442553",
   "libass_in_ffmpeg": "subtitles filter present"
  },
  "commands": [

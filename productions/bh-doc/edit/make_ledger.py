@@ -75,14 +75,14 @@ shot(id="S10-flyby",start=744,end=828,chapter="03 Anatomy",beat="4 Anatomy",size
  sound=["rushing air-like noise, panned; doppler-like pitch swoop"],lines=["L06"],claims=["C6"],
  cont="Camera moves with the disk's rotation direction; disk time-compressed (illustrative).",
  acc="No more than one camera move in the shot; card does not state 0.5c as the speed of all gas.")
-shot(id="S11-small-bh",start=828,end=912,chapter="04 Size decides your fate",beat="5 Size decides your fate",size="medium",
+shot(id="S11-small-bh",start=828,end=950,chapter="04 Size decides your fate",beat="5 Size decides your fate",size="medium",
  action="A small, stellar-mass black hole (disk hidden): a glowing probe falls toward it and is stretched into a thread.",
  pos="15 rs, elevation 10 deg, azimuth 0.8 rad (static)",move="locked-off camera; probe falls radially (tidal stretch factor 1+160/r^3, capped at 40)",fov=[34,30],
  heroes=["black-hole","probe"],gfx=["chapter card 04 Size decides your fate","card 'A small, stellar-mass black hole: tides stretch you like spaghetti'","probe label 'You (a probe)' then 'Spaghettification'","tag ILLUSTRATIVE - TIDES SCALE AS 1/r^3"],
  sound=["tension drone; stretching creak that rises in pitch"],lines=["L07"],claims=["C7"],
  cont="Probe falls screen-right to left toward the hole; keep that direction in S12.",
  acc="Stretch is clearly visible before the probe reaches the shadow; no mass number shown (C7 do_not_say).")
-shot(id="S12-giant-bh",start=912,end=1014,chapter="04 Size decides your fate",beat="5 Size decides your fate",size="medium close",
+shot(id="S12-giant-bh",start=950,end=1014,chapter="04 Size decides your fate",beat="5 Size decides your fate",size="medium close",
  action="A giant black hole (full disk): the same probe falls past the shadow edge and stays round.",
  pos="9 rs, elevation 16 deg, azimuth 0.9 rad (static)",move="locked-off camera tracking the probe slowly (target drifts 2.4 to 1.2 rs)",fov=[44,38],
  heroes=["black-hole","accretion-disk","probe"],gfx=["card 'A giant black hole: you cross the horizon intact'","probe label 'You (a probe)'","tag ILLUSTRATIVE - PROBE STANDS IN FOR A PERSON"],
@@ -125,6 +125,8 @@ shot(id="S17-end",start=1332,end=1440,chapter="06 The fall",beat="8 Inside and t
  cont="Fully black background; disclosure text is the last on-screen content and holds at least 2 s.",
  acc="Disclosure panel complete, readable and above the caption band; holds to the last frame.")
 
+REV={"S11-small-bh":{"round":2,"defect":"D3","old":{"start":828,"end_exclusive":912},"new":{"start":828,"end_exclusive":950},"reason":"cut moved to the sentence boundary of line L07: sentence 1 ('...tides stretch you like spaghetti before the horizon.') is audible until 39.31 s, sentence 2 ('At a giant one, you cross it intact.') starts 39.86 s; the silence between them (measured in animatic/L07.wav, RMS < 1 % FS) is 39.31-39.86 s; new cut frame 950 = 39.583 s is inside it (old cut 912 = 38.0 s was 1.3 s before the end of the spaghetti sentence)"},
+     "S12-giant-bh":{"round":2,"defect":"D3","old":{"start":912,"end_exclusive":1014},"new":{"start":950,"end_exclusive":1014},"reason":"see S11-small-bh revision; S12 end unchanged"}}
 shots=[]
 prev=0
 for s in S:
@@ -135,7 +137,7 @@ for s in S:
       "duration_s":round((s["end"]-s["start"])/FPS,3),"chapter":s["chapter"],"beat":s["beat"],"shot_size":s["size"],"action":s["action"],
       "camera":{"position":s["pos"],"move":s["move"],"fov_deg":s["fov"],"fov_note":"vertical FOV, interpolated with smoothstep across the shot","focal_length_mm_full_frame_equiv":[round(fm(f0),1),round(fm(f1),1)]},
       "heroes":s["heroes"],"graphics":s["gfx"],"sound_cues":s["sound"],"narration_lines":s["lines"],"claims":s["claims"],
-      "continuity":s["cont"],"acceptance":s["acc"]})
+      "continuity":s["cont"],"acceptance":s["acc"],**({"revision":REV[s["id"]]} if s["id"] in REV else {})})
 assert prev==1440
 led={"production_id":"bh-doc","task_id":"BH-EDIT-01","status":"animatic draft - NOT locked; lock requires independent review",
  "fps":24,"total_frames":1440,"duration_s":60.0,"aspect":"16:9","proxy_resolution":[480,270],"final_resolution":[1920,1080],

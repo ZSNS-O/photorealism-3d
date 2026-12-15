@@ -1,0 +1,915 @@
+{
+ "task_id": "BH-EDIT-01",
+ "round": 2,
+ "fixes": [
+  "N1 interior window/ring out of frame + whip",
+  "D3 S11/S12 cut vs voice"
+ ],
+ "d4_or_other_minors_touched": false,
+ "narration_json_changed": false,
+ "n1": {
+  "real_cause": [
+   "(a) camera turn law of round 1 (fixed 3 s smoothstep of the gaze from the hole to ~0.06 pi from the outward direction) swung the gaze past the window ring while the ring (0.86 W, W from 3.3 rad, shrinking slowly) was still wide, so the ring left the field of view for the middle of S15/S16",
+   "(b) the f1198 'whip' (frame diff 31.6) was NOT camera speed: the gaze passed through the zenith and the basis right = fwd x worldUp flipped sign for one frame. This also existed in rounds 0-1."
+  ],
+  "change": [
+   "camera.js egoAt(t, d, halfFov): after the crossing the gaze angle from the outward direction tracks the ring: thetaG = max(0.5 ring, ring - 0.55 halfFov), blended in over 0.8 s; old fixed turn removed; windowRing(p) = 0.86 * 3.3 * (1 - p^0.75) mirrors shaders.js",
+   "camera.js returns an up reference rotated with the view; scene.js builds right = fwd x up (was fwd x worldUp); doc.js passes it through. Identical to before until the crossing.",
+   "doc.js ego(): passes half-FOV (ledger lens interpolation) to egoAt"
+  ],
+  "criterion": "bright fraction = share of pixels with luma > 50 outside HUD/card/banner/caption zones; < 0.3 % = out of frame (edit/ring_metric.py)",
+  "frames_out_of_frame_before": {
+   "count": 49,
+   "ranges": [
+    [
+     1208,
+     1232
+    ],
+    [
+     1254,
+     1272
+    ],
+    [
+     1328,
+     1332
+    ]
+   ]
+  },
+  "frames_out_of_frame_after": {
+   "count": 2,
+   "ranges": [
+    [
+     1331,
+     1332
+    ]
+   ],
+   "note": "after: only the last frames before the singularity, where the window has collapsed to a point (natural end of the shrink); S15 and S16 interior otherwise 0 frames out of frame"
+  },
+  "ring_bright_fraction_per_frame_before": {
+   "1150": 0.20234,
+   "1151": 0.22734,
+   "1152": 0.24126,
+   "1153": 0.25773,
+   "1154": 0.27185,
+   "1155": 0.27547,
+   "1156": 0.2779,
+   "1157": 0.28924,
+   "1158": 0.29173,
+   "1159": 0.29526,
+   "1160": 0.30152,
+   "1161": 0.30571,
+   "1162": 0.30974,
+   "1163": 0.3143,
+   "1164": 0.3212,
+   "1165": 0.34081,
+   "1166": 0.34931,
+   "1167": 0.35201,
+   "1168": 0.35682,
+   "1169": 0.35661,
+   "1170": 0.35348,
+   "1171": 0.34599,
+   "1172": 0.33073,
+   "1173": 0.31114,
+   "1174": 0.29028,
+   "1175": 0.27164,
+   "1176": 0.25444,
+   "1177": 0.23906,
+   "1178": 0.22405,
+   "1179": 0.20822,
+   "1180": 0.19347,
+   "1181": 0.19603,
+   "1182": 0.19419,
+   "1183": 0.20357,
+   "1184": 0.21109,
+   "1185": 0.21198,
+   "1186": 0.20382,
+   "1187": 0.19657,
+   "1188": 0.19079,
+   "1189": 0.18527,
+   "1190": 0.17948,
+   "1191": 0.17075,
+   "1192": 0.14498,
+   "1193": 0.13476,
+   "1194": 0.11443,
+   "1195": 0.09414,
+   "1196": 0.08546,
+   "1197": 0.08313,
+   "1198": 0.08869,
+   "1199": 0.08763,
+   "1200": 0.0876,
+   "1201": 0.0842,
+   "1202": 0.07971,
+   "1203": 0.06998,
+   "1204": 0.05467,
+   "1205": 0.034,
+   "1206": 0.01536,
+   "1207": 0.00453,
+   "1208": 0.00206,
+   "1209": 0.00211,
+   "1210": 0.00211,
+   "1211": 0.00211,
+   "1212": 0.00207,
+   "1213": 0.00227,
+   "1214": 0.00196,
+   "1215": 0.00195,
+   "1216": 0.00207,
+   "1217": 0.00213,
+   "1218": 0.00194,
+   "1219": 0.0019,
+   "1220": 0.00201,
+   "1221": 0.00186,
+   "1222": 0.0017,
+   "1223": 0.00196,
+   "1224": 0.00223,
+   "1225": 0.00193,
+   "1226": 0.00181,
+   "1227": 0.00157,
+   "1228": 0.00178,
+   "1229": 0.00175,
+   "1230": 0.00185,
+   "1231": 0.00155,
+   "1232": 0.00219,
+   "1233": 0.00371,
+   "1234": 0.00581,
+   "1235": 0.01082,
+   "1236": 0.01823,
+   "1237": 0.02798,
+   "1238": 0.03837,
+   "1239": 0.04881,
+   "1240": 0.0603,
+   "1241": 0.07365,
+   "1242": 0.08871,
+   "1243": 0.10211,
+   "1244": 0.1141,
+   "1245": 0.12543,
+   "1246": 0.13717,
+   "1247": 0.14278,
+   "1248": 0.14383,
+   "1249": 0.1414,
+   "1250": 0.1318,
+   "1251": 0.12078,
+   "1252": 0.11289,
+   "1253": 0.10663,
+   "1254": 0.00158,
+   "1255": 0.00161,
+   "1256": 0.00173,
+   "1257": 0.00157,
+   "1258": 0.00174,
+   "1259": 0.00143,
+   "1260": 0.00157,
+   "1261": 0.00143,
+   "1262": 0.00138,
+   "1263": 0.00171,
+   "1264": 0.00142,
+   "1265": 0.00133,
+   "1266": 0.00139,
+   "1267": 0.00135,
+   "1268": 0.00145,
+   "1269": 0.00119,
+   "1270": 0.00144,
+   "1271": 0.00131,
+   "1272": 0.00192,
+   "1273": 0.00322,
+   "1274": 0.0057,
+   "1275": 0.009,
+   "1276": 0.01294,
+   "1277": 0.01606,
+   "1278": 0.01903,
+   "1279": 0.0214,
+   "1280": 0.02356,
+   "1281": 0.02548,
+   "1282": 0.028,
+   "1283": 0.03053,
+   "1284": 0.03345,
+   "1285": 0.03646,
+   "1286": 0.04032,
+   "1287": 0.04445,
+   "1288": 0.0493,
+   "1289": 0.05448,
+   "1290": 0.06101,
+   "1291": 0.07166,
+   "1292": 0.08435,
+   "1293": 0.09669,
+   "1294": 0.10553,
+   "1295": 0.1077,
+   "1296": 0.10374,
+   "1297": 0.09893,
+   "1298": 0.09445,
+   "1299": 0.09101,
+   "1300": 0.08873,
+   "1301": 0.08704,
+   "1302": 0.08515,
+   "1303": 0.08334,
+   "1304": 0.08099,
+   "1305": 0.07842,
+   "1306": 0.07516,
+   "1307": 0.07167,
+   "1308": 0.06789,
+   "1309": 0.06437,
+   "1310": 0.06036,
+   "1311": 0.05589,
+   "1312": 0.05207,
+   "1313": 0.04841,
+   "1314": 0.04441,
+   "1315": 0.04031,
+   "1316": 0.03654,
+   "1317": 0.03234,
+   "1318": 0.02828,
+   "1319": 0.0247,
+   "1320": 0.02055,
+   "1321": 0.01645,
+   "1322": 0.01468,
+   "1323": 0.01314,
+   "1324": 0.01191,
+   "1325": 0.0107,
+   "1326": 0.00782,
+   "1327": 0.00496,
+   "1328": 0.00231,
+   "1329": 0.0,
+   "1330": 0.0,
+   "1331": 0.0,
+   "1332": 0.0
+  },
+  "ring_bright_fraction_per_frame_after": {
+   "1150": 0.20234,
+   "1151": 0.2264,
+   "1152": 0.23274,
+   "1153": 0.23738,
+   "1154": 0.23212,
+   "1155": 0.21078,
+   "1156": 0.19499,
+   "1157": 0.19431,
+   "1158": 0.19798,
+   "1159": 0.1997,
+   "1160": 0.20164,
+   "1161": 0.18763,
+   "1162": 0.16888,
+   "1163": 0.14571,
+   "1164": 0.12299,
+   "1165": 0.11152,
+   "1166": 0.10265,
+   "1167": 0.09478,
+   "1168": 0.08958,
+   "1169": 0.08786,
+   "1170": 0.08605,
+   "1171": 0.08731,
+   "1172": 0.08839,
+   "1173": 0.08985,
+   "1174": 0.09082,
+   "1175": 0.09212,
+   "1176": 0.09401,
+   "1177": 0.09459,
+   "1178": 0.09568,
+   "1179": 0.09709,
+   "1180": 0.09892,
+   "1181": 0.10777,
+   "1182": 0.10871,
+   "1183": 0.10536,
+   "1184": 0.10694,
+   "1185": 0.10782,
+   "1186": 0.10856,
+   "1187": 0.10868,
+   "1188": 0.10848,
+   "1189": 0.10804,
+   "1190": 0.10741,
+   "1191": 0.10667,
+   "1192": 0.09487,
+   "1193": 0.09404,
+   "1194": 0.09243,
+   "1195": 0.0905,
+   "1196": 0.08839,
+   "1197": 0.08571,
+   "1198": 0.08402,
+   "1199": 0.08187,
+   "1200": 0.08003,
+   "1201": 0.07811,
+   "1202": 0.07642,
+   "1203": 0.07461,
+   "1204": 0.07469,
+   "1205": 0.07499,
+   "1206": 0.07577,
+   "1207": 0.07706,
+   "1208": 0.07875,
+   "1209": 0.0801,
+   "1210": 0.08193,
+   "1211": 0.08313,
+   "1212": 0.08299,
+   "1213": 0.08309,
+   "1214": 0.08385,
+   "1215": 0.0851,
+   "1216": 0.08547,
+   "1217": 0.08652,
+   "1218": 0.08751,
+   "1219": 0.08829,
+   "1220": 0.08917,
+   "1221": 0.08924,
+   "1222": 0.08948,
+   "1223": 0.0882,
+   "1224": 0.08794,
+   "1225": 0.08792,
+   "1226": 0.08821,
+   "1227": 0.08761,
+   "1228": 0.08705,
+   "1229": 0.08694,
+   "1230": 0.08632,
+   "1231": 0.08525,
+   "1232": 0.08473,
+   "1233": 0.08414,
+   "1234": 0.08395,
+   "1235": 0.08351,
+   "1236": 0.0831,
+   "1237": 0.08315,
+   "1238": 0.08275,
+   "1239": 0.08296,
+   "1240": 0.08285,
+   "1241": 0.08314,
+   "1242": 0.08319,
+   "1243": 0.08351,
+   "1244": 0.08391,
+   "1245": 0.08434,
+   "1246": 0.08508,
+   "1247": 0.08644,
+   "1248": 0.0878,
+   "1249": 0.08878,
+   "1250": 0.08912,
+   "1251": 0.08906,
+   "1252": 0.08689,
+   "1253": 0.08372,
+   "1254": 0.11435,
+   "1255": 0.11309,
+   "1256": 0.11206,
+   "1257": 0.1109,
+   "1258": 0.10974,
+   "1259": 0.10893,
+   "1260": 0.10783,
+   "1261": 0.10689,
+   "1262": 0.08166,
+   "1263": 0.08099,
+   "1264": 0.08097,
+   "1265": 0.081,
+   "1266": 0.08064,
+   "1267": 0.08021,
+   "1268": 0.08021,
+   "1269": 0.07949,
+   "1270": 0.07923,
+   "1271": 0.07958,
+   "1272": 0.07976,
+   "1273": 0.07976,
+   "1274": 0.07991,
+   "1275": 0.07958,
+   "1276": 0.07929,
+   "1277": 0.0796,
+   "1278": 0.07967,
+   "1279": 0.07982,
+   "1280": 0.07997,
+   "1281": 0.08037,
+   "1282": 0.08111,
+   "1283": 0.08129,
+   "1284": 0.08182,
+   "1285": 0.08211,
+   "1286": 0.08267,
+   "1287": 0.0829,
+   "1288": 0.08273,
+   "1289": 0.08274,
+   "1290": 0.08273,
+   "1291": 0.08345,
+   "1292": 0.08383,
+   "1293": 0.08155,
+   "1294": 0.0803,
+   "1295": 0.08004,
+   "1296": 0.08011,
+   "1297": 0.08044,
+   "1298": 0.08054,
+   "1299": 0.07866,
+   "1300": 0.07741,
+   "1301": 0.07593,
+   "1302": 0.07483,
+   "1303": 0.07308,
+   "1304": 0.07055,
+   "1305": 0.06864,
+   "1306": 0.06755,
+   "1307": 0.06662,
+   "1308": 0.06535,
+   "1309": 0.06373,
+   "1310": 0.06178,
+   "1311": 0.06007,
+   "1312": 0.0582,
+   "1313": 0.05646,
+   "1314": 0.05463,
+   "1315": 0.05273,
+   "1316": 0.05079,
+   "1317": 0.04928,
+   "1318": 0.04837,
+   "1319": 0.04956,
+   "1320": 0.05151,
+   "1321": 0.05242,
+   "1322": 0.04749,
+   "1323": 0.04331,
+   "1324": 0.03906,
+   "1325": 0.03388,
+   "1326": 0.02798,
+   "1327": 0.02253,
+   "1328": 0.01714,
+   "1329": 0.01144,
+   "1330": 0.00612,
+   "1331": 0.00203,
+   "1332": 0.0
+  },
+  "max_frame_diff_S15_S16_excluding_cuts_1170_1254": {
+   "before_top5": [
+    {
+     "frame": 1198,
+     "diff": 31.61
+    },
+    {
+     "frame": 1193,
+     "diff": 12.92
+    },
+    {
+     "frame": 1171,
+     "diff": 12.83
+    },
+    {
+     "frame": 1189,
+     "diff": 12.76
+    },
+    {
+     "frame": 1192,
+     "diff": 12.67
+    }
+   ],
+   "after_top5": [
+    {
+     "frame": 1321,
+     "diff": 5.26
+    },
+    {
+     "frame": 1322,
+     "diff": 5.23
+    },
+    {
+     "frame": 1253,
+     "diff": 4.9
+    },
+    {
+     "frame": 1323,
+     "diff": 4.83
+    },
+    {
+     "frame": 1252,
+     "diff": 4.81
+    }
+   ],
+   "after_max": 5.26,
+   "limit": 20
+  },
+  "caveat_S16_changed": "S16 frames 1254-1326 changed in round 1 (the turn law and wider window changed what S16 shows; not stated in the round-1 report) and change again in round 2."
+ },
+ "d3": {
+  "old_cut_frame": 912,
+  "old_cut_s": 38.0,
+  "new_cut_frame": 950,
+  "new_cut_s": 39.583,
+  "S11": [
+   828,
+   950
+  ],
+  "S12": [
+   950,
+   1014
+  ],
+  "evidence": {
+   "line": "L07",
+   "line_start_s": 34.75,
+   "line_end_s": 41.897,
+   "source": "RMS envelope (10 ms) of animatic/L07.wav (Kokoro placeholder), silence = RMS < 1 % FS",
+   "silent_runs_over_0.15s_s_in_line": [
+    [
+     1.96,
+     2.29
+    ],
+    [
+     4.56,
+     5.11
+    ]
+   ],
+   "sentence_gap_abs_s": [
+    39.31,
+    39.86
+   ],
+   "cut_inside_gap": true,
+   "old_cut_was_inside_sentence_1": true
+  },
+  "narration_text_unchanged": true,
+  "only_boundary_changed": "S11 end / S12 start",
+  "S11_len_s": 5.083,
+  "S12_len_s": 2.667
+ },
+ "regression": {
+  "d1_mean_luma_max_abs_step_1130_1175_excluding_cut_1170": 3.01,
+  "d1_limit": 12,
+  "d1_before_max": 4.24,
+  "d1_step_1149_to_1150": 1.32,
+  "d1_step_1169_to_1170_cut": -0.2,
+  "d2_probe_peak_rgb_after_every_6_frames": [
+   {
+    "frame": 1014,
+    "t_s": 42.25,
+    "peak_pixel_rgb": [
+     255,
+     255,
+     255
+    ],
+    "probe_pixels_over_threshold": 5303
+   },
+   {
+    "frame": 1020,
+    "t_s": 42.5,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     254
+    ],
+    "probe_pixels_over_threshold": 4884
+   },
+   {
+    "frame": 1026,
+    "t_s": 42.75,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     255
+    ],
+    "probe_pixels_over_threshold": 1496
+   },
+   {
+    "frame": 1032,
+    "t_s": 43.0,
+    "peak_pixel_rgb": [
+     249,
+     250,
+     252
+    ],
+    "probe_pixels_over_threshold": 703
+   },
+   {
+    "frame": 1038,
+    "t_s": 43.25,
+    "peak_pixel_rgb": [
+     252,
+     252,
+     253
+    ],
+    "probe_pixels_over_threshold": 579
+   },
+   {
+    "frame": 1044,
+    "t_s": 43.5,
+    "peak_pixel_rgb": [
+     251,
+     251,
+     252
+    ],
+    "probe_pixels_over_threshold": 927
+   },
+   {
+    "frame": 1050,
+    "t_s": 43.75,
+    "peak_pixel_rgb": [
+     247,
+     247,
+     247
+    ],
+    "probe_pixels_over_threshold": 866
+   },
+   {
+    "frame": 1056,
+    "t_s": 44.0,
+    "peak_pixel_rgb": [
+     248,
+     247,
+     246
+    ],
+    "probe_pixels_over_threshold": 691
+   },
+   {
+    "frame": 1062,
+    "t_s": 44.25,
+    "peak_pixel_rgb": [
+     247,
+     244,
+     241
+    ],
+    "probe_pixels_over_threshold": 155
+   },
+   {
+    "frame": 1068,
+    "t_s": 44.5,
+    "peak_pixel_rgb": [
+     240,
+     232,
+     223
+    ],
+    "probe_pixels_over_threshold": 152
+   },
+   {
+    "frame": 1074,
+    "t_s": 44.75,
+    "peak_pixel_rgb": [
+     226,
+     208,
+     184
+    ],
+    "probe_pixels_over_threshold": 150
+   },
+   {
+    "frame": 1080,
+    "t_s": 45.0,
+    "peak_pixel_rgb": [
+     213,
+     182,
+     136
+    ],
+    "probe_pixels_over_threshold": 159
+   },
+   {
+    "frame": 1086,
+    "t_s": 45.25,
+    "peak_pixel_rgb": [
+     180,
+     129,
+     71
+    ],
+    "probe_pixels_over_threshold": 161
+   },
+   {
+    "frame": 1092,
+    "t_s": 45.5,
+    "peak_pixel_rgb": [
+     140,
+     82,
+     33
+    ],
+    "probe_pixels_over_threshold": 146
+   },
+   {
+    "frame": 1098,
+    "t_s": 45.75,
+    "peak_pixel_rgb": [
+     101,
+     51,
+     17
+    ],
+    "probe_pixels_over_threshold": 121
+   }
+  ],
+  "d2_probe_peak_rgb_before_every_6_frames": [
+   {
+    "frame": 1014,
+    "t_s": 42.25,
+    "peak_pixel_rgb": [
+     255,
+     255,
+     255
+    ],
+    "peak_pixel_luma": 255.0,
+    "probe_pixels_over_threshold": 5303,
+    "centroid_px": [
+     339.2,
+     87.1
+    ]
+   },
+   {
+    "frame": 1020,
+    "t_s": 42.5,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     254
+    ],
+    "peak_pixel_luma": 253.8,
+    "probe_pixels_over_threshold": 4884,
+    "centroid_px": [
+     309.4,
+     100.5
+    ]
+   },
+   {
+    "frame": 1026,
+    "t_s": 42.75,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     255
+    ],
+    "peak_pixel_luma": 253.9,
+    "probe_pixels_over_threshold": 1496,
+    "centroid_px": [
+     283.5,
+     112.4
+    ]
+   },
+   {
+    "frame": 1032,
+    "t_s": 43.0,
+    "peak_pixel_rgb": [
+     249,
+     250,
+     252
+    ],
+    "peak_pixel_luma": 249.9,
+    "probe_pixels_over_threshold": 703,
+    "centroid_px": [
+     262.1,
+     122.8
+    ]
+   },
+   {
+    "frame": 1038,
+    "t_s": 43.25,
+    "peak_pixel_rgb": [
+     252,
+     252,
+     253
+    ],
+    "peak_pixel_luma": 252.1,
+    "probe_pixels_over_threshold": 579,
+    "centroid_px": [
+     245.9,
+     131.3
+    ]
+   },
+   {
+    "frame": 1044,
+    "t_s": 43.5,
+    "peak_pixel_rgb": [
+     251,
+     251,
+     252
+    ],
+    "peak_pixel_luma": 251.1,
+    "probe_pixels_over_threshold": 927,
+    "centroid_px": [
+     237.8,
+     135.0
+    ]
+   },
+   {
+    "frame": 1050,
+    "t_s": 43.75,
+    "peak_pixel_rgb": [
+     247,
+     247,
+     247
+    ],
+    "peak_pixel_luma": 247.0,
+    "probe_pixels_over_threshold": 866,
+    "centroid_px": [
+     235.2,
+     136.4
+    ]
+   },
+   {
+    "frame": 1056,
+    "t_s": 44.0,
+    "peak_pixel_rgb": [
+     248,
+     247,
+     246
+    ],
+    "peak_pixel_luma": 247.1,
+    "probe_pixels_over_threshold": 691,
+    "centroid_px": [
+     233.8,
+     137.1
+    ]
+   },
+   {
+    "frame": 1062,
+    "t_s": 44.25,
+    "peak_pixel_rgb": [
+     247,
+     244,
+     241
+    ],
+    "peak_pixel_luma": 244.4,
+    "probe_pixels_over_threshold": 155,
+    "centroid_px": [
+     234.0,
+     137.1
+    ]
+   },
+   {
+    "frame": 1068,
+    "t_s": 44.5,
+    "peak_pixel_rgb": [
+     240,
+     232,
+     223
+    ],
+    "peak_pixel_luma": 233.1,
+    "probe_pixels_over_threshold": 152,
+    "centroid_px": [
+     234.0,
+     137.1
+    ]
+   },
+   {
+    "frame": 1074,
+    "t_s": 44.75,
+    "peak_pixel_rgb": [
+     226,
+     208,
+     184
+    ],
+    "peak_pixel_luma": 210.1,
+    "probe_pixels_over_threshold": 150,
+    "centroid_px": [
+     235.6,
+     136.3
+    ]
+   },
+   {
+    "frame": 1080,
+    "t_s": 45.0,
+    "peak_pixel_rgb": [
+     213,
+     182,
+     136
+    ],
+    "peak_pixel_luma": 185.3,
+    "probe_pixels_over_threshold": 159,
+    "centroid_px": [
+     237.8,
+     135.4
+    ]
+   },
+   {
+    "frame": 1086,
+    "t_s": 45.25,
+    "peak_pixel_rgb": [
+     180,
+     129,
+     71
+    ],
+    "peak_pixel_luma": 135.7,
+    "probe_pixels_over_threshold": 161,
+    "centroid_px": [
+     240.3,
+     134.2
+    ]
+   },
+   {
+    "frame": 1092,
+    "t_s": 45.5,
+    "peak_pixel_rgb": [
+     140,
+     82,
+     33
+    ],
+    "peak_pixel_luma": 90.8,
+    "probe_pixels_over_threshold": 146,
+    "centroid_px": [
+     241.6,
+     133.5
+    ]
+   },
+   {
+    "frame": 1098,
+    "t_s": 45.75,
+    "peak_pixel_rgb": [
+     101,
+     51,
+     17
+    ],
+    "peak_pixel_luma": 59.2,
+    "probe_pixels_over_threshold": 121,
+    "centroid_px": [
+     243.0,
+     132.9
+    ]
+   }
+  ],
+  "note_crossing_diffs": "frame-to-frame |diff| at 1146-1150 (21-26) is the exterior-to-interior cross-fade of D1 (unchanged by round 2, identical pixels); the S15/S16 spike limit applies from 1171."
+ },
+ "frames_inspected": [
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001150.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001170.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001180.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001196.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001197.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001198.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001199.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001200.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001218.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001237.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001254.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001256.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001275.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001294.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001313.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001328.png",
+  "montages of frames 1180..1313 every 19 and 1196..1204 (scratchpad)",
+  "review/animatic-contact.png"
+ ]
+}

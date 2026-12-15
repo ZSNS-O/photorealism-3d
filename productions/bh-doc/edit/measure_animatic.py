@@ -4,6 +4,8 @@ import glob, hashlib, json, re, subprocess, sys
 from pathlib import Path
 from PIL import Image
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ring_metric
 
 HERE = Path(__file__).resolve().parent.parent
 REPO = HERE.parent.parent
@@ -70,6 +72,22 @@ for c, ph in req.items():
 for bad in ("12.8", "under a minute", "under ~1 minute", "every massive star", "stops forever"):
     if bad in text_all: fails.append(f"forbidden wording in narration: {bad}")
 
+# D3: the S11/S12 cut must lie inside the measured silence between the two sentences of L07
+import wave
+with wave.open(str(HERE / "animatic/L07.wav")) as wv:
+    sr_ = wv.getframerate(); x = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(float) / 32768
+w10 = int(0.01 * sr_); env = np.array([np.sqrt((x[i:i + w10] ** 2).mean()) for i in range(0, len(x) - w10, w10)])
+runs = []; st_ = None
+for i, v in enumerate(env < 0.01):
+    if v and st_ is None: st_ = i
+    if not v and st_ is not None: runs.append((st_ * 0.01, i * 0.01)); st_ = None
+mid_gap = max((r for r in runs if 1.0 < r[0] < len(x) / sr_ - 1.0), key=lambda r: r[1] - r[0])
+l07 = next(l for l in narr["lines"] if l["id"] == "L07"); g0, g1 = l07["start_s"] + mid_gap[0], l07["start_s"] + mid_gap[1]
+cut_s = sid["S12-giant-bh"]["start"] / FPS
+N_sent = {"line": "L07", "sentence_gap_abs_s": [round(g0, 3), round(g1, 3)], "S11_S12_cut_frame": sid["S12-giant-bh"]["start"], "cut_s": round(cut_s, 3), "cut_inside_gap": g0 <= cut_s <= g1,
+          "silent_runs_in_wav_s_over_0.15": [[round(a, 2), round(b, 2)] for a, b in runs if b - a >= 0.15]}
+if not N_sent["cut_inside_gap"]: fails.append("S11/S12 cut is not inside the L07 sentence gap")
+
 # ---------- 3. rendered frames + manifests ----------
 fr = sorted(glob.glob(str(HERE / "animatic-frames/[0-9]*.png")))
 man = {}; mf = []
@@ -107,6 +125,15 @@ nc = sorted(((dif[i], i) for i in range(1, len(dif)) if i not in cuts), reverse=
 R["motion"] = {"mean_abs_luma_diff_at_cuts": {str(c): round(dif[c], 2) for c in cuts},
                "largest_non_cut_frame_diffs": [{"frame": i, "shot": by_f[i], "diff": round(d, 2)} for d, i in nc],
                "median_non_cut_diff": round(float(np.median([dif[i] for i in range(1, len(dif)) if i not in cuts])), 3)}
+# N1: interior window/ring must stay in frame through S15/S16 (bright-pixel fraction outside graphics, ring_metric.py)
+rs = ring_metric.series(HERE / "animatic-frames", 1150, 1333)
+out_of_frame = [f for f, v in rs.items() if v < ring_metric.LIMIT]
+R["ring_in_frame"] = {"criterion": f"fraction of pixels with luma > 50 outside graphic boxes < {ring_metric.LIMIT*100:.1f} % counts as out of frame", "frames_out_of_frame_1150_1332": len(out_of_frame), "limit_frames": 9,
+                      "ranges": ranges([int(x) for x in out_of_frame])}
+d1516 = {f: float(np.abs(Y[f] - Y[f - 1]).mean()) for f in list(range(1171, 1254)) + list(range(1255, 1333))}
+R["max_frame_diff_S15_S16_excluding_cuts"] = {"value": round(max(d1516.values()), 2), "frame": max(d1516, key=d1516.get), "limit": 20}
+if len(out_of_frame) > 9: fails.append(f"ring out of frame on {len(out_of_frame)} frames in 1150-1332 (limit 9)")
+if max(d1516.values()) > 20: fails.append("frame diff spike > 20 inside S15/S16")
 del Y
 steps = lambda a, b: [round(lum[f] - lum[f - 1], 2) for f in range(a, b)]
 st = steps(1105, 1170) + steps(1171, 1254)
@@ -196,7 +223,7 @@ CMD = [
  "ffprobe -count_frames ... review/animatic.mp4 ; ffmpeg -v error -i review/animatic.mp4 -f null -",
  "python3 productions/bh-doc/edit/measure_animatic.py"]
 report = {"production_id": "bh-doc", "task_id": "BH-EDIT-01", "author": "w-c-sonnet-01", "status": "animatic draft; no review decision recorded; not locked",
-          "pass": not fails, "failures": fails, "notes": notes, "ledger": L, "narration": {"voice": narr["voice"], "engine": narr["engine"], "speed": narr["speed"], "lines": N, "total_speech_s": round(speech, 3),
+          "pass": not fails, "failures": fails, "notes": notes, "ledger": L, "sentence_boundary_check": N_sent, "narration": {"voice": narr["voice"], "engine": narr["engine"], "speed": narr["speed"], "lines": N, "total_speech_s": round(speech, 3),
           "last_line_ends_s": narr["lines"][-1]["end_s"], "required_facts": facts, "tts_model_files_referenced_in_place": [narr["tts"]["model"], narr["tts"]["voices"]]},
           "frames": R, "encoded": E, "captions": C, "ledger_sha256": hashlib.sha256((HERE / "edit/shot-ledger.json").read_bytes()).hexdigest(),
           "narration_sha256": hashlib.sha256((HERE / "narration.json").read_bytes()).hexdigest(), "versions": V, "commands": CMD,

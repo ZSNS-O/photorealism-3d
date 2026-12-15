@@ -466,9 +466,9 @@
   {
    "id": "S11-small-bh",
    "start": 828,
-   "end_exclusive": 912,
-   "frames": 84,
-   "duration_s": 3.5,
+   "end_exclusive": 950,
+   "frames": 122,
+   "duration_s": 5.083,
    "chapter": "04 Size decides your fate",
    "beat": "5 Size decides your fate",
    "shot_size": "medium",
@@ -506,14 +506,27 @@
     "C7"
    ],
    "continuity": "Probe falls screen-right to left toward the hole; keep that direction in S12.",
-   "acceptance": "Stretch is clearly visible before the probe reaches the shadow; no mass number shown (C7 do_not_say)."
+   "acceptance": "Stretch is clearly visible before the probe reaches the shadow; no mass number shown (C7 do_not_say).",
+   "revision": {
+    "round": 2,
+    "defect": "D3",
+    "old": {
+     "start": 828,
+     "end_exclusive": 912
+    },
+    "new": {
+     "start": 828,
+     "end_exclusive": 950
+    },
+    "reason": "cut moved to the sentence boundary of line L07: sentence 1 ('...tides stretch you like spaghetti before the horizon.') is audible until 39.31 s, sentence 2 ('At a giant one, you cross it intact.') starts 39.86 s; the silence between them (measured in animatic/L07.wav, RMS < 1 % FS) is 39.31-39.86 s; new cut frame 950 = 39.583 s is inside it (old cut 912 = 38.0 s was 1.3 s before the end of the spaghetti sentence)"
+   }
   },
   {
    "id": "S12-giant-bh",
-   "start": 912,
+   "start": 950,
    "end_exclusive": 1014,
-   "frames": 102,
-   "duration_s": 4.25,
+   "frames": 64,
+   "duration_s": 2.667,
    "chapter": "04 Size decides your fate",
    "beat": "5 Size decides your fate",
    "shot_size": "medium close",
@@ -551,7 +564,20 @@
     "C7"
    ],
    "continuity": "Same fall direction as S11 (screen-right to left); probe stays spherical; do not imply long survival inside (C7 do_not_say).",
-   "acceptance": "Probe visibly round while crossing the shadow edge; card clear of the caption band."
+   "acceptance": "Probe visibly round while crossing the shadow edge; card clear of the caption band.",
+   "revision": {
+    "round": 2,
+    "defect": "D3",
+    "old": {
+     "start": 912,
+     "end_exclusive": 1014
+    },
+    "new": {
+     "start": 950,
+     "end_exclusive": 1014
+    },
+    "reason": "see S11-small-bh revision; S12 end unchanged"
+   }
   },
   {
    "id": "S13-watcher",

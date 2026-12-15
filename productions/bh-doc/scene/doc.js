@@ -111,11 +111,12 @@ FN['S13-watcher'] = (u, s) => { const tl = s.tl;
       card: { text: 'A distant friend sees you slow down, turn red and fade', a: vis(tl, 0.9, null) },
       clocks: { a: vis(tl, 0.6, null), you: tl, seen } } }; };
 // ---- Beat 7/8: crossing, inside, end ----
-function ego(t, s, fov) {
-  const c = egoAt(t, EGO);
+function ego(t, s) {
+  const fv = Array.isArray(s.camera.fov_deg) ? lerp(s.camera.fov_deg[0], s.camera.fov_deg[1], ease((t - s.t0) / s.dur)) : s.camera.fov_deg;
+  const c = egoAt(t, EGO, fv * D / 2);
   const amp = 0.012 * smooth(T_DIVE, T_CROSS, t) * (t < T_CROSS + 0.6 ? 1 : 0.3);
   const f = norm(c.fwd.map((x, i) => x + shakeV(t, amp)[i]));
-  return { pos: c.pos, fwd: f, roll: c.roll, r: c.r, beta: betaAt(c.r) };
+  return { pos: c.pos, fwd: f, up: c.up, roll: c.roll, r: c.r, beta: betaAt(c.r) };
 }
 const MIX_A = 0.30;   // s: interior view fades in from MIX_A before to MIX_A after the crossing frame
 const insideP = (t) => (t >= T_CROSS - MIX_A ? Math.max(1e-3, clamp01((t - T_CROSS) / (T_SING - T_CROSS))) : 0);
