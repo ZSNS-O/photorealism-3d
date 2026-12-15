@@ -36,7 +36,7 @@
     "max_attempts": 3,
     "spend_limit": "no paid services; user-approved local compute"
   },
-  "status": "blocked-on-dependencies",
+  "status": "ready",
   "stop_conditions": [
     "missing mandatory evidence",
     "budget exhausted",
