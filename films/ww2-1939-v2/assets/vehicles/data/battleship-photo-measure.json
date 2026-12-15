@@ -1,0 +1,427 @@
+{
+ "cameras": [
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 50,
+   "D_m": 95.0,
+   "yaw_deg": -10.76,
+   "cam_height_m": 1.23,
+   "aim_px": [
+    566,
+    772
+   ],
+   "hull_fit_rms_px": 14.8,
+   "cam": [
+    -154.73,
+    1.23,
+    -17.73
+   ],
+   "tgt": [
+    -63.38,
+    16.32,
+    3.57
+   ],
+   "fpx": 1777.8,
+   "implied_height_m": {
+    "foremast_tip": 54.0,
+    "mainmast_tip": 40.2,
+    "foremast_top_box_top": 46.9,
+    "searchlight_tubs_centre": 20.9
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 70,
+   "D_m": 133.0,
+   "yaw_deg": -6.92,
+   "cam_height_m": 0.58,
+   "aim_px": [
+    544,
+    770
+   ],
+   "hull_fit_rms_px": 15.4,
+   "cam": [
+    -193.43,
+    0.58,
+    -16.02
+   ],
+   "tgt": [
+    -63.04,
+    16.32,
+    4.93
+   ],
+   "fpx": 2488.9,
+   "implied_height_m": {
+    "foremast_tip": 47.1,
+    "mainmast_tip": 37.1,
+    "foremast_top_box_top": 41.1,
+    "searchlight_tubs_centre": 19.5
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 85,
+   "D_m": 161.5,
+   "yaw_deg": -5.9,
+   "cam_height_m": 0.5,
+   "aim_px": [
+    539,
+    770
+   ],
+   "hull_fit_rms_px": 15.9,
+   "cam": [
+    -222.04,
+    0.5,
+    -16.6
+   ],
+   "tgt": [
+    -62.82,
+    16.38,
+    5.24
+   ],
+   "fpx": 3022.2,
+   "implied_height_m": {
+    "foremast_tip": 44.0,
+    "mainmast_tip": 35.7,
+    "foremast_top_box_top": 38.4,
+    "searchlight_tubs_centre": 18.9
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 150,
+   "D_m": 285.0,
+   "yaw_deg": -2.25,
+   "cam_height_m": 0.5,
+   "aim_px": [
+    511,
+    774
+   ],
+   "hull_fit_rms_px": 17.7,
+   "cam": [
+    -346.18,
+    0.5,
+    -11.2
+   ],
+   "tgt": [
+    -62.21,
+    16.63,
+    6.84
+   ],
+   "fpx": 5333.3,
+   "implied_height_m": {
+    "foremast_tip": 37.8,
+    "mainmast_tip": 33.0,
+    "foremast_top_box_top": 33.1,
+    "searchlight_tubs_centre": 17.7
+   }
+  },
+  {
+   "photo": "firing quarter (800x519)",
+   "foc_35mm_eq": 60,
+   "D_m": 114.0,
+   "yaw_deg": 18.94,
+   "cam_height_m": 4.88,
+   "aim_px": [
+    477,
+    373
+   ],
+   "hull_fit_rms_px": 5.2,
+   "cam": [
+    -169.23,
+    4.88,
+    37.0
+   ],
+   "tgt": [
+    -63.69,
+    9.7,
+    -6.11
+   ],
+   "fpx": 1333.3,
+   "implied_height_m": {
+    "foremast_tip": 47.4,
+    "mainmast_tip": 38.9,
+    "foremast_crown_top": 44.8,
+    "funnel_cap_top_aft_funnel": 25.8,
+    "searchlight_tubs_top": 20.8
+   }
+  },
+  {
+   "photo": "firing quarter (800x519)",
+   "foc_35mm_eq": 120,
+   "D_m": 228.0,
+   "yaw_deg": 12.84,
+   "cam_height_m": 6.05,
+   "aim_px": [
+    492,
+    373
+   ],
+   "hull_fit_rms_px": 3.6,
+   "cam": [
+    -283.7,
+    6.05,
+    50.65
+   ],
+   "tgt": [
+    -63.23,
+    9.69,
+    -7.64
+   ],
+   "fpx": 2666.7,
+   "implied_height_m": {
+    "foremast_tip": 38.6,
+    "mainmast_tip": 34.9,
+    "foremast_crown_top": 36.5,
+    "funnel_cap_top_aft_funnel": 22.5,
+    "searchlight_tubs_top": 18.9
+   }
+  }
+ ],
+ "funnel_width": [
+  {
+   "photo": "firing quarter (800x519)",
+   "foc_35mm_eq": 60,
+   "metres_per_px_at_funnel_depth": 0.122,
+   "measured_width_m": {
+    "lit_part_only_20px": 2.4,
+    "cap_left_to_mast_42px": 5.1
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.2,
+    "after_r1.5-1.75": 3.3
+   }
+  },
+  {
+   "photo": "firing quarter (800x519)",
+   "foc_35mm_eq": 120,
+   "metres_per_px_at_funnel_depth": 0.105,
+   "measured_width_m": {
+    "lit_part_only_20px": 2.1,
+    "cap_left_to_mast_42px": 4.4
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.2,
+    "after_r1.5-1.75": 3.3
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 50,
+   "metres_per_px_at_funnel_depth": 0.099,
+   "measured_width_m": {
+    "pale_column_17px": 1.7,
+    "pale_column_base_35px": 3.5
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.1,
+    "after_r1.5-1.75": 3.3
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 70,
+   "metres_per_px_at_funnel_depth": 0.087,
+   "measured_width_m": {
+    "pale_column_17px": 1.5,
+    "pale_column_base_35px": 3.0
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.1,
+    "after_r1.5-1.75": 3.3
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 85,
+   "metres_per_px_at_funnel_depth": 0.081,
+   "measured_width_m": {
+    "pale_column_17px": 1.4,
+    "pale_column_base_35px": 2.8
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.1,
+    "after_r1.5-1.75": 3.3
+   }
+  },
+  {
+   "photo": "astern (1280x924)",
+   "foc_35mm_eq": 150,
+   "metres_per_px_at_funnel_depth": 0.069,
+   "measured_width_m": {
+    "pale_column_17px": 1.2,
+    "pale_column_base_35px": 2.4
+   },
+   "model_apparent_width_m": {
+    "before_r2.3-2.75": 5.1,
+    "after_r1.5-1.75": 3.3
+   }
+  }
+ ],
+ "summary_implied_heights_m": {
+  "foremast_crown_top": {
+   "min": 36.5,
+   "max": 44.8,
+   "mean": 40.6,
+   "model_before_after": [
+    37.5,
+    37.5
+   ]
+  },
+  "foremast_tip": {
+   "min": 37.8,
+   "max": 54.0,
+   "mean": 44.8,
+   "model_before_after": [
+    47.0,
+    47.0
+   ]
+  },
+  "foremast_top_box_top": {
+   "min": 33.1,
+   "max": 46.9,
+   "mean": 39.9,
+   "model_before_after": [
+    37.5,
+    37.5
+   ]
+  },
+  "funnel_cap_top_aft_funnel": {
+   "min": 22.5,
+   "max": 25.8,
+   "mean": 24.1,
+   "model_before_after": [
+    20.2,
+    24.0
+   ]
+  },
+  "mainmast_tip": {
+   "min": 33.0,
+   "max": 40.2,
+   "mean": 36.6,
+   "model_before_after": [
+    37.4,
+    37.4
+   ]
+  },
+  "searchlight_tubs_centre": {
+   "min": 17.7,
+   "max": 20.9,
+   "mean": 19.2,
+   "model_before_after": [
+    19.9,
+    19.9
+   ]
+  },
+  "searchlight_tubs_top": {
+   "min": 18.9,
+   "max": 20.8,
+   "mean": 19.9,
+   "model_before_after": [
+    20.8,
+    20.8
+   ]
+  }
+ },
+ "observations": {
+  "astern": {
+   "file": "Schleswig-Holstein_podczas_ostrza_u_Westerplatte.jpg",
+   "W": 1280,
+   "H": 924,
+   "fit": {
+    "wl_left": [
+     307,
+     757
+    ],
+    "wl_right": [
+     681,
+     740
+    ],
+    "dk_left": [
+     306,
+     703
+    ],
+    "dk_right": [
+     683,
+     692
+    ]
+   },
+   "stern_tip": [
+    520,
+    783
+   ],
+   "feat": {
+    "foremast_tip": [
+     437,
+     222,
+     20.1
+    ],
+    "mainmast_tip": [
+     465,
+     225,
+     -25.5
+    ],
+    "foremast_top_box_top": [
+     437,
+     290,
+     20.1
+    ],
+    "searchlight_tubs_centre": [
+     472,
+     478,
+     -25.5
+    ]
+   }
+  },
+  "firing": {
+   "file": "Schleswig_Holstein_firing_Westerplatte_September_1939.jpg",
+   "W": 800,
+   "H": 519,
+   "fit": {
+    "wl_left": [
+     419,
+     368
+    ],
+    "wl_right": [
+     718,
+     364
+    ],
+    "dk_left": [
+     421,
+     303
+    ],
+    "dk_right": [
+     716,
+     300
+    ]
+   },
+   "feat": {
+    "foremast_tip": [
+     620,
+     20,
+     20.1
+    ],
+    "mainmast_tip": [
+     575,
+     10,
+     -25.5
+    ],
+    "foremast_crown_top": [
+     620,
+     38,
+     20.1
+    ],
+    "funnel_cap_top_aft_funnel": [
+     596,
+     145,
+     -8.8
+    ],
+    "searchlight_tubs_top": [
+     575,
+     172,
+     -25.5
+    ]
+   }
+  }
+ },
+ "note": "yaw sign: negative = camera on the port side of the stern axis (astern photo), positive = starboard side (firing photo); heights above the waterline, x positions of the features are the model's"
+}

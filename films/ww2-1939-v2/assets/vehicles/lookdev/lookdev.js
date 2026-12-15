@@ -39,7 +39,7 @@ const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 3000);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color: 0x9b978c, roughness: 0.95 }));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-let asset = null; const info = {};
+let asset = null; const info = {}; let FOG0 = [60, 520];
 async function load() {
   const t0 = performance.now();
   if (ASSET === 'ju87') { const m = await import('../ju87.js'); asset = await m.makeJu87(THREE, {}); }
@@ -74,6 +74,7 @@ async function load() {
   key.shadow.camera.updateProjectionMatrix();
   ground.position.y = box.min.y - 0.001; if (asset.userData.groundY !== undefined) ground.position.y = asset.userData.groundY - 0.001;
   if (asset.userData.seaColor !== undefined) { ground.material.color.set(asset.userData.seaColor); ground.material.roughness = 0.3; ground.scale.setScalar(6); scene.fog.near = 500; scene.fog.far = 6000; ground.material.metalness = 0.0; }
+  FOG0 = [scene.fog.near, scene.fog.far];
   return true;
 }
 window.__ready = load().then(() => true);
@@ -82,9 +83,13 @@ window.__info = () => ({ size: info.size.toArray(), tris: info.tris, min: info.b
 window.shot = (p) => {
   const tgt = new THREE.Vector3(...(p.target || [0, info.size.y / 2, 0]));
   const az = THREE.MathUtils.degToRad(p.az ?? 30), el = THREE.MathUtils.degToRad(p.el ?? 12), d = p.dist || 30;
-  camera.fov = p.fov || 30; camera.updateProjectionMatrix();
-  camera.position.set(tgt.x + d * Math.cos(el) * Math.cos(az), tgt.y + d * Math.sin(el), tgt.z + d * Math.cos(el) * Math.sin(az));
-  camera.lookAt(tgt);
+  // repair round 1: p.focal (35 mm-equivalent focal length, 36 x 20.25 mm frame => vertical FOV = 2 atan(10.125/f)) overrides p.fov;
+  // p.cam = [x,y,z] places the camera explicitly (then p.target is the look-at point, p.pitch adds degrees of pitch after lookAt)
+  camera.fov = p.focal ? THREE.MathUtils.radToDeg(2 * Math.atan(10.125 / p.focal)) : (p.fov || 30); camera.updateProjectionMatrix();
+  if (p.cam) camera.position.set(...p.cam); else camera.position.set(tgt.x + d * Math.cos(el) * Math.cos(az), tgt.y + d * Math.sin(el), tgt.z + d * Math.cos(el) * Math.sin(az));
+  camera.lookAt(tgt); if (p.pitch) camera.rotateX(THREE.MathUtils.degToRad(p.pitch));
+  { const f = p.fog || FOG0; scene.fog.near = f[0]; scene.fog.far = f[1]; }                    // p.fog = [near, far] (planned-distance shots need the fog pushed back)
+  if (p.hide) asset.traverse((o) => { if (o.name) o.visible = !p.hide.includes(o.name); });
   key.position.set(-30, 60, 40).add(0 * 1); key.target.position.set(0, 0, 0);
   renderer.clippingPlanes = p.clip ? [new THREE.Plane(new THREE.Vector3(...p.clip.n), p.clip.c)] : [];
   renderer.render(scene, camera); return true;

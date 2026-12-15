@@ -35,13 +35,14 @@ const ALBEDO = /* glsl */`
   gRoughAdd = d*0.22 - 0.06*chip; gMetal = chip*0.35;
   return mix(paint, dustCol, d);`;
 const ALBEDO_TRACK = /* glsl */`
-  vec3 base = triC(tDust, p, w, 1.0).rgb;                    // tDust slot reused: rusty plate colour map for the tracks
-  vec3 steel = vec3(0.075, 0.068, 0.062);
-  vec3 col = mix(steel, base * 0.42, 0.30 + 0.3*vnoise(p*7.0));
-  float d = clamp(uDust * (0.55 + 0.7*fbm3(p*5.0)) * (0.35 + 0.65*smoothstep(0.7, 0.0, p.y)), 0.0, 0.9);
-  col = mix(col, vec3(0.30, 0.255, 0.20), d);
+  // repair round 1 (review T4a: orange rust band along the hull side): dull grey-black steel as in the SdKfz101 reference photo.
+  // The CC0 Metal064 colour map (rusty plate) is used for its luminance only, its hue is discarded.
+  float lum = dot(triC(tDust, p, w, 1.0).rgb, vec3(0.30, 0.59, 0.11));
+  vec3 steel = vec3(0.058, 0.060, 0.063);
+  vec3 col = mix(steel, vec3(lum) * vec3(0.30, 0.31, 0.32), 0.25 + 0.25*vnoise(p*7.0));
+  float d = clamp(uDust * 0.45 * (0.55 + 0.7*fbm3(p*5.0)) * (0.35 + 0.65*smoothstep(0.7, 0.0, p.y)), 0.0, 0.5);
+  col = mix(col, vec3(0.115, 0.110, 0.103), d);                                            // a little neutral grey-brown dust, no orange
   gMetal = 0.55*(1.0 - d); gRoughAdd = d*0.3; return col;`;
-
 const dist2seg = (px, py, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay; const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))); return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
 // outer envelope of the track loop in the (z, y) plane (raw frame), from the 0.64/0.85 m slabs of tools/panzer1_measure.py
 const TRACK_PATH = [[1.32, 0.0], [-1.43, 0.0], [-1.80, 0.37], [-1.84, 0.55], [-1.70, 0.746], [1.60, 0.746], [1.80, 0.70], [1.854, 0.46], [1.80, 0.30]];

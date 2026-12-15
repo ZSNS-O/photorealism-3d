@@ -10,6 +10,7 @@ import * as C from './common.js';
 const GLB = '/models/thingiverse-5595097/glb/ju87_stuka_5595097.glb';
 const PAINT = '/textures/ambientcg/PaintedMetal014/extracted/PaintedMetal014_2K-JPG_';
 const CREW_URL = new URL('./data/ju87-crew-tris.json', import.meta.url);
+const ARM_URL = new URL('./data/ju87-crew-arm-tris.json', import.meta.url);   // repair round 1: residual right arm of the figure
 export const JU87 = { crease: 38, propAxis: { y: 2.0, rawZ: 5.05 }, propRadius: 1.55, expectedTris: 114490 };
 
 // splinter camouflage mask (white = RLM 70, black = RLM 71): elongated sharp-edged polygons, seeded, tileable
@@ -43,9 +44,9 @@ const ALBEDO = /* glsl */`
   float edge = smoothstep(0.30, 0.85, n.x);
   float chip = smoothstep(0.80, 0.93, gRoughTex) * edge;
   col = mix(col, vec3(0.20, 0.205, 0.21), chip*0.85); gMetal = chip*0.55; gRoughAdd = -0.18*chip;
-  col *= 0.92 + 0.16*vnoise(p*2.2);                                                       // panel-scale dirt variation
+  col *= 0.95 + 0.10*vnoise(p*2.2);                                                       // panel-scale dirt variation (repair round 1: reduced, review saw cloudy mottling on the RLM 65 underside)
   float oil = (1.0 - upper) * smoothstep(0.6, 1.4, p.x) * smoothstep(4.7, 3.2, p.x) * smoothstep(0.35, 0.8, fbm3(p*1.8 + 9.0));
-  col = mix(col, col*0.45, oil*0.55);                                                    // belly oil/exhaust grime behind the engine
+  col = mix(col, col*0.62, oil*0.30);                                                    // belly oil/exhaust grime behind the engine (repair round 1: softened from 0.45/0.55)
   // spinner (dark RLM 70 with a pale ring at its base) and nose
   float spin = step(5.2, p.x) * step(length(vec2(p.y - 2.0, p.z)), 0.34);
   col = mix(col, cRLM70, spin); col = mix(col, vec3(0.55, 0.56, 0.55), spin * step(5.2, p.x) * step(p.x, 5.27));
@@ -89,6 +90,10 @@ export async function makeJu87(THREE, opts = {}) {
     const cd = await (await fetch(CREW_URL)).json();
     if (cd.triangles_total !== nTri) throw new Error('crew list does not match GLB');
     for (const [s, l] of cd.runs) { crew.fill(1, s, s + l); crewCount += l; }
+    // repair round 1: the pilot's right shoulder ball, upper arm, elbow and forearm were left behind (review T4a: '16 cm sphere on a stalk')
+    const ad = await (await fetch(ARM_URL)).json();
+    if (ad.triangles_total !== nTri) throw new Error('crew arm list does not match GLB');
+    for (const [s, l] of ad.runs) { for (let k = s; k < s + l; k++) if (!crew[k]) { crew[k] = 1; crewCount++; } }
   }
   // 2) split remaining triangles: propeller blades vs airframe (raw frame: +Z nose, axis y = 2.0, blades in 4.88 < z < 5.26, r > 0.32)
   const ay = JU87.propAxis.y; const body = [], blade = [];
@@ -113,10 +118,10 @@ export async function makeJu87(THREE, opts = {}) {
   const paint = C.triplanarMaterial(THREE, {
     key: 'ju87', rough, normal, scale: 0.9, roughRange: [0.60, 0.74], normalStrength: 0.08, metalness: 0, albedoGLSL: ALBEDO,
     uniformsGLSL: 'uniform sampler2D tCamo; uniform vec3 cRLM70; uniform vec3 cRLM71; uniform vec3 cRLM65;',
-    uniforms: { tCamo: { value: camoMask(THREE) }, cRLM70: { value: new THREE.Color(0x252b25) }, cRLM71: { value: new THREE.Color(0x3a4434) }, cRLM65: { value: new THREE.Color(0x7d93a1) } },
+    uniforms: { tCamo: { value: camoMask(THREE) }, cRLM70: { value: new THREE.Color(0x252b25) }, cRLM71: { value: new THREE.Color(0x3a4434) }, cRLM65: { value: new THREE.Color(0x8a9aa3) } },
   });
   const bladeMat = new THREE.MeshStandardMaterial({ color: 0x1c211c, roughness: 0.5, metalness: 0.25 });
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xc4d4da, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.30, ior: 1.5, specularIntensity: 1, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x3c484e, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.14, ior: 1.5, specularIntensity: 1, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide });
   if (opts.glassTransmission) { glassMat.transmission = 1; glassMat.thickness = 0.01; glassMat.opacity = 1; glassMat.transparent = false; }
 
   const g = new THREE.Group(); g.name = 'ju87';

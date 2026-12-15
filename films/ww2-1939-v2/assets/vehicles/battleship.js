@@ -10,6 +10,9 @@
 import * as C from './common.js';
 
 const L = 127.6, HB = 11.1, D = 8.21;
+// repair round 1: funnel top 24.0 m (was 20.2; photo-implied 22.5-25.8 m, mean 24.1) and funnel radius 1.5-1.75 m x 1.2 long axis (was 2.3-2.75; photo bands: apparent width 2.1-5.1 m in the firing photo, 1.2-2.5 m for the only pale column in the astern photo):
+// measured against the two Westerplatte photos, see data/battleship-photo-measure.json and evidence.md
+const FUNNEL_TOP = 24.0;
 const PAINT = '/textures/ambientcg/PaintedMetal014/extracted/PaintedMetal014_2K-JPG_';
 const RUST = '/textures/ambientcg/Rust009/extracted/Rust009_1K-JPG_';
 const PLANK = '/textures/ambientcg/Planks023A/extracted/Planks023A_1K-JPG_';
@@ -121,7 +124,7 @@ export async function makeBattleship(THREE, opts = {}) {
   const hullMat = mkMat('bb-hull', PALE, { boot: 1, seam: 1, rust: 0.35 });
   const deckMat = mkMat('bb-deck', 0x7e796c, { deck: 1, rust: 0.15, scale: 3 });
   const superMat = mkMat('bb-super', PALE, { seam: 1, rust: 0.18 });
-  const funnelMat = mkMat('bb-funnel', 0x858c91, { soot: 1, sootY: 20.2, rust: 0.2, seam: 1 });
+  const funnelMat = mkMat('bb-funnel', 0x858c91, { soot: 1, sootY: FUNNEL_TOP, rust: 0.2, seam: 1 });
   const gunMat = mkMat('bb-gun', 0x4e555a, { metal: 0.5, rust: 0.12, roughRange: [0.38, 0.65] });
   const darkMat = mkMat('bb-dark', 0x202428, { rust: 0.1 });
   const glassMat = new THREE.MeshStandardMaterial({ color: 0x0d1215, roughness: 0.25, metalness: 0.2 });
@@ -198,7 +201,7 @@ export async function makeBattleship(THREE, opts = {}) {
   // heavy tubular foremast
   const mastBase = fd + 4.0, mastTop = 37.5;
   S.cyl(0.42, 1.15, mastTop - mastBase, fx - 1.4, (mastTop + mastBase) / 2, 0, 0, 0, 0, 24);
-  S.cyl(0.22, 0.30, 9.0, fx - 1.4, mastTop + 4.0, 0, 0, 0, 0, 14);                                    // topmast
+  S.cyl(0.22, 0.30, 9.0, fx - 1.4, mastTop + 4.0, 0, 0, 0, 0, 14);                                    // topmast (repair round 1: unchanged, tip 47 m: measured 37.8-54 m, mean 44.8 m, see data/battleship-photo-measure.json)
   const topY = 25.0;
   S.cyl(3.0, 2.0, 1.1, fx - 1.4, topY - 1.6, 0, 0, 0, 0, 24);                                         // fighting top: tapered drum
   S.cyl(3.2, 3.2, 1.7, fx - 1.4, topY - 0.15, 0, 0, 0, 0, 24);
@@ -219,8 +222,8 @@ export async function makeBattleship(THREE, opts = {}) {
   S.box(16.5, 3.4, 13.0, -2.0, cd + 1.7, 0);                                                           // engine/boiler casing
   S.box(14.5, 0.3, 14.0, -2.0, cd + 3.55, 0);                                                          // boat deck
   const funPos = [[+5.2, 0.0], [-8.8, 0.0]]; const funnelTops = [], funnelBases = [];
-  funPos.forEach(([fxp]) => { const yb = cd + 3.4, yt = 20.2; F.cyl(2.3, 2.75, yt - yb, fxp, (yb + yt) / 2, 0, 0, 0, 0, 36, 1.2, 1.0); F.cyl(2.35, 2.35, 0.3, fxp, yt - 2.4, 0, 0, 0, 0, 36, 1.22, 1.02); F.cyl(2.4, 2.4, 0.25, fxp, yt, 0, 0, 0, 0, 36, 1.2, 1.0); funnelTops.push(new THREE.Vector3(fxp, yt, 0)); funnelBases.push(new THREE.Vector3(fxp, yb, 0)); });
-  for (const fxp of [5.2, -8.8]) for (const sg of [-1, 1]) F.cyl(0.14, 0.14, 7.5, fxp + 0.0, cd + 8.0, sg * 2.95, 0, 0, 0, 8);           // funnel stays/rungs (simplified)
+  funPos.forEach(([fxp]) => { const yb = cd + 3.4, yt = FUNNEL_TOP; F.cyl(1.5, 1.75, yt - yb, fxp, (yb + yt) / 2, 0, 0, 0, 0, 36, 1.2, 1.0); F.cyl(1.55, 1.55, 0.3, fxp, yt - 2.4, 0, 0, 0, 0, 36, 1.22, 1.02); F.cyl(1.6, 1.6, 0.25, fxp, yt, 0, 0, 0, 0, 36, 1.2, 1.0); funnelTops.push(new THREE.Vector3(fxp, yt, 0)); funnelBases.push(new THREE.Vector3(fxp, yb, 0)); });
+  for (const fxp of [5.2, -8.8]) for (const sg of [-1, 1]) F.cyl(0.14, 0.14, 7.5, fxp + 0.0, cd + 8.0, sg * 2.2, 0, 0, 0, 8);           // funnel stays/rungs (simplified)
   F.box(3.4, 5.5, 1.0, -1.8, 7.0 + cd * 0.3, 0);                                                       // trunk between funnels (forward funnel was trunked into the central one)
   // boats on skids
   for (const sg of [-1, 1]) for (const bx of [-6.2, 0.4]) { S.add(new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), bx, cd + 3.7, sg * 4.2, 0, 0, 0, 4.2, 1.1, 1.25); }
