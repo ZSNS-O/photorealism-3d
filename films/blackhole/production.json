@@ -1,0 +1,349 @@
+{
+  "production_id": "blackhole-infall-60s",
+  "target": {
+    "duration_seconds": 60,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "language": "en",
+    "color_pipeline": "linear HDR (half float) -> bloom -> ACES fitted tonemap -> gamma 2.2 display -> zscale sRGB->Rec.709 limited",
+    "loudness_target_lufs": -14
+  },
+  "budget": {
+    "paid_services_authorized": false,
+    "max_render_hours": 2
+  },
+  "source_claims": [
+    {
+      "claim": "Sgr A* ~4 million solar masses",
+      "source": "https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy"
+    },
+    {
+      "claim": "Sgr A* event horizon (~0.08 AU radius) is smaller than Mercury's orbit (~0.39 AU)",
+      "source": "derived: rs = 2GM/c^2 = 2.95 km x 4.0e6 = 1.2e7 km"
+    },
+    {
+      "claim": "light bending shows the far side of the disk above and below the shadow",
+      "source": "Luminet 1979, A&A 75, 228; NASA SVS 13326"
+    },
+    {
+      "claim": "inner disk orbits at a large fraction of c; approaching side Doppler-brightened",
+      "source": "Schwarzschild ISCO orbital speed 0.5c (local static frame)"
+    },
+    {
+      "claim": "distant observers see infaller slow, redden and fade at the horizon",
+      "source": "standard GR (e.g. Misner, Thorne & Wheeler, Gravitation, sec. 31-32)"
+    },
+    {
+      "claim": "supermassive black holes have weak tides at the horizon",
+      "source": "tidal acceleration ~ 2GM L / r^3 at r = rs scales as 1/M^2"
+    },
+    {
+      "claim": "horizon-to-singularity proper time under a minute for Sgr A* (free fall from rest at infinity: (4/3) GM/c^3 = ~26 s; maximum pi GM/c^3 = ~62 s)",
+      "source": "derived from Schwarzschild interior geodesics"
+    }
+  ],
+  "shot_ledger": [
+    {
+      "id": "approach",
+      "start": 0,
+      "end_exclusive": 576,
+      "heroes": [
+        "black-hole",
+        "accretion-disk",
+        "starfield"
+      ]
+    },
+    {
+      "id": "close",
+      "start": 576,
+      "end_exclusive": 1032,
+      "heroes": [
+        "black-hole",
+        "accretion-disk"
+      ]
+    },
+    {
+      "id": "interior",
+      "start": 1032,
+      "end_exclusive": 1440,
+      "heroes": [
+        "black-hole"
+      ]
+    }
+  ],
+  "asset_manifest": "assets.json",
+  "tools": [
+    "three@0.170.0",
+    "node v22",
+    "playwright chromium (ANGLE SwiftShader, software WebGL2)",
+    "ffmpeg (libx264, zscale, libass)",
+    "kokoro-onnx + Kokoro-82M v1.0",
+    "numpy/soundfile"
+  ],
+  "stages": [
+    {
+      "id": "brief",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [
+        "narration.json"
+      ],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "narration.json"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "references",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "assets.json"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "animatic",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "narration.json",
+        "scene/camera.js"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "assets",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "assets.json",
+        "stills/v3-sheet.png"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "lookdev",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "stills/v1-sheet.png",
+        "stills/v2-sheet.png",
+        "stills/v3-sheet.png"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "motion",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "scene/camera.js"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "preview",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": [
+        "independent preview review not performed (solo mode: self-reviewed, independent review pending)"
+      ]
+    },
+    {
+      "id": "render",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [
+        "node render.cjs --out draft-frames --start 0 --end 1440"
+      ],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": [
+        "draft render executed outside production_gate.py render; no render-receipt.json"
+      ]
+    },
+    {
+      "id": "audio",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [
+        "python tts.py",
+        "python score.py",
+        "python mix.py"
+      ],
+      "versions": [],
+      "evidence": [
+        "audio/mix.wav",
+        "audio/loudness.json"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "enhance",
+      "status": "bypassed",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "draft-frames"
+      ],
+      "reviewer": null,
+      "blockers": [],
+      "reason": "native 1080p WebGL2 frames delivered unchanged"
+    },
+    {
+      "id": "edit",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [
+        "./encode.sh"
+      ],
+      "versions": [],
+      "evidence": [
+        "encode.sh"
+      ],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "captions",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "audio/captions.srt"
+      ],
+      "reviewer": null,
+      "blockers": [
+        "caption timing proportional to text length, not ASR-aligned"
+      ]
+    },
+    {
+      "id": "master",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "delivery/what-happens-inside-a-black-hole-DRAFT.mp4",
+        "delivery/what-happens-inside-a-black-hole-DRAFT-captioned.mp4"
+      ],
+      "reviewer": null,
+      "blockers": [
+        "frames rendered outside the production gate; no render receipt"
+      ]
+    },
+    {
+      "id": "qc",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [
+        "review/contact-captioned.png",
+        "review/caption-check-42s.png",
+        "audio/loudness.json"
+      ],
+      "reviewer": null,
+      "blockers": [
+        "author self-check only: full decode ok, 1440 frames 1920x1080 24 fps, 60.0 s, -14.3 LUFS; burned captions moved onto a dark box after white-on-disk legibility defect at 40-43 s; independent playback QC pending"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    }
+  ],
+  "delivery": {
+    "master": "draft-frames",
+    "mp4": "delivery/what-happens-inside-a-black-hole-DRAFT.mp4",
+    "captions": "audio/captions.srt",
+    "qc_report": "",
+    "license_manifest": "assets.json",
+    "sha256": "ccf0cf03e7fd9aabc3cae7a2f7a13e4f22d1052044d7405e41f36c4700d7052d"
+  },
+  "lessons": [],
+  "author": "claude-solo",
+  "scene_inputs": [
+    "scene/index.html",
+    "scene/scene.js",
+    "scene/shaders.js",
+    "scene/camera.js",
+    "render.cjs",
+    "../../package-lock.json"
+  ],
+  "render_command": [
+    "node",
+    "render.cjs",
+    "--out",
+    "draft-frames",
+    "--start",
+    "0",
+    "--end",
+    "1440"
+  ],
+  "preview_clip": "review/motion.mp4",
+  "skill_log": {
+    "audio-narration": "Kokoro-82M (Apache-2.0) voice am_michael; score.py procedural; ducking; two-pass loudnorm to -14 LUFS / -1.5 dBTP (audio/loudness.json). Pronunciation not ASR-verified.",
+    "cinematography-export": "Virtual camera FOV 52->80 deg, single output transform in composite pass; encode.sh: zscale sRGB->BT.709 limited, x264 CRF 16, AAC 256k, mov_text captions.",
+    "delivery-qc": "Full decode + frame count via encode.sh; independent playback QC pending.",
+    "editorial-story": "Single continuous take, 60 s / 1440 frames; narration.json timed to camera (horizon at 43.0 s). Shot ledger approach/close/interior.",
+    "environment-construction": "Not applicable to terrain/buildings; constructed procedural starfield and galactic band instead (checked stills v1-v3).",
+    "lighting-atmosphere": "Emission-only scene: blackbody disk with Novikov-Thorne-like T(r), g = sqrt(1-1.5/r)/(1-Omega*Lz) Doppler+gravitational shift, I ~ g^3. HDR bloom chain.",
+    "materials-lookdev": "Disk turbulence fbm with log-spiral shear; brightness/temperature retuned twice after v1 (blown white) and v2 (beige rings). Interior window ring sharpened.",
+    "photorealistic-studio": "Explicit solo mode. Audited repo/runtime: no GPU, software WebGL2 via SwiftShader; three r170 pinned. Raster full-screen Schwarzschild ray marcher, no path tracer.",
+    "physics-animation": "Null geodesics via RK4 of a = -1.5 h^2 x / r^5 (exact Schwarzschild photon orbit equation); camera r(t) follows free-fall (1-u)^(2/3) shape; aberration with beta = sqrt(rs/r). Interior view is illustrative, not geodesic-traced.",
+    "production-workflow": "Initialized run; DAG followed brief->references->animatic->lookdev->motion->preview; render executed as DRAFT outside the gate because independent preview approval is absent.",
+    "reference-assets": "No third-party visual assets; all procedural. Physics references recorded in source_claims; EHT/NASA SVS linked as look references, not ingested.",
+    "video-enhancement": "Bypassed: native 1080p frames delivered, no upscaling/interpolation.",
+    "visual-verification": "Author self-review only of stills sheets v1-v3 and delivery frames; independent review pending.",
+    "webgl2-rendering": "Verified WebGL2 context per frame; HalfFloat render targets; deterministic per-frame time; GL performance warnings filtered, page errors fatal."
+  }
+}

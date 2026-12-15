@@ -1,0 +1,16 @@
+{
+  "assets": [
+    {"id": "black-hole", "file": "scene/shaders.js", "reference": "https://eventhorizontelescope.org/blog/astronomers-reveal-first-image-black-hole-heart-our-galaxy",
+     "license": "author-generated procedural shader (no third-party assets)", "rights_verified": true, "geometry": "final",
+     "materials_verified": false, "material_evidence": "stills/v3-sheet.png"},
+    {"id": "accretion-disk", "file": "scene/shaders.js", "reference": "https://svs.gsfc.nasa.gov/13326",
+     "license": "author-generated procedural shader", "rights_verified": true, "geometry": "final",
+     "materials_verified": false, "material_evidence": "stills/v3-sheet.png"},
+    {"id": "starfield", "file": "scene/shaders.js", "reference": "procedural hash starfield + galactic band (illustrative, not a real sky catalogue)",
+     "license": "author-generated", "rights_verified": true, "geometry": "final", "materials_verified": false, "material_evidence": "stills/v2-sheet.png"},
+    {"id": "voice", "file": "audio/voice.wav", "reference": "Kokoro-82M v1.0 voice am_michael via kokoro-onnx model-files-v1.0",
+     "license": "Kokoro-82M Apache-2.0 (hexgrad/Kokoro-82M); kokoro-onnx MIT", "rights_verified": true, "geometry": "n/a", "materials_verified": true, "material_evidence": "audio/narration-timing.json"},
+    {"id": "score", "file": "audio/score.wav", "reference": "score.py (procedural synthesis, seed 7)", "license": "author-generated", "rights_verified": true,
+     "geometry": "n/a", "materials_verified": true, "material_evidence": "audio/loudness.json"}
+  ]
+}

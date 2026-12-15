@@ -1,0 +1,13 @@
+{
+  "voice": "am_michael",
+  "speed": 0.92,
+  "lines": [
+    {"start": 2.5,  "text": "This is a black hole, four million times the mass of the Sun, squeezed into a region smaller than Mercury's orbit."},
+    {"start": 11.0, "text": "Its gravity bends light. That's why you can see the far side of the glowing disk, wrapped over the top and under the bottom."},
+    {"start": 20.5, "text": "The gas orbits at a large fraction of the speed of light. The side rushing toward you looks brighter and bluer."},
+    {"start": 29.0, "text": "To anyone watching from far away, you would seem to slow down, redden, and freeze at the edge."},
+    {"start": 36.0, "text": "But for you, nothing special happens. A black hole this big has gentle tides, so you cross the event horizon in one piece."},
+    {"start": 45.4, "text": "Now every path leads inward. Looking back, the whole universe shrinks into a fading circle."},
+    {"start": 52.5, "text": "Within a minute, you reach the center, where our physics breaks down."}
+  ]
+}
