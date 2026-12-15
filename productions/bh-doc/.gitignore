@@ -1,0 +1,9 @@
+# large or regenerable outputs stay local
+frames/
+preview-frames/
+animatic-frames/
+delivery/
+models/
+*.wav
+*.mp4
+!review/*.mp4

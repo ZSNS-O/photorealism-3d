@@ -1,0 +1,45 @@
+{
+  "id": "BH-REVIEW-QC",
+  "skill": "delivery-qc",
+  "owner": "l2-qc-sonnet-02",
+  "reviewer": "n/a (is the reviewer)",
+  "dependencies": [
+    "render receipt",
+    "BH-AUDIO-01"
+  ],
+  "allowed_paths": [
+    "productions/bh-doc/qc-review.json",
+    "productions/bh-doc/review/notes-qc-*.md"
+  ],
+  "input_artifacts": [
+    "delivery/*",
+    "qc report",
+    "assets.json"
+  ],
+  "acceptance_checks": [
+    "watched delivery frames incl. cuts and high-motion",
+    "sound and sync",
+    "captions",
+    "rights",
+    "no major defects"
+  ],
+  "expected_outputs": [
+    "qc-review.json"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "blocked-on-dependencies",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}

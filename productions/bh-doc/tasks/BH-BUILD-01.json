@@ -1,0 +1,50 @@
+{
+  "id": "BH-BUILD-01",
+  "skill": "photorealistic-studio",
+  "owner": "w-c-sonnet-01 (construction worker)",
+  "reviewer": "l2-visualdir-sonnet-01",
+  "dependencies": [
+    "BH-EDIT-01 approved"
+  ],
+  "allowed_paths": [
+    "productions/bh-doc/scene/",
+    "productions/bh-doc/render.cjs",
+    "productions/bh-doc/render.sh",
+    "productions/bh-doc/review/",
+    "productions/bh-doc/evidence/"
+  ],
+  "input_artifacts": [
+    "edit/shot-ledger.json (locked)",
+    "assets.json",
+    "references/"
+  ],
+  "acceptance_checks": [
+    "material close-ups (disk, star surface, galaxy) rendered at 1080p",
+    "six representative frames per chapter",
+    "motion pilot >= 3 s at 24 fps incl. highest-risk motion (dive + horizon)",
+    "deterministic: re-render of one frame is byte-identical",
+    "page errors fatal, WebGL2 verified per frame"
+  ],
+  "expected_outputs": [
+    "review/preview-motion.mp4",
+    "review/stills/*.png",
+    "evidence/*.png",
+    "evidence/determinism.json"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "blocked-on-dependencies",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}

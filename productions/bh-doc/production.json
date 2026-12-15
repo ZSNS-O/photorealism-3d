@@ -1,0 +1,232 @@
+{
+  "production_id": "bh-doc",
+  "target": {
+    "duration_seconds": 60,
+    "fps": 24,
+    "width": 1920,
+    "height": 1080,
+    "language": "en",
+    "color_pipeline": "linear HDR half-float -> bloom -> ACES fit -> sRGB display PNG -> zscale sRGB to BT.709 limited",
+    "loudness_target_lufs": -14
+  },
+  "budget": {
+    "paid_services_authorized": false,
+    "max_render_hours": 3
+  },
+  "source_claims": [],
+  "shot_ledger": [],
+  "asset_manifest": "",
+  "tools": [],
+  "stages": [
+    {
+      "id": "brief",
+      "status": "complete",
+      "inputs": [],
+      "outputs": [
+        "brief.md",
+        "tasks/dag.json"
+      ],
+      "commands": [
+        "python scripts/validate.py",
+        "npm run check",
+        "python scripts/render_starter.py --software --seconds 0.041667 --out runs/baseline",
+        "python scripts/image_qc.py runs/baseline --out runs/baseline-qc.json"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 1243 (playwright)",
+        "python 3 + numpy/Pillow/playwright per requirements-dev.txt"
+      ],
+      "evidence": [
+        "brief.md",
+        "tasks/dag.json"
+      ],
+      "reviewer": "user (selected team mode + re-plan)",
+      "blockers": []
+    },
+    {
+      "id": "references",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "animatic",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "assets",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "lookdev",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "motion",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "preview",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "render",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "audio",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "enhance",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "edit",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "captions",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "master",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "qc",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    },
+    {
+      "id": "release",
+      "status": "pending",
+      "inputs": [],
+      "outputs": [],
+      "commands": [],
+      "versions": [],
+      "evidence": [],
+      "reviewer": null,
+      "blockers": []
+    }
+  ],
+  "delivery": {
+    "master": "",
+    "mp4": "",
+    "captions": "",
+    "qc_report": "",
+    "license_manifest": "",
+    "sha256": ""
+  },
+  "lessons": [],
+  "author": "w-c-sonnet-01",
+  "scene_inputs": [],
+  "render_command": [],
+  "preview_clip": "",
+  "skill_log": {
+    "audio-narration": "",
+    "cinematography-export": "",
+    "delivery-qc": "",
+    "editorial-story": "",
+    "environment-construction": "",
+    "lighting-atmosphere": "",
+    "materials-lookdev": "",
+    "photorealistic-studio": "Team mode (user-selected). Audit: no GPU; software WebGL2 via SwiftShader; three r170 pinned; starter one-frame smoke + image_qc passed (runs/baseline-qc.json). Raster baseline only; no path tracer pilot needed (no path tracing used).",
+    "physics-animation": "",
+    "production-workflow": "L0 loaded production/workflow.json DAG, created this record, assigned tasks/*.json contracts (only required specialists: S01/S02 research, editorial, construction, audio, L1, L2), set budget (no paid services, 3 render hours, 3 correction rounds).",
+    "reference-assets": "",
+    "video-enhancement": "",
+    "visual-verification": "",
+    "webgl2-rendering": ""
+  }
+}

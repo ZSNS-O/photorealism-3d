@@ -1,0 +1,49 @@
+{
+  "id": "BH-AUDIO-01",
+  "skill": "audio-narration",
+  "owner": "w-c-sonnet-02 (audio worker)",
+  "reviewer": "l2-visualdir-sonnet-01 + qc reviewer",
+  "dependencies": [
+    "BH-EDIT-01 approved"
+  ],
+  "allowed_paths": [
+    "productions/bh-doc/audio/",
+    "productions/bh-doc/tts.py",
+    "productions/bh-doc/score.py",
+    "productions/bh-doc/mix.py"
+  ],
+  "input_artifacts": [
+    "narration.json (locked)",
+    "edit/shot-ledger.json"
+  ],
+  "acceptance_checks": [
+    "voice model + voice license verified and recorded",
+    "stems: dialogue, music, effects WAV 48 kHz",
+    "two-pass loudness -14 LUFS / <= -1 dBTP measured",
+    "captions SRT checked against ASR transcript and manually"
+  ],
+  "expected_outputs": [
+    "audio/stems/*.wav",
+    "audio/mix.wav",
+    "audio/captions.srt",
+    "audio/loudness.json",
+    "audio/asr-check.json",
+    "audio/voice-license.md"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "blocked-on-dependencies",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}

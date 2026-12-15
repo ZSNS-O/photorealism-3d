@@ -1,0 +1,42 @@
+{
+  "id": "BH-REVIEW-PREVIEW",
+  "skill": "visual-verification",
+  "owner": "l2-visualdir-sonnet-01",
+  "reviewer": "n/a (is the reviewer)",
+  "dependencies": [
+    "BH-BUILD-01"
+  ],
+  "allowed_paths": [
+    "productions/bh-doc/preview-review.json",
+    "productions/bh-doc/review/notes-preview-*.md"
+  ],
+  "input_artifacts": [
+    "review/*",
+    "evidence/*",
+    "references/*"
+  ],
+  "acceptance_checks": [
+    "inspect actual pixels and motion",
+    "shot notes with frame refs for every ledger shot",
+    "decision approved only with no major defects"
+  ],
+  "expected_outputs": [
+    "preview-review.json"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "blocked-on-dependencies",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}

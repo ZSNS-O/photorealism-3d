@@ -1,0 +1,43 @@
+{
+  "id": "BH-REF-01",
+  "skill": "reference-assets",
+  "owner": "w-a-sonnet-01 (S01/S02 research worker)",
+  "reviewer": "l1-techdir-sonnet-01",
+  "dependencies": [],
+  "allowed_paths": [
+    "productions/bh-doc/references/",
+    "productions/bh-doc/assets.json",
+    "productions/bh-doc/claims.json"
+  ],
+  "input_artifacts": [
+    "brief.md"
+  ],
+  "acceptance_checks": [
+    "every claim C1-C9 has a local file or a derivation note",
+    "every downloaded file has sha256, source URL, license URL, license text summary, retrieved_at, usage (reference-only vs embeddable)",
+    "no unlicensed image is embedded in the film",
+    "asset.json records per templates/asset.json"
+  ],
+  "expected_outputs": [
+    "references/*.{jpg,png,pdf,html}",
+    "references/dossier.json",
+    "claims.json",
+    "references/README.md"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "ready",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}

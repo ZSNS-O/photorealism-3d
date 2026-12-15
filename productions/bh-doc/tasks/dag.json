@@ -1,0 +1,25 @@
+{
+  "BH-REF-01": [],
+  "BH-EDIT-01": [
+    "BH-REF-01"
+  ],
+  "BH-BUILD-01": [
+    "BH-EDIT-01"
+  ],
+  "BH-AUDIO-01": [
+    "BH-EDIT-01"
+  ],
+  "BH-REVIEW-PREVIEW": [
+    "BH-BUILD-01"
+  ],
+  "GATED-RENDER": [
+    "BH-REVIEW-PREVIEW"
+  ],
+  "BH-REVIEW-QC": [
+    "GATED-RENDER",
+    "BH-AUDIO-01"
+  ],
+  "RELEASE": [
+    "BH-REVIEW-QC"
+  ]
+}

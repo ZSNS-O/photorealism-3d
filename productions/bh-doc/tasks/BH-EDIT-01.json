@@ -1,0 +1,49 @@
+{
+  "id": "BH-EDIT-01",
+  "skill": "editorial-story",
+  "owner": "w-c-sonnet-01 (editorial worker)",
+  "reviewer": "l2-visualdir-sonnet-01",
+  "dependencies": [
+    "BH-REF-01"
+  ],
+  "allowed_paths": [
+    "productions/bh-doc/edit/",
+    "productions/bh-doc/scene/",
+    "productions/bh-doc/narration.json",
+    "productions/bh-doc/animatic/",
+    "productions/bh-doc/review/animatic*"
+  ],
+  "input_artifacts": [
+    "brief.md",
+    "claims.json",
+    "films/blackhole/ (baseline code, read-only copy allowed)"
+  ],
+  "acceptance_checks": [
+    "frame-accurate shot ledger 0..1440 with no gaps/overlaps",
+    "narration timed with placeholder TTS fits every shot",
+    "timed animatic at actual speed (proxy resolution) exists",
+    "captions do not collide with graphics"
+  ],
+  "expected_outputs": [
+    "edit/shot-ledger.json",
+    "narration.json",
+    "review/animatic.mp4",
+    "review/animatic-contact.png"
+  ],
+  "budget": {
+    "context_packet_estimated_tokens": 6000,
+    "output_tokens": 4000,
+    "max_attempts": 3,
+    "spend_limit": "no paid services; user-approved local compute"
+  },
+  "status": "blocked-on-dependencies",
+  "stop_conditions": [
+    "missing mandatory evidence",
+    "budget exhausted",
+    "unsupported capability",
+    "license cannot be verified"
+  ],
+  "runtime": "claude",
+  "model_alias": "Sonnet 5.5",
+  "effort": "high"
+}
