@@ -1,0 +1,61 @@
+{
+ "voice": "bm_george",
+ "speed": 1.0,
+ "lines": [
+  {
+   "id": "intro",
+   "start": 2.0,
+   "text": "In the summer of 1939, Europe was one step from war. Here is how that step was taken."
+  },
+  {
+   "id": "munich",
+   "start": 10.3,
+   "text": "September 1938. In Munich, Hitler, Chamberlain, Daladier and Mussolini agree that Germany may take the Sudetenland. Czechoslovakia is not at the table."
+  },
+  {
+   "id": "peace",
+   "start": 23.0,
+   "text": "Chamberlain flies home promising peace for our time."
+  },
+  {
+   "id": "march",
+   "start": 27.7,
+   "text": "Six months later, in March 1939, German troops occupy Prague. Britain and France now guarantee Poland."
+  },
+  {
+   "id": "pact",
+   "start": 37.9,
+   "text": "On the twenty-third of August, Ribbentrop and Molotov sign a non-aggression pact in Moscow. A secret protocol splits Poland along the Narew, Vistula and San rivers."
+  },
+  {
+   "id": "gleiwitz",
+   "start": 50.6,
+   "text": "On the night of the thirty-first, SS men led by Alfred Naujocks stage a fake Polish attack on the German radio station at Gleiwitz. A murdered prisoner, Franciszek Honiok, is left behind as evidence."
+  },
+  {
+   "id": "dawn",
+   "start": 66.2,
+   "text": "Shortly before five the next morning, German bombers strike the town of Wieluń, and the old battleship Schleswig-Holstein opens fire on the Polish depot at Westerplatte."
+  },
+  {
+   "id": "invasion",
+   "start": 78.4,
+   "text": "German armies cross the border from the west, from East Prussia, and from Slovakia. Hitler tells the Reichstag he is only returning fire."
+  },
+  {
+   "id": "london",
+   "start": 88.7,
+   "text": "On the third of September, Britain's ultimatum expires. Chamberlain tells the nation by radio: this country is at war with Germany. France follows that afternoon."
+  },
+  {
+   "id": "east",
+   "start": 101.0,
+   "text": "On the seventeenth, the Red Army invades from the east. Warsaw capitulates on the twenty-eighth. The last Polish units lay down their arms on the sixth of October."
+  },
+  {
+   "id": "end",
+   "start": 113.7,
+   "text": "Poland was divided. The Second World War had begun."
+  }
+ ]
+}

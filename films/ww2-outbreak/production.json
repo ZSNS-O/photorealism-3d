@@ -1,0 +1,339 @@
+{
+ "production_id": "ww2-outbreak",
+ "target": {
+  "duration_seconds": 122,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "language": "en-GB",
+  "color_pipeline": "sRGB / ACES filmic tone map -> BT.709 limited",
+  "loudness_target_lufs": -16
+ },
+ "budget": {
+  "paid_services_authorized": false,
+  "max_render_hours": 1
+ },
+ "source_claims": [
+  {
+   "claim": "Munich Agreement signed early 30 Sep 1938 by Hitler, Chamberlain, Daladier, Mussolini; Czechoslovakia excluded",
+   "sources": "https://en.wikipedia.org/wiki/Munich_Agreement"
+  },
+  {
+   "claim": "'Peace for our time', 30 Sep 1938",
+   "sources": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1933-1938/chamberlains-peace-for-our-time-speech"
+  },
+  {
+   "claim": "15 Mar 1939 occupation of Bohemia-Moravia; 31 Mar 1939 guarantee to Poland",
+   "sources": "https://en.wikipedia.org/wiki/United_Kingdom_declaration_of_war_on_Germany_(1939)"
+  },
+  {
+   "claim": "23 Aug 1939 pact; secret protocol Narew-Vistula-San line; Stalin present",
+   "sources": "https://sourcebooks.web.fordham.edu/mod/1939pact.asp"
+  },
+  {
+   "claim": "Gleiwitz incident 31 Aug, Naujocks, Franciszek Honiok",
+   "sources": "https://en.wikipedia.org/wiki/Gliwice_incident"
+  },
+  {
+   "claim": "Wielu\u0144 bombed and Schleswig-Holstein fires on Westerplatte ~04:40-04:45 1 Sep",
+   "sources": "https://en.wikipedia.org/wiki/Timeline_of_the_invasion_of_Poland"
+  },
+  {
+   "claim": "Hitler Reichstag 1 Sep 'since 5:45 returning fire'",
+   "sources": "https://en.wikipedia.org/wiki/September_1939"
+  },
+  {
+   "claim": "3 Sep: British ultimatum expires 11:00, broadcast 11:15; French ultimatum 17:00",
+   "sources": "https://history.blog.gov.uk/2019/09/03/diplomatic-countdown-to-war"
+  },
+  {
+   "claim": "17 Sep Soviet invasion; Warsaw capitulates 28 Sep; Kock ends 6 Oct",
+   "sources": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+  }
+ ],
+ "shot_ledger": [
+  {
+   "id": "map-munich-pact",
+   "start": 0,
+   "end_exclusive": 1210,
+   "heroes": [
+    "europe-map"
+   ]
+  },
+  {
+   "id": "gleiwitz",
+   "start": 1210,
+   "end_exclusive": 1584,
+   "heroes": [
+    "gleiwitz-tower"
+   ]
+  },
+  {
+   "id": "westerplatte",
+   "start": 1584,
+   "end_exclusive": 1877,
+   "heroes": [
+    "schleswig-holstein"
+   ]
+  },
+  {
+   "id": "map-invasion",
+   "start": 1877,
+   "end_exclusive": 2126,
+   "heroes": [
+    "europe-map"
+   ]
+  },
+  {
+   "id": "london-radio",
+   "start": 2126,
+   "end_exclusive": 2414,
+   "heroes": [
+    "wireless-set"
+   ]
+  },
+  {
+   "id": "map-east-end",
+   "start": 2414,
+   "end_exclusive": 2928,
+   "heroes": [
+    "europe-map"
+   ]
+  }
+ ],
+ "asset_manifest": "assets.json",
+ "tools": [
+  "three 0.170.0",
+  "playwright chromium (ANGLE SwiftShader)",
+  "kokoro-onnx 0.4 / Kokoro-82M v1.0",
+  "ffmpeg",
+  "numpy",
+  "shapely"
+ ],
+ "stages": [
+  {
+   "id": "brief",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "references",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [
+    "/mnt/project-files/ww2-outbreak/fact-check.md",
+    "production.json#source_claims"
+   ],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "animatic",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "assets",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [
+    "assets.json",
+    "data/europe-1938.json",
+    "tools/prep_map.py"
+   ],
+   "reviewer": null,
+   "blockers": [
+    "Hero geometry (tower, ship, radio) is procedural and stylised, not reference-measured; no licensed scans used."
+   ]
+  },
+  {
+   "id": "lookdev",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "motion",
+   "status": "complete",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "preview",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": [
+    "Independent preview review pending (solo mode, self-reviewed only)."
+   ]
+  },
+  {
+   "id": "render",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "audio",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "enhance",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "edit",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "captions",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "master",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "qc",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  },
+  {
+   "id": "release",
+   "status": "pending",
+   "inputs": [],
+   "outputs": [],
+   "commands": [],
+   "versions": [],
+   "evidence": [],
+   "reviewer": null,
+   "blockers": []
+  }
+ ],
+ "delivery": {
+  "master": "",
+  "mp4": "",
+  "captions": "",
+  "qc_report": "",
+  "license_manifest": "",
+  "sha256": ""
+ },
+ "lessons": [],
+ "author": "claude-opus-5-5 (solo mode)",
+ "scene_inputs": [
+  "index.html",
+  "scene/scene.js",
+  "scene/map.js",
+  "scene/vignettes.js",
+  "scene/util.js",
+  "data/europe-1938.json",
+  "render.cjs",
+  "../../package-lock.json"
+ ],
+ "render_command": [
+  "node",
+  "render.cjs",
+  "--out",
+  "frames",
+  "--width",
+  "1280",
+  "--height",
+  "720"
+ ],
+ "preview_clip": "review/preview.mp4",
+ "skill_log": {
+  "audio-narration": "",
+  "cinematography-export": "",
+  "delivery-qc": "",
+  "editorial-story": "",
+  "environment-construction": "",
+  "lighting-atmosphere": "",
+  "materials-lookdev": "",
+  "photorealistic-studio": "",
+  "physics-animation": "",
+  "production-workflow": "",
+  "reference-assets": "",
+  "video-enhancement": "",
+  "visual-verification": "",
+  "webgl2-rendering": ""
+ },
+ "notes": "Draft test film. Rendered outside production_gate.py render because no independent preview approval exists; no render receipt."
+}
