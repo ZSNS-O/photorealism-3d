@@ -1,0 +1,208 @@
+{
+  "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; not the author w-c-sonnet-01; construction files not edited)",
+  "reviewed_commit": "6fc2cae (branch HEAD da23b3a only adds decisions D6-D9; no animatic, ledger, narration or scene file differs between the two)",
+  "task": "BH-EDIT-01 editorial lock review (480x270 timed animatic)",
+  "round": 1,
+  "decision": "changes_requested",
+  "decision_reason": "4 major defects block editorial lock (horizon-crossing pop to black; S13 probe never reddens/fades; S11->S12 cut contradicts the narration for 1.3 s; fact/illustration disclosure cannot be read in its 3.0 s hold). No critical defects. Structure, shot variety, camera variety, screen-direction continuity and facts are sound; the fixes are local. Correct the two highest-impact picture defects (D1, D2) in round 1, the two edit/graphics defects (D3, D4) in round 2, minors in round 3 if budget remains; no major may be waived.",
+  "evidence_inspected": {
+    "media": "review/animatic.mp4 sha256 126ab132... equals the author's recorded hash. ffprobe: h264 480x270 yuv420p, r_frame_rate 24/1, nb_read_frames (counted) 1440, duration 60.000000 s; aac 48 kHz mono 60.000000 s; full decode (ffmpeg -f null) exit 0, no stderr.",
+    "frames": "101 frames extracted from the mp4 with ffmpeg: first, +12, middle, -13, last of every shot, the frame before every cut, every 4th frame 1120-1180, and every frame 1144-1153. Per-shot contact sheets and enlarged 2x crops opened with Read. Also opened review/animatic-contact.png.",
+    "pixels_measured": "mean luma and frame-to-frame mean |dLuma| of all 1440 decoded frames; probe colour/position tracked by pixel in S11/S12/S13; disclosure panel pixel energy over time in S17; consecutive-frame disk motion in S12.",
+    "audio": "voiced segments recovered from the mp4 audio track by RMS envelope (20 voiced segments) and compared with narration.json and the ledger.",
+    "limits": "I could not watch the clip in real time (no player). Motion judgements rest on dense frame sequences and per-frame measurements; temporal shimmer and real-time pacing feel are therefore only partly evaluated (see D10). Voice quality and speed were judged from timing data, not by ear."
+  },
+  "shot_notes": {
+    "S01-hook": "0-78 (3.25 s). f0 black, f12 fully faded in. Extreme-wide, long-lens dolly-in; hole small (about 200x60 px) and dim (mean luma 12) so the 'striking image' is modest but readable; disk bright side is screen-left. Title 'What happens if you fall into a black hole?' is centred under the hole; the 'A SHORT DOCUMENTARY' kicker touches the lower arc of the lensed disk (f12, f39). From f39 the burned caption repeats the identical question at the bottom (duplicate, see D5). Title is already fading at f77 so it does not hold to the cut as the ledger says (minor).",
+    "S02-star": "78-144 (2.75 s). Wide-medium push-in plus orbit on a red supergiant (mean luma 77). Chapter card '01 ORIGIN' top-left from about f90, label 'A red supergiant' from f111 at left, caption bottom-centre; no collisions. Convective granulation readable. Cut from S01 is a luma jump of 52 (dark hook to bright star), acceptable for a change of subject. f143 -> S03 f144 is a clean match cut (dLuma 5).",
+    "S03-collapse": "144-192 (2.0 s). Dolly-out with rising shake; star whitens (f156 nearly clipped white, luma 97) and shrinks to a point by f191, as the ledger intends. Card 'The fuel runs out and the core collapses' sits at mid-left and overlaps the star's glow at f156/f179 (minor). Narration 'collapses and they explode' is on screen, so picture and VO agree.",
+    "S04-supernova": "192-240 (2.0 s). Flash then a soft lavender annulus. 'SUPERNOVA' title is white over a near-white shell and is hard to read at f216 (minor, D9). Shell is a smooth blurred ring; no filaments are readable (ledger acceptance asks for readable filaments) - lookdev item for BH-BUILD-01, not an editorial blocker. VO says 'supernova' at about 7.4-7.7 s, about 0.4 s before the flash at 8.0 s; acceptable lead. Closing card is clear of the caption band; shell dims toward the cut as planned.",
+    "S05-galaxy": "240-354 (4.75 s). Descending crane over a face-on spiral galaxy; chapter card '02 WHERE AND HOW BIG'; 'You are here / about 26,000 light-years away' marker at f297 (right edge of text at x=467 of 480, tight but inside), 'Sagittarius A* / about 4 million times the Sun's mass' from about f300. Wording matches D5/claims C2. Galaxy centre is on the optical axis at f353, so the cut into S06 reads as a zoom into the core (good match cut). The 'You are here' marker has gone by f341, so the 26,000 ly figure is only on screen for about 1.5 s while VO says it later in S06 (minor).",
+    "S06-core": "354-474 (5.0 s). Wide push-in with azimuth drift on the lensed disk, hole centred as in S01, bright side screen-left. First real look at the hole: good. Card 'Sagittarius A*: about four million times the Sun's mass' duplicates the caption line spoken at the same time (f366-f414, D5). Disk textures show fine streaking (build item). Last frame f473 is bright (luma 41) and the cut into S07 jumps to luma 0.8.",
+    "S07-scale": "474-564 (3.75 s). Top-down diagram: dashed Mercury ring and a solid horizon ring drawn to scale (measured about 68 px vs 14 px radius, ratio about 4.8, ledger 4.9; claims C3 0.204 is respected), card 'The horizon is about a fifth of the Sun-to-Mercury distance', faint lensed shadow about 2.8 rs unlabeled, so 'shadow is not the horizon' is respected. f474-f499 (26 frames, 1.08 s) have mean luma below 3: only stars and a barely visible arc, and the rings are not yet drawn until about f486. After the bright S06 this reads as a dead beat, and the whole shot has mean luma 3.3 (minor, D6). The caption 'Its event horizon is smaller than Mercury's orbit' starts f480 and the Mercury ring is up by about f490: synced.",
+    "S08-anatomy": "564-690 (5.25 s). Medium dolly-in with a small rise; chapter card '03 ANATOMY'; three leader-line labels 'Far side of the disk', 'Dark shadow', 'Underside' land on the right features at f627, f677, f689 (checked at 2x). Sub-lines ('the horizon hides inside it') are very small and low contrast at 480x270 (proxy-scale issue). 'Dark shadow' label box sits over the bright lower-left disk but stays legible. Lowest graphic edge 0.78 of height, clear of captions (0.91). Bright approaching side screen-left, consistent with S01. Good teaching shot; narration L05 matches exactly (23.8-28.4 s inside 23.5-28.75 s).",
+    "S09-edge-on": "690-744 (2.25 s). Near edge-on orbit; the disk is a thin blade crossing in front of the shadow. Left (approaching) side is visibly brighter at f717 and f731; card 'Relativistic Doppler beaming / approaching gas looks brighter, receding gas dimmer' (C5 per D6) readable. VO 'Gas rushing toward us looks brighter' (29.0-30.8 s) lands in this shot. Strong change of silhouette from S08: good variety. Roll ease and orbit are smooth across 4-frame sampling.",
+    "S10-flyby": "744-828 (3.5 s). Wide-lens fly-by over the inner disk, hole upper centre, disk fills the lower half: the most dynamic shot. Card 'In the inner disk, gas can circle at around half the speed of light' duplicates the caption (D5). Mean luma 64; cut out to S11 is a luma drop of 65 (D8). Disk streak texture shows horizontal smearing in the foreground. Median frame-to-frame change 9.1 (disk rotation, see D10).",
+    "S11-small-bh": "828-912 (3.5 s). Locked-off. The 'small' stellar-mass hole is rendered as a huge dark disc that fills the middle of the frame (about 160 px radius), no disk, mean luma 12; the probe enters at upper right (x about 432) and falls right-to-left, tracked at x 432 -> 303 and stretched into a thread by f899, with a stray fragment at upper right at f911 (reads as the thread breaking). Stretch is clearly visible, which meets the acceptance test. But nothing on screen shows the hole is small compared with S12's, which looks smaller and brighter, so the size contrast that this chapter is about is carried only by text (D7). Chapter card '04 SIZE DECIDES YOUR FATE' fine. Cut in is a luma jump of 65 from S10.",
+    "S12-giant-bh": "912-1014 (4.25 s). Full disk, giant hole, glowing probe right of centre. Card 'A giant black hole: you cross the horizon intact' appears at about f924 while the caption AND the voice still say 'tides stretch you like spaghetti before the horizon' until 39.3 s (f943), caption until 39.8 s (f955): the picture and the card say 'intact' while the sound says 'spaghetti' for 1.3 s of audio (D3). The probe only moves 19 px horizontally and 12 px vertically over the whole 4.25 s and stops by about f992, because the camera tracks it; there is no visible fall and the probe never reaches or crosses the shadow edge as the ledger acceptance requires (D7). It stays round, which is the intended message. Disk streaks boil (median frame difference 10.3 in a locked-off shot, D10). Luma 75 versus S11's 12 and S13's 29: exposure pumping (D8).",
+    "S13-watcher": "1014-1104 (3.75 s). Telephoto push (disk grows about 2x) with the white probe approaching the hole's right rim. Two clocks top-right: 'YOUR CLOCK' 00:03.7 vs 'YOUR CLOCK, SEEN FROM FAR AWAY' 00:03.3 at the end; chapter card '05 TWO POINTS OF VIEW'. The probe is pure white (RGB about 255,255,255, intensity high) in every sampled frame to the last (f1103); it neither reddens nor dims, although the card, caption and VO all say 'slow down, turn red and fade' and the ledger acceptance says 'Probe visibly reddens and dims'. Cause visible in scene/doc.js freezingProbe: rp = 1 + 11 exp(-t/1.8) is still 2.4 rs at t = 3.75 s (D2). Slowing is only shown by the clock difference (0.4 s). Bright side screen-left as before; probe approaches from right as in S11/S12.",
+    "S14-dive": "1104-1170 (2.75 s). First-person dive; HUD distance 9.43 rs -> 1.25 rs and speed 32.6% -> 89.5% c (matches sqrt(rs/r)); chapter card '06 THE FALL'; card 'Your clock keeps ticking normally' and caption 'For you, time keeps ticking normally' on screen together (D5). Camera motion and approach are strong and smooth to f1149 (luma 52 at f1140 decaying to 27 at f1149 as the shadow fills the frame). f1149 -> f1150: luma 27.3 -> 10.6 in one frame, the entire picture, HUD, chapter card, tag and card vanish in the same frame and a full-screen 'EVENT HORIZON CROSSED' banner appears on near-black (D1). The remaining 20 frames of the shot (f1150-1169, 0.83 s) are black with the banner. HUD panel is a hard-edged translucent rectangle that visibly cuts the bright disk (f1120-f1140) (minor, D9).",
+    "S15-interior": "1170-1254 (3.5 s). The S14->S15 'cut' at f1170 is invisible (dLuma 0.9) because both are black; the banner persists until about f1180 and the interior fades in over about 10 frames from a warm arc at the top. Then a good, clearly new image: a shrinking, reddened window ring with a Milky Way band, countdown 00:21.7 -> 00:11.4 labelled 'film time compressed'. Card 'Inside, every path leads inward' duplicates the caption (D5). Wide-angle, camera turn and shrinking ring give real variety from the dive.",
+    "S16-singularity": "1254-1332 (3.25 s). Push-in on the window; the ring shrinks to the bottom of frame and the picture is almost black from about f1315 (luma 2.5 at f1331), with the countdown reaching 00:00.1 at f1331. Card 'For Sagittarius A*: about half a minute of your own time' wording is per D1 and claim C9. Countdown runs 26 s -> 0 in about 6 s of film time (3.5x compression), disclosed only in tiny sub-text 'film time compressed'. The last 17 frames (0.7 s) are near-black with only the HUD; intended 'universe collapses' beat, acceptable.",
+    "S17-end": "1332-1440 (4.5 s). Black. 'SINGULARITY / Where known physics breaks down.' fades in f1338-f1350; the COMPUTED / ILLUSTRATIVE panel begins fading in at about f1356 and is fully on from f1368 to f1439: 3.0 s at full strength, 4.4 s from first appearance. It holds about 48 words (23 computed, 25 illustrative) plus the credit line, which is not readable in that time at normal reading speed (about 12 s needed at 240 wpm) while the VO is still speaking until 58.4 s (D4). Content is right: the split matches the brief's fact/illustration boundary. Caption sits at the bottom with no collision; the shot holds to the last frame (f1439) as intended. First 1.25 s (f1332-f1358) is near-black by design."
+  },
+  "defects": [
+    {
+      "id": "D1",
+      "shot": "S14-dive / S15-interior",
+      "frames": "1146-1153 (pop at 1149->1150); black banner 1150-1180",
+      "category": "continuity / crossing (camera and composition, temporal stability)",
+      "severity": "major",
+      "observed": "Mean luma goes 52 (f1140) -> 27.3 (f1149) -> 10.6 (f1150) -> 7.3 -> 5.3 -> 3.0 (f1157). At f1149 the frame still shows the full ring, disk and HUD (r = 1.25 rs); at f1150 everything (picture, HUD, chapter card, tag, card, caption box) is replaced by a dark vignette plus a full-screen 'EVENT HORIZON CROSSED' banner that sits on near-black for about 1.2 s (f1152-f1180). dLuma at the pop 27.5, the largest non-cut jump in the film. It reads as a hard cut or dip to black at the film's key moment, not as the calm 'no wall, no flash' crossing the ledger and brief ask for; no outside view is visible at all from f1150 to f1170. Author's own open_defect 1 is confirmed and understated (it is a single-frame pop, not a quick fade).",
+      "suspected_cause": "hypothesis: scene/doc.js enters the interior shader branch on the crossing frame itself (insideP floors at 1e-3 for t >= T_CROSS) and the interior render starts near-black, while overlay HUD/card are switched off by 'if (t < T_CROSS)' at the same instant, so nothing blends across the switch; the banner then fills the vacated screen.",
+      "owner": "w-c-sonnet-01 (editorial worker; scene/doc.js, shader inside-mix in BH-EDIT-01 allowed scene/ path); lookdev input from BH-BUILD-01 if the interior shader must change",
+      "proposed_fix": "Make the crossing continuous: ramp the interior mix over about 10-14 frames (crossfade the outside lensed view into the shrinking 'window' so the outside is still visible behind the camera), fade the HUD/card over about 6 frames instead of dropping them, keep camera motion unbroken, and show 'Event horizon crossed' as a small lower-third/banner over a visible image rather than a full-screen card on black. Re-measure: no frame-to-frame mean luma step > 12 inside S14/S15, S14 -> S15 shows a real image at the cut, and provide frames 1140-1175 every 2 frames as before/after evidence.",
+      "round_to_fix": 1
+    },
+    {
+      "id": "D2",
+      "shot": "S13-watcher",
+      "frames": "1014-1103 (cannot be seen anywhere in the shot; check 1060, 1085, 1103)",
+      "category": "story / fact illustration (claim C8) and acceptance",
+      "severity": "major",
+      "observed": "The probe remains a bright pure-white dot (max RGB 255,255,255 at f1020, f1050, f1070, f1085, f1100, f1103; crops at f1030/1060/1085/1103 show no red tint or dimming) through the whole shot. Narration ('slow down, turn red and fade'), caption, card and ledger acceptance ('Probe visibly reddens and dims; on-screen text says slow/red/fade') all state an effect the picture does not show. Slowing is conveyed only by the clock difference (3.7 vs 3.3 s at the end), so the central claim of beat 6 is told but not shown, and a lay viewer sees a bright ball falling normally.",
+      "suspected_cause": "hypothesis: freezingProbe() uses rp = 1 + 11*exp(-t/1.8); at the shot's last t = 3.75 s rp is still about 2.4 rs, g = 0.76, so temperature is still about 6400 K and intensity 60*g^4 about 20, i.e. nearly unchanged; the redshift/dimming only starts after the shot ends.",
+      "owner": "w-c-sonnet-01 (scene/doc.js freezingProbe, S13 timing)",
+      "proposed_fix": "Compress the freeze so the probe reaches about 1.05 rs by about t = 3.2 s (e.g. time constant about 1.0-1.1 s, or remap time), with colour temperature falling to a visible deep orange/red and intensity falling by an order of magnitude by the last frames, and the clock difference widening visibly. Evidence: frames 1030, 1060, 1085, 1103 at full size showing white -> orange -> dim red, plus RGB of the probe centroid per 10 frames. Keep 'appears to freeze' wording (C8 do_not_say: never 'stops forever').",
+      "round_to_fix": 1
+    },
+    {
+      "id": "D3",
+      "shot": "S11-small-bh / S12-giant-bh (cut at 912)",
+      "frames": "912-955 (cut at f912 = 38.0 s; 'spaghetti' audio ends 39.3 s = f943; caption ends 39.8 s = f955)",
+      "category": "pacing / sync (narration vs picture)",
+      "severity": "major",
+      "observed": "Audio segments recovered from the mp4: 'tides stretch you like spaghetti before the horizon' 37.04-39.32 s, 'At a giant one, you cross it intact' 39.86-41.64 s. The cut to the giant black hole is at 38.0 s, so for 1.3 s of audio (and 1.8 s of caption, f912-f955) the viewer sees the giant hole with a round probe, and from about f924 a card 'A giant black hole: you cross the horizon intact', while hearing and reading that tides stretch you like spaghetti: a direct contradiction in the pivotal beat of the film. Contrast: the S11 picture (stretch) is on screen only until 38.0 s, before the spaghetti sentence finishes.",
+      "suspected_cause": "hypothesis: shot boundaries were set from beat-level timing (ledger beat 5 = 34.5-42.25 s) and S11/S12 were split 3.5/4.25 s without checking the sentence boundary of line L07, which is spoken as one 7.1 s block with its second sentence starting 39.86 s.",
+      "owner": "w-c-sonnet-01 (ledger, make_ledger.py, narration.json line split)",
+      "proposed_fix": "Make shot boundaries follow sentence boundaries: split L07 into two lines (L07a, L07b) and move the S11/S12 cut to about 39.6 s (f950), or move the voice so sentence 2 starts at the cut. Since total is fixed at 1440 frames take the frames from S12 (4.25 s -> about 2.6 s is enough for the one-sentence payoff) or from S10/S13 as the editor sees fit. Re-run the narration-vs-shot margin check per sentence (not per line) and add it to measure_animatic.py. D9 (final voice re-time) means the check must also be re-run when the final voice arrives.",
+      "round_to_fix": 2
+    },
+    {
+      "id": "D4",
+      "shot": "S17-end",
+      "frames": "1356-1439 (panel fully visible 1368-1439)",
+      "category": "disclosure / graphics",
+      "severity": "major",
+      "observed": "The brief requires the fact/illustration boundary to be disclosed on screen at the end. The panel (COMPUTED about 23 words, ILLUSTRATIVE about 25 words, credit line) is fully visible only from f1368 to f1439 (3.0 s); it starts 1.5 s after S17 starts. About 48 words cannot be read in 3 s (needs about 12 s at 240 wpm), and the voice is still speaking the closing sentence until 58.4 s, which competes with reading. The ledger's own acceptance (hold at least 2 s) is met, but the purpose of the card is not: a viewer cannot take in what was computed and what was illustrated. Content and split are correct against the brief.",
+      "suspected_cause": "hypothesis: the end card was staged as a fixed 4.5-s tail after the countdown and the disclosure text was written in full sentences, without a reading-time budget.",
+      "owner": "w-c-sonnet-01 (scene/overlay.js + doc.js S17, make_ledger.py durations)",
+      "proposed_fix": "Cut the disclosure to at most 25 words in two short lists (for example COMPUTED: light bending, Doppler and gravitational shift, tidal scaling / ILLUSTRATIVE: star, supernova, galaxy, disk detail, view inside the horizon, the probe), start the panel together with the title (no more than 0.5 s after the S17 cut), and hold it fully visible for at least 5 s; take the time from the black dead frames (f1315-f1358) and from the S15/S16 tail so the 60.0 s duration is unchanged. Keep the credit line but at a legible size at 1080p (at least 24 px).",
+      "round_to_fix": 2
+    },
+    {
+      "id": "D5",
+      "shot": "S01, S06, S10, S11, S12, S13, S14, S15, S16",
+      "frames": "S01 f39-f77; S06 f366-f470; S10 f756-f827; S11 f870-f911; S12 f924-f1013; S13 f1059-f1103; S14 f1124-f1149; S15 f1212-f1253; S16 f1266-f1331",
+      "category": "graphics and captions (hierarchy)",
+      "severity": "minor",
+      "observed": "In 9 of 17 shots a lower-left card and the burned caption say the same sentence at the same moment (S10 card 'In the inner disk, gas can circle at around half the speed of light' above caption 'and inner-disk gas can circle at around half the speed of light'; S14 'Your clock keeps ticking normally' above 'For you, time keeps ticking normally'; S01 title above the identical question; likewise S06, S11, S12, S13, S15, S16). Two stacked lines of the same text add reading load and look unedited. They do not collide (caption top 0.91, lowest graphic edge 0.78) and are factually correct.",
+      "suspected_cause": "hypothesis: cards were written from the narration lines to satisfy the 'details on screen' decision (D6) and were then also kept where the caption already carries the text.",
+      "owner": "w-c-sonnet-01",
+      "proposed_fix": "Cards carry only what the voice does not say (labels, numbers, the dropped details of D6) or are removed where a caption is present; keep the captions. Do after D3/D4 so no extra round is consumed; re-check that C3/C4/C5/C8 details still appear somewhere on screen.",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D6",
+      "shot": "S07-scale",
+      "frames": "474-499 (mean luma below 3); whole shot mean 3.3",
+      "category": "pacing / exposure (known open defect 2)",
+      "severity": "minor",
+      "observed": "Cut from S06 f473 (luma 41) to S07 f474 (luma 0.8, dLuma 40); only stars and a barely visible arc for 1.08 s until the rings draw at about f486-f490; afterwards the shot is still very dark (mean luma 3.3) with a faint lensed shadow, so the 'to scale' picture is delivered by two thin rings. Dead beat in a 60-s film right after the strongest image so far.",
+      "suspected_cause": "hypothesis: top-down camera at 84 degrees with the disk hidden leaves only the dark shadow and stars; ring draw-in is timed from the shot's first frame with an ease that is almost invisible for the first 12 frames.",
+      "owner": "w-c-sonnet-01 (S07 overlay timing); BH-BUILD-01 lookdev for the faint shadow rim",
+      "proposed_fix": "Start the ring draw-in on the first frame, shorten it to about 8 frames, and add a visible photon-ring rim or stronger starfield lensing so the shadow is readable; keep the disk hidden. Target no frame under luma 3 after f478.",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D7",
+      "shot": "S11-small-bh, S12-giant-bh",
+      "frames": "S11 828-911; S12 912-1013",
+      "category": "story / composition",
+      "severity": "minor",
+      "observed": "(a) In S11 the 'small' black hole is a large dark disc (about 160 px radius) and in S12 the 'giant' one has a smaller shadow, so the picture contradicts the size labels; the only difference the viewer can see is stretch vs no stretch. (b) In S12 the probe drifts only 19 x 12 px over 4.25 s and stops about f992; there is no visible fall and the probe never reaches or crosses the shadow edge, so 'you cross the horizon intact' is shown by a stationary glowing dot. Ledger acceptance 'probe visibly round while crossing the shadow edge' is not met.",
+      "suspected_cause": "hypothesis: S11 camera at 15 rs with an unscaled hole; S12 target tracks the probe (drift 2.4 -> 1.2 rs), cancelling its screen motion.",
+      "owner": "w-c-sonnet-01",
+      "proposed_fix": "Show the size contrast visually (S11 at a distance where the hole is small versus the probe path, or a split/scale bar), and in S12 stop tracking the probe so it visibly travels across the shadow rim. Do not imply long survival (C7 do_not_say).",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D8",
+      "shot": "S09 -> S14 cuts 744, 828, 912, 1014",
+      "frames": "744, 828, 912, 1014, 1104",
+      "category": "continuity (exposure across cuts)",
+      "severity": "minor",
+      "observed": "Mean luma per shot: S09 16, S10 64, S11 12, S12 75, S13 29, S14 55. Cuts at 828 (dLuma 65), 912 (70) and 1014 (72) are the largest in the film; bright/dark/bright flashes in 7 s read as strobing, not as motivated contrast. Screen direction is consistent (bright side screen-left in S01, S06, S08, S09, S10, S12, S13, S14; probe falls right-to-left in S11, S12, S13), so this is exposure only.",
+      "suspected_cause": "hypothesis: per-shot disk visibility (S11 has disk hidden) and fixed exposure; no per-shot grade or tone-map calibration yet.",
+      "owner": "BH-BUILD-01 / lookdev (exposure calibration), editor for shot order",
+      "proposed_fix": "Calibrate shot exposure within about +-15 luma across S10-S13 (lift S11 or lower S12), or add one intentional breathing shot; verify on the 1080p preview.",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D9",
+      "shot": "S04, S14",
+      "frames": "S04 204-216; S14 1116-1140",
+      "category": "graphics (legibility)",
+      "severity": "minor",
+      "observed": "'SUPERNOVA' title is white on a near-white bloom and barely readable at f216. The HUD panel is a hard-edged translucent rectangle that visibly cuts the bright disk at f1120-f1140. Five text layers (chapter card, tag, HUD, card, caption) are on screen together in S14.",
+      "suspected_cause": "hypothesis: overlays have a fixed style and do not adapt to local background brightness.",
+      "owner": "w-c-sonnet-01 (overlay.js)",
+      "proposed_fix": "Add a soft shadow or darkened backing to the SUPERNOVA title and feather the HUD panel; drop the chapter card once the HUD is up.",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D10",
+      "shot": "S10-flyby, S12-giant-bh, S14-dive",
+      "frames": "S12 960-963 (measured), S10 and S14 throughout",
+      "category": "temporal stability (partly not evaluated)",
+      "severity": "minor",
+      "observed": "Median frame-to-frame mean |dLuma| is 9.1 (S10), 10.3 (S12, a locked-off camera), 14.7 (S14) against 1-5 for most other shots. In S12 the disk crop shifts about 2 px per frame at 480 px width, yet the best-match error after translation stays at about 7.5 (zero-shift 15), i.e. the fine streak texture changes beyond rigid motion between frames. I could not watch real-time playback, so whether this reads as boiling/strobing is not evaluated.",
+      "suspected_cause": "hypothesis: time-compressed disk rotation with no shutter integration and a high-frequency procedural streak texture, aliasing at 24 fps (and a 480x270 proxy).",
+      "owner": "BH-BUILD-01 (shader/shutter), reviewer to re-test at real time",
+      "proposed_fix": "At the 1080p preview, apply the planned shutter integration or lower the angular speed in S12, then compare a 2-s real-time clip; not a lock blocker.",
+      "round_to_fix": 3
+    },
+    {
+      "id": "D11",
+      "shot": "all (narration)",
+      "frames": "n/a (audio 0.56-58.2 s)",
+      "category": "pacing (known open defect 4, accepted proxy per D9)",
+      "severity": "minor",
+      "observed": "164 words in 51.67 s of speech at Kokoro speed 1.25 = about 190 wpm; at natural speed 1.0 the same copy needs about 64.6 s, longer than the 60-s runtime. Margins to shot end are 0.22 s (L05) and 0.34 s (L08). The lock therefore cannot be treated as final timing; any slower final voice overflows. Captions are cut proportionally, not ASR-checked.",
+      "suspected_cause": "hypothesis: 9 claims in 60 s is more copy than a natural-speed documentary voice carries.",
+      "owner": "L0 (D9), audio worker BH-AUDIO-01, editor",
+      "proposed_fix": "Before audio lock set a maximum rate (suggest at most 1.10) and trim copy or reallocate shot time accordingly; re-run the per-sentence margin check (see D3) and ASR-check captions.",
+      "round_to_fix": "with BH-AUDIO-01"
+    }
+  ],
+  "checks": {
+    "pacing": {
+      "result": "fail",
+      "evidence": "Shots 2.0-5.25 s (mean 3.53 s), contiguous 0..1440 (checked), 16 cuts in 60 s: rhythm is documentary-appropriate and varied (2.0 s collapse/supernova, 5.25 s anatomy). Audio-recovered speech segments sit inside their shots for 9 of 10 lines, but S11->S12 fails: the 'spaghetti' sentence runs 1.3 s into the giant-hole shot (D3, major). The film's last 12 s are mostly dark (crossing black 1150-1180, S16 tail 1315+, S17 start to 1358) which is intended but long (D1, D6, D4). Narration density is a known risk (D11)."
+    },
+    "continuity": {
+      "result": "pass",
+      "evidence": "Screen direction: bright (approaching) side screen-left in S01, S06, S08, S09, S10, S12, S13, S14; probe falls right-to-left in S11, S12, S13; hole centred in S01/S06/S08; match cuts S02->S03 (dLuma 5), S05->S06 (galaxy centre on axis at f353, hole centred at f354), S14->S15 (invisible, but see D1). Exposure jumps of 65-72 at cuts 828/912/1014 are a minor issue (D8). The in-shot crossing pop (D1) is a continuity/crossing defect recorded under defects and under pacing/graphics, not a screen-direction failure."
+    },
+    "variety": {
+      "result": "pass",
+      "evidence": "Shot sizes: extreme wide (S01, S05), wide-medium (S02), medium/close (S03, S04, S08, S09, S12, S13), top-down diagram (S07), close wide-lens fly-by (S10), POV (S14), tight/ultra-wide interior (S15, S16), graphic end card (S17). Camera moves are all different: dolly-in, push+orbit, dolly-out with shake, crane descent, eased push + drift, near-static, dolly+rise, orbit with roll, curving fly-by, locked-off, tracked locked-off, telephoto push, accelerating dive, turn-back interior, narrowing push, static card. Subjects: star, collapse, supernova, galaxy, hole, diagram, probe, interior. Caveat for the user's 'boring / same clip' complaint: 6 of the 7 shots between 23.5 s and 48.75 s show the same orange disk (S08, S09, S10, S12, S13, S14); variety there relies on angle, scale and graphics rather than new imagery. S11 is the only different image in that run, which makes D7 more important."
+    },
+    "graphics_and_captions": {
+      "result": "pass",
+      "evidence": "Hierarchy is consistent: tag top-right, chapter card top-left, card mid-left, caption bottom-centre. Pixel check: lowest graphic edge 0.78 of frame height vs caption top about 0.91; no collisions in any inspected frame (including S14 f1137-f1149 and S12). Captions are legible on bright disk shots thanks to the translucent box. Not clean: duplicated card/caption text in 9 shots (D5), low-contrast title/HUD (D9), tiny sub-text at proxy scale (S08 sub-lines, countdown sub-line). Caption timing was not ASR-checked by the author; I checked the voiced segments against caption cues: starts agree within about 0.1 s for all 20 cues. The disclosure panel is a graphics defect (D4)."
+    },
+    "facts": {
+      "result": "pass",
+      "evidence": "Spoken and on-screen wording checked against claims.json narration_safe_wording and D1-D9: C1 'Some massive stars ... leaving a black hole behind' (no 'every'); C2 'about four million times the Sun's mass, roughly 26,000 light-years' (D5), no ESO 27,000 spoken; C3 'smaller than Mercury's orbit' + 'about a fifth' on screen, ring ratio 4.8 vs 4.9 (derivation 0.204); C4 far side arches over the shadow, 'Underside' label on screen, shadow never called the horizon; C5 'Gas rushing toward us looks brighter' + card 'receding dimmer' (D6); C6 'can circle at around half the speed of light' (inner disk, not all gas); C7 'tides stretch you like spaghetti before the horizon' / 'at a giant one you cross it intact', no mass threshold; C8 'slow down, turn red and fade' / 'time keeps ticking normally' (never 'stops forever'); C9 'about half a minute of your own time' per D1, no '12.8 s' and no 'under a minute' (D2). HUD speed sqrt(rs/r) matches the free-fall value. The wording is right; the only fact-related failure is that S13 does not SHOW what C8 says (D2, recorded as a picture defect, not a wording one). Countdown runs 26 s in about 6 s of film and is labelled 'film time compressed' in very small type (minor, noted)."
+    },
+    "disclosure": {
+      "result": "fail",
+      "evidence": "S17 carries COMPUTED vs ILLUSTRATIVE lists that match the brief's boundary (computed: light paths, gravitational/Doppler shift, aberration, tidal scaling; illustrative: star, supernova, galaxy, disk turbulence/brightness, view inside the horizon, time compression, probe). Tags 'COMPUTED LIGHT PATHS' / 'ILLUSTRATION' appear top-right through the film. But the panel is fully visible for only 3.0 s (f1368-f1439) with about 48 words (D4, major)."
+    },
+    "technical": {
+      "result": "pass",
+      "evidence": "ffprobe: 480x270, 24/1 fps, nb_read_frames 1440, duration 60.000000 s, h264 yuv420p, aac 48 kHz mono 60.000000 s; full decode clean. mp4/ledger/narration/contact/srt sha256 equal the author's handoff hashes. Ledger contiguous 0..1440, 17 shots, no gaps/overlaps."
+    }
+  },
+  "known_issues_assessment": {
+    "horizon_crossing_luma_jump": "Confirmed and worse than reported: a single-frame pop at 1149->1150 plus full-screen black banner (D1, major).",
+    "near_black_S07_S17_openings": "S07 f474-499 is a dead beat (D6, minor). S17 f1332-1358 is intended and acceptable, though it adds to the dark tail (see D4: the freed time should go to the disclosure).",
+    "duplicated_title_caption": "Wider than reported: 9 shots (D5, minor).",
+    "fast_placeholder_voice": "About 190 wpm; 64.6 s at natural speed (D11, minor, accepted proxy per D9 but not a final timing)."
+  },
+  "regression_plan": "Round 1 (D1, D2): re-render S13 (1014-1103) and S14/S15 (1100-1180), provide full-size frames and a measurement table (per-frame mean luma, probe RGB per 10 frames); reviewer re-inspects 1140-1175 every 2 frames and S13 at 4 positions. Round 2 (D3, D4): updated ledger/narration/caption cues, per-sentence margin table, S11/S12 cut frames and the S17 panel over time; regress S10-S13 cuts. Round 3 (minors D5-D10 as budget allows). After each round regress adjacent cuts and re-run measure_animatic.py. Max 3 correction rounds then report blocked or quality-limited.",
+  "lock": "Not locked. Ledger frames and shot ids are provisional until D1-D4 are closed and re-verified. No 1080p render, no production_gate.py render command, until the L2 lock decision is approved.",
+  "notes": "Strengths: the structure answers the user's v1 feedback much better than a single orbiting clip: 17 shots with 8 distinct subjects, chapter cards, labelled diagrams, a HUD for the dive, a diagram (S07), a scale comparison, a two-clock explainer (S13), a first-person dive and an interior view. Facts stay inside claims.json and D1-D9. Boundaries are honest and the disclosure content is correct. Not evaluated: real-time playback feel, voice quality by ear, caption ASR, 1080p text size (the proxy shows 1080p layout scaled 0.25). Reviewer independence: not the author, no construction file edited, scratch frames in /tmp/claude-0/s/864284273143/scratchpad/l2-review/.",
+  "reviewer_status": "independent review recorded; edit not locked; not committed by the reviewer"
+}

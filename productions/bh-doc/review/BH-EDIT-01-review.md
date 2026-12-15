@@ -1,0 +1,29 @@
+# BH-EDIT-01 editorial-lock review (L2 Visual Director, l2-visualdir-sonnet-01)
+
+Reviewed: commit 6fc2cae (HEAD da23b3a adds only decisions D6-D9; no animatic, ledger, narration or scene file differs). Independent of the author (w-c-sonnet-01); no construction file edited. Full verdict: `BH-EDIT-01-review.json`.
+
+**Decision: changes_requested (round 1).** No critical defects; 4 major defects block lock. Edit is not locked and no 1080p render may start.
+
+## What I inspected
+- ffprobe/decode: 480x270, 24 fps, 1440 frames counted, 60.000 s video and AAC audio, clean decode. mp4, ledger, narration, srt and contact-sheet hashes equal the author's.
+- 101 frames extracted from the mp4: first/+12/middle/-13/last of every shot, the frame before every cut, every 4th frame 1120-1180, every frame 1144-1153; per-shot contact sheets, 2x crops, and `animatic-contact.png`.
+- Measured luma and frame difference for all 1440 frames; tracked the probe by pixel in S11-S13; recovered voiced speech segments from the audio and compared them with shot boundaries.
+- Not evaluated: real-time playback feel (no player), voice quality by ear, caption ASR, 1080p text size.
+
+## Major defects (fix 1-2 per round, none may be waived)
+1. **D1 S14/S15, f1149->1150 (round 1).** The horizon crossing is a one-frame pop: luma 27 -> 10.6, picture, HUD and cards vanish together, then a full-screen "EVENT HORIZON CROSSED" banner sits on black for 1.2 s. Not the calm "no wall, no flash" crossing. Hypothesis: interior shader branch and overlay switch on the same frame with no blend.
+2. **D2 S13, f1014-1103 (round 1).** The probe stays pure white and bright in every sampled frame while narration, caption and card say it turns red and fades. Hypothesis: freezingProbe() time constant leaves the probe at 2.4 rs when the shot ends.
+3. **D3 S11/S12 cut at f912 (round 2).** The giant-hole picture and the card "you cross the horizon intact" appear while the voice still says "tides stretch you like spaghetti" until 39.3 s (caption to 39.8 s): 1.3 s of contradiction. Move the cut to the sentence boundary (about f950).
+4. **D4 S17, f1356-1439 (round 2).** The disclosure panel (about 48 words) is fully visible for only 3.0 s. Content is right; it cannot be read. Cut to about 25 words, start with the title, hold at least 5 s.
+
+## Minor defects (round 3 / later)
+D5 card and caption repeat the same sentence in 9 shots; D6 S07 opens near-black for 1.08 s and stays dark; D7 S11 small hole looks bigger than S12's giant one, S12 probe barely moves; D8 exposure pumping at cuts 828/912/1014 (luma jumps 65-72); D9 low-contrast SUPERNOVA title, hard-edged HUD panel; D10 disk texture frame-to-frame churn in S10/S12/S14 (real-time not evaluated); D11 placeholder voice about 190 wpm, 64.6 s at natural speed (accepted proxy per D9, not final timing).
+
+## Checks
+pacing **fail** (D3); continuity **pass**; variety **pass** (6 of 7 shots between 23.5 and 48.75 s show the same disk, so S11 and the graphics must carry variety); graphics_and_captions **pass** (no collisions, hierarchy consistent; duplicates are minor); facts **pass** (all wording within claims.json and D1-D9); disclosure **fail** (D4); technical **pass**.
+
+## Positives
+17 shots, 8 subject types, a different camera move in nearly every shot, chapter cards, scale diagram, two-clock explainer, HUD dive and interior view directly answer the "same clip" feedback. Screen direction is consistent (bright side screen-left, infall right-to-left). Labels in S08 land on the right features.
+
+## Next
+Round 1: fix D1 and D2 only, with before/after frames (1140-1175 every 2 frames; S13 at 1030/1060/1085/1103) and a luma/probe-colour table. Then round 2 (D3, D4). Reviewer re-inspects actual pixels each round; max 3 rounds.
