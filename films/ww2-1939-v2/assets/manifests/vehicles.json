@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "id": "dive_bomber",
+      "file": "films/ww2-1939-v2/assets/vehicles/ju87.js",
+      "reference": "runs/ww2-1939-v2/assets/vehicles/comparisons/ju87_it2_schiphol1940_vs_reference.png; runs/ww2-1939-v2/assets/vehicles/comparisons/ju87_it2_ju87a_formation_vs_reference.png",
+      "license": "CC BY 4.0 (per archive.org metadata of thing:5595097; original Thingiverse page NOT re-verified). Textures/HDRI: CC0 (ambientCG PaintedMetal014, Poly Haven blouberg_sunrise_1 for lookdev only).",
+      "rights_verified": false,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/vehicles/closeups/ju87_it2_material_closeup.png",
+      "attribution": "'JU-87 Stutka--- WWII German Dive Bomber' by Jack Dueri (JackTheTinkerer), thing:5595097, CC BY. Modified: STL to GLB, pilot figure removed (20,566 triangles), vertices welded, creased smooth normals, rescaled to metric, repainted (generated RLM 70/71/65 splinter camouflage), propeller disc and canopy glass added.",
+      "notes": "Crew figure removed by smooth-patch/connected-component analysis inside the cockpit box (tools/ju87_crew_identify.py, data/ju87-crew-tris.json). Bbox 11.04 m long x 13.80 m span x 4.26 m high (level-flight attitude, so height exceeds the ground-attitude 3.77/3.9 m). 96,228 triangles after crew removal and welding. Length 11.0 m for B-series is from de.wikipedia (secondary); the catalog '11.5 m B-2' is actually the Ju 87 D-1 spec block (en.wikipedia). Wheel spats exist in the source mesh and are only painted, no separate spat geometry added. No national insignia (Balkenkreuz/swastika) on purpose: camouflage only, per orchestrator decision; disclose in credits. Do not use closer than about one wingspan without extra detail (R-L1). Propeller: userData.setPropellerMode('both'|'disc'|'blades'). Twilight check (no sun, blue skylight): runs/ww2-1939-v2/assets/vehicles/twilight/ju87_twilight_check.png - holds up but the dark upper camouflage is near black."
+    },
+    {
+      "id": "light_tank",
+      "file": "films/ww2-1939-v2/assets/vehicles/panzer1.js",
+      "reference": "runs/ww2-1939-v2/assets/vehicles/comparisons/panzer1_it2_sdkfz101_museum_vs_reference.png",
+      "license": "CC BY 4.0 (per archive.org metadata of thing:4223154; original Thingiverse page NOT re-verified). Textures: CC0 (ambientCG PaintedMetal014, Metal064; Poly Haven brown_mud_dry).",
+      "rights_verified": false,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/vehicles/closeups/panzer1_it2_material_closeup.png",
+      "attribution": "'Panzer 1 Ausf. A' by Philip Oesterle-Pekrun, thing:4223154, CC BY. Modified: STL to GLB, re-identified as Ausf. B running gear, non-uniformly rescaled to 4.42 x 2.06 x 1.72 m, split into hull/track/wheel meshes, creased normals, repainted.",
+      "notes": "The mesh has 5 road wheels per side plus a raised idler (measured by tools/panzer1_measure.py): Ausf. B running gear, not the 4-wheel Ausf. A of the Thingiverse title. Real Ausf. B 4.42 x 2.06 x 1.72 m (de.wikipedia infobox; en.wikipedia: chassis +40 cm over Ausf. A 4.02 m) - secondary sources. Scale (1.137, 1.123, 1.0995) in raw x,y,z. userData.wheels (10 road wheels, axle local Z), idlers, sprockets, spin(distance); tracks are static geometry (not animated). Triangles 49,264 (hull 12,595, track 10,945, wheels 25,724). No insignia (the SdKfz101 reference photo's white cross was not reproduced). Hull/turret detail is geometric only (no hatches, tools, MG detail). Twilight check: runs/ww2-1939-v2/assets/vehicles/twilight/panzer1_twilight_check.png."
+    },
+    {
+      "id": "battleship",
+      "file": "films/ww2-1939-v2/assets/vehicles/battleship.js",
+      "reference": "runs/ww2-1939-v2/assets/vehicles/comparisons/battleship_it3_westerplatte_firing_vs_reference.png; runs/ww2-1939-v2/assets/vehicles/comparisons/battleship_it3_westerplatte_astern_vs_reference.png",
+      "license": "Procedural geometry written for this project (no third-party mesh). Textures CC0 (ambientCG PaintedMetal014, Rust009, Planks023A).",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/vehicles/closeups/battleship_it3_material_closeup.png",
+      "attribution": "No attribution required (procedural + CC0). Courtesy credit: ambientCG, Poly Haven (lookdev HDRI).",
+      "notes": "SMS Schleswig-Holstein, 1939 configuration: 127.6 m x 22.2 m (waterline beam), keel at -8.21 m, flush deck with sheer, ram bow, 10 x 15 cm casemates (5 per side), two twin 28 cm turrets (fore/aft), heavy tubular foremast with fighting top, pole mainmast, TWO funnels (seen in both Westerplatte photos; consistent with en.wikipedia: forward funnel trunked into the central one 1927-28; moderate confidence, the astern photo overlaps the funnels). userData: muzzles (4 world Vector3), muzzlesFwd/muzzlesAft, funnels (2 top centres), funnelBases, turretFwd/turretAft, aimTurrets(yawFwd,yawAft,elev). Bow +X, waterline y=0, starboard +Z. 21,556 triangles. Simplified: no 10.5 cm/3.7 cm/2 cm AA detail beyond 3 twin pedestals, no torpedo tubes, no boats davits, simplified stays; deck texture reads sandy/gritty in close-up; 1939 paint scheme not confirmed by a colour photo (pale grey is an inference from B/W photos). No ensign, no eagle emblem, no insignia. Twilight check: runs/ww2-1939-v2/assets/vehicles/twilight/battleship_twilight_check.png."
+    }
+  ]
+}
