@@ -332,46 +332,154 @@
     },
     {
       "id": "assets",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "edit/shot-ledger.json",
+        "assets.json",
+        "references/dossier.json"
+      ],
+      "outputs": [
+        "assets.json",
+        "evidence/starfield-statistics.json",
+        "evidence/closeup-disk-f0790.png",
+        "evidence/closeup-disk-f0990.png",
+        "evidence/closeup-star-f0100.png",
+        "evidence/closeup-galaxy-f0300.png"
+      ],
+      "commands": [
+        "python3 evidence/make_preview.py closeups",
+        "python3 evidence/make_refcompare.py preview-frames/closeups",
+        "python3 evidence/measure_starfield.py preview-frames evidence/starfield-statistics.json"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 158.0.8127.88 (playwright) via ANGLE/SwiftShader",
+        "ffmpeg 6.1.1"
+      ],
+      "evidence": [
+        "assets.json",
+        "evidence/refcompare-index.json",
+        "evidence/starfield-statistics.json",
+        "evidence/closeup-disk-f0790.png",
+        "evidence/closeup-galaxy-f0300.png",
+        "evidence/refcompare-blackhole-anatomy.png"
+      ],
+      "reviewer": "l2-visualdir-sonnet-01 (preview approved round 2, commit e2588ec)",
       "blockers": []
     },
     {
       "id": "lookdev",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "edit/shot-ledger.json",
+        "assets.json",
+        "references/dossier.json"
+      ],
+      "outputs": [
+        "scene/shaders.js",
+        "scene/overlay.js",
+        "scene/doc.js",
+        "evidence/closeup-disk-f0790.png",
+        "evidence/closeup-disk-f0990.png",
+        "evidence/closeup-star-f0100.png",
+        "evidence/closeup-galaxy-f0300.png",
+        "review/stills/*.png",
+        "evidence/n2-n3-ring-before-after-480p.png",
+        "evidence/hud-before-f1120-after-f1128.png",
+        "evidence/supernova-title-before-top-after-bottom-f200.png"
+      ],
+      "commands": [
+        "python3 evidence/make_preview.py stills",
+        "python3 evidence/make_preview.py closeups",
+        "python3 evidence/measure_fixes.py ...",
+        "python3 evidence/measure_panel.py preview-frames/tail evidence/panel-legibility.json"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 158.0.8127.88 (playwright) via ANGLE/SwiftShader",
+        "ffmpeg 6.1.1"
+      ],
+      "evidence": [
+        "evidence/fix-measurements.json",
+        "evidence/refcompare-index.json",
+        "evidence/closeup-disk-f0790.png",
+        "evidence/panel-legibility.json",
+        "review/stills/ch06-the-fall-f1190.png"
+      ],
+      "reviewer": "l2-visualdir-sonnet-01 (preview approved round 2, commit e2588ec)",
       "blockers": []
     },
     {
       "id": "motion",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "edit/shot-ledger.json",
+        "assets.json",
+        "references/dossier.json"
+      ],
+      "outputs": [
+        "scene/camera.js",
+        "scene/doc.js",
+        "scene/scene.js",
+        "scene/measure.js",
+        "review/preview-motion.mp4",
+        "evidence/determinism.json"
+      ],
+      "commands": [
+        "python3 evidence/make_preview.py tail",
+        "python3 evidence/make_preview.py motion",
+        "python3 evidence/make_preview.py determinism",
+        "python3 evidence/run_measure_animatic.py <frames> evidence/measure-animatic-480p.json"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 158.0.8127.88 (playwright) via ANGLE/SwiftShader",
+        "ffmpeg 6.1.1"
+      ],
+      "evidence": [
+        "review/preview-motion.mp4",
+        "evidence/determinism.json",
+        "evidence/render-manifests-summary.json",
+        "evidence/measure-animatic-480p.json",
+        "evidence/measure-animatic-1080p-tail.json",
+        "evidence/fix-measurements.json"
+      ],
+      "reviewer": "l2-visualdir-sonnet-01 (preview approved round 2, commit e2588ec)",
       "blockers": []
     },
     {
       "id": "preview",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "scene/",
+        "render.cjs",
+        "edit/shot-ledger.json"
+      ],
+      "outputs": [
+        "review/preview-motion.mp4",
+        "review/stills/"
+      ],
+      "commands": [
+        "python3 evidence/make_preview.py motion",
+        "python3 evidence/make_preview.py stills"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 158.0.8127.88 (playwright) via ANGLE/SwiftShader",
+        "ffmpeg 6.1.1"
+      ],
+      "evidence": [
+        "review/preview-motion.mp4",
+        "evidence/determinism.json",
+        "evidence/render-manifests-summary.json",
+        "review/notes-preview-01.md",
+        "review/notes-preview-02.md"
+      ],
+      "reviewer": "l2-visualdir-sonnet-01 (preview approved round 2, commit e2588ec)",
       "blockers": []
     },
     {
