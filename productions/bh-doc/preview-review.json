@@ -1,0 +1,33 @@
+{
+  "sha256": "0800d3b0b6273a14bde04e125f85ac311c7c803ecf986e50ee1cae1519d67a59",
+  "reviewer": "",
+  "decision": "pending",
+  "blockers": [],
+  "checks": {
+    "reference_match": false,
+    "hero_geometry": false,
+    "materials": false,
+    "lighting_and_contact": false,
+    "motion_and_scale": false,
+    "no_major_defects": false
+  },
+  "shot_notes": {
+    "S01-hook": "",
+    "S02-star": "",
+    "S03-collapse": "",
+    "S04-supernova": "",
+    "S05-galaxy": "",
+    "S06-core": "",
+    "S07-scale": "",
+    "S08-anatomy": "",
+    "S09-edge-on": "",
+    "S10-flyby": "",
+    "S11-small-bh": "",
+    "S12-giant-bh": "",
+    "S13-watcher": "",
+    "S14-dive": "",
+    "S15-interior": "",
+    "S16-singularity": "",
+    "S17-end": ""
+  }
+}
