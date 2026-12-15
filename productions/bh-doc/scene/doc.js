@@ -30,7 +30,12 @@ export const T_SING = EV.singularity_frame / FPS;
 const T_DIVE = byId['S14-dive'].t0;
 const EGO = { t0: T_DIVE, tc: T_CROSS, ts: T_SING };
 
-const base = { mode: 0, disk: 1, star: null, flash: 0, shell: 0, probe: null, beta: 0, roll: 0, inside: 0, overlay: {} };
+export const SPIN = +(new URLSearchParams(location.search).get('spin') || 3);   // disk time-compression factor (14 before BH-BUILD-01); URL override is a measurement aid only
+const S11_DIST = 34, S11_PROBE = 2.2;
+const EXPO = { 'S07-scale': 2.6, 'S09-edge-on': 2.2, 'S10-flyby': 0.5, 'S11-small-bh': 2.0, 'S12-giant-bh': 0.35, 'S13-watcher': 1.6 };   // per-shot exposure multipliers (L2-D6/D8), filled below
+const SKY = { 'S07-scale': 12, 'S11-small-bh': 2.5 };   // Milky Way band gain (L2-D6: readable lensed rim in the 'to scale' shot)
+const SHUTTER = { 'S10-flyby': 3, 'S12-giant-bh': 3, 'S14-dive': 3, 'S15-interior': 3 };
+const base = { shutter: 1, exposure: 1, mode: 0, disk: 1, star: null, flash: 0, shell: 0, probe: null, beta: 0, roll: 0, inside: 0, overlay: {} };
 const TAG_ILL = 'ILLUSTRATION', TAG_COMP = 'COMPUTED LIGHT PATHS';
 
 // Probe that falls radially along `dir`, freezing (as seen from far away) at the horizon.
@@ -64,8 +69,8 @@ FN['S06-core'] = (u, s) => ({ pos: sph(lerp(120, 72, ease(u)), lerp(48, 30, ease
   overlay: { tag: TAG_COMP } });   // D5: card removed (repeated the caption; the S05 marker carries the mass)
 FN['S07-scale'] = (u, s) => ({ disk: 0, pos: sph(lerp(38, 34, u), 84, 0.2), target: [0, 0, 0], roll: 0,
   overlay: { tag: TAG_COMP,
-    rings: [{ r: 4.9, label: 'Mercury’s orbit', sub: '(to scale)', ang: 0.62, a: vis(s.tl, 0.3, null), dash: true },
-            { r: 1.0, label: 'Event horizon', sub: '(to scale)', ang: 3.8, a: vis(s.tl, 0.9, null) }],
+    rings: [{ r: 4.9, label: 'Mercury’s orbit', sub: '(to scale)', ang: 0.62, a: vis(s.tl, 0.0, null, 0.17), dash: true },   // L2-D6: ring draw-in starts on the first frame
+            { r: 1.0, label: 'Event horizon', sub: '(to scale)', ang: 3.8, a: vis(s.tl, 0.25, null, 0.17) }],
     card: { text: 'The horizon is about a fifth of the Sun-to-Mercury distance', a: vis(s.tl, 1.4, null), w: 22 } } });
 // ---- Beat 4: anatomy ----
 FN['S08-anatomy'] = (u, s) => { const pos = sph(lerp(28, 25, ease(u)), lerp(6.5, 9.5, ease(u)), 0.25);
@@ -81,20 +86,21 @@ FN['S10-flyby'] = (u, s) => { const az = lerp(3.5, 4.6, u), r = lerp(11, 8.8, u)
   return { pos: sph(r, lerp(7.5, 4.5, u), az), target: tangent.map((x) => x * -2.2), roll: 0.18 * Math.sin(u * Math.PI * 1.3),
     overlay: { tag: TAG_COMP } }; };   // D5: card removed (repeated the caption)
 // ---- Beat 5: size decides your fate ----
-FN['S11-small-bh'] = (u, s) => { const pos = sph(15, 10, 0.8);
+FN['S11-small-bh'] = (u, s) => { const pos = sph(S11_DIST, 10, 0.8);   // L2-D7a: camera moved out (15 -> 34 rs) so the 'small' hole really is small on screen; probe glow enlarged (illustrative stand-in) to stay readable
   const fwd = norm(sub([0, 0, 0], pos));
   const right = norm([fwd[2], 0, -fwd[0]]).map((x) => -x);
   const dir = norm([right[0] * 0.95, 0.3, right[2] * 0.95]);
   const rp = lerp(7.5, 1.25, Math.pow(u, 1.7));
   const stretch = Math.min(1 + 160 / Math.pow(rp, 3), 40);
   return { disk: 0, pos, target: dir.map((x) => x * 1.6),
-    probe: { pos: dir.map((x) => x * rp), intensity: 30, temp: 6500, stretch },
+    probe: { pos: dir.map((x) => x * rp), intensity: 30, temp: 6500, stretch, size: S11_PROBE },
     overlay: { tag: 'ILLUSTRATIVE · TIDES SCALE AS 1/r³', chapter: { n: '04', text: 'Size decides your fate', a: vis(s.tl, 0.1, 1.5) },
       marks: [{ p: dir.map((x) => x * rp), text: u > 0.55 ? 'Spaghettification' : 'You (a probe)', a: vis(s.tl, 0.5, null), dx: 1, small: true }] } }; };
 FN['S12-giant-bh'] = (u, s) => { const dirP = norm([0.9, 0.12, 0.42]);
   const pos = sph(9, 16, 0.9);
   const rp = lerp(3.4, 1.2, ease(u));
-  return { pos, target: dirP.map((x) => x * lerp(2.4, 1.2, u)),
+  // L2-D7b: the camera no longer follows the probe (the target drift used to cancel its screen motion): it now visibly travels across the shadow rim
+  return { pos, target: dirP.map((x) => x * 1.8),
     probe: { pos: dirP.map((x) => x * rp), intensity: 40, temp: 6500, stretch: 1.0 },
     overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON',
       marks: [{ p: dirP.map((x) => x * rp), text: 'You (a probe)', a: vis(s.tl, 0.8, null), dx: 1, small: true }] } }; };
@@ -123,9 +129,9 @@ const mixP = (t) => smooth(T_CROSS - MIX_A, T_CROSS + MIX_A, t);   // 0 exterior
 const bannerA = (t) => smooth(T_CROSS, T_CROSS + 0.35, t) * (1 - smooth(T_CROSS + 1.2, T_CROSS + 1.8, t));
 const left = (t) => Math.max(0, 26.3 * (1 - insideP(t)));
 FN['S14-dive'] = (u, s, t) => { const c = ego(t, s);
-  const hudA = 1 - smooth(T_CROSS - 0.1, T_CROSS + 0.7, t);   // HUD and card fade over 0.8 s around the crossing instead of vanishing
-  const o = { tag: TAG_COMP, chapter: { n: '06', text: 'The fall', a: vis(s.tl, 0.1, 1.5) } };
-  o.hud = { a: vis(s.tl, 0.3, null) * hudA, dist: c.r, speed: Math.sqrt(1 / Math.max(c.r, 1)), bar: clamp01((R_BAR - c.r) / (R_BAR - 1)) };
+  const hudA = 1 - smooth(T_CROSS - 0.1, T_CROSS + 0.5, t);   // HUD fades over 0.6 s around the crossing instead of vanishing (accepted overlap with the banner); its readouts are blanked after the crossing
+  const o = { tag: TAG_COMP, chapter: { n: '06', text: 'The fall', a: vis(s.tl, 0.1, 0.95) } };   // L2-D9: chapter card gone before the HUD is fully up (fewer text layers)
+  o.hud = { a: vis(s.tl, 0.75, null) * hudA, dist: c.r, speed: Math.sqrt(1 / Math.max(c.r, 1)), bar: clamp01((R_BAR - c.r) / (R_BAR - 1)), inside: t > T_CROSS + 1e-6 };
   o.banner = { text: 'Event horizon crossed', a: bannerA(t) };
   return { ...c, inside: insideP(t), mix: mixP(t), overlay: o }; };
 const R_BAR = 12.4;
@@ -142,6 +148,7 @@ FN['S17-end'] = (u, s, t) => ({ pos: [0.001, 0.0004, 0.001], fwd: [-0.7, -0.3, -
 for (const s of SH) if (!FN[s.id]) throw new Error('ledger shot without scene function: ' + s.id);
 for (const k of Object.keys(FN)) if (!byId[k]) throw new Error('scene function without ledger shot: ' + k);
 
+export const SHOT_RANGE = (frame) => { const s = SH[shotIndexAt(frame)]; return [s.start, s.end_exclusive]; };
 export function shotIndexAt(frame) { for (let i = 0; i < SH.length; i++) if (frame >= SH[i].start && frame < SH[i].end_exclusive) return i; throw new Error('frame outside ledger: ' + frame); }
 
 export function frameAt(frame) {
@@ -149,7 +156,7 @@ export function frameAt(frame) {
   const t = frame / FPS;
   const u = (t - s.t0) / s.dur;
   const sc = { ...s, tl: t - s.t0 };
-  const c = { ...base, ...FN[s.id](u, sc, t) };
+  const c = { ...base, exposure: EXPO[s.id] ?? 1, skyGain: SKY[s.id] ?? 1, shutter: SHUTTER[s.id] ?? 1, ...FN[s.id](u, sc, t) };
   const fov = Array.isArray(s.camera.fov_deg) ? lerp(s.camera.fov_deg[0], s.camera.fov_deg[1], ease(u)) : s.camera.fov_deg;
   let fwd = c.fwd || norm(sub(c.target, c.pos));
   if (c.shake) fwd = norm(fwd.map((x, i) => x + shakeV(t, c.shake)[i]));

@@ -1,0 +1,45 @@
+{
+ "frames": [
+  980,
+  1128,
+  1200
+ ],
+ "width": 1920,
+ "height": 1080,
+ "runs": [
+  {
+   "frame": 980,
+   "sha256": {
+    "run1": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a",
+    "run2": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a",
+    "run3-different-order": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a"
+   },
+   "byte_identical": true
+  },
+  {
+   "frame": 1128,
+   "sha256": {
+    "run1": "b4b8de1ea1c89d7b7618906fa0345be2ea495798f14dd7a584cbba5740ad8ac9",
+    "run2": "b4b8de1ea1c89d7b7618906fa0345be2ea495798f14dd7a584cbba5740ad8ac9",
+    "run3-different-order": "b4b8de1ea1c89d7b7618906fa0345be2ea495798f14dd7a584cbba5740ad8ac9"
+   },
+   "byte_identical": true
+  },
+  {
+   "frame": 1200,
+   "sha256": {
+    "run1": "fd120da9d05dcfb9b5764626a825777fb4847c9144382a950df9c2b9a3471d80",
+    "run2": "fd120da9d05dcfb9b5764626a825777fb4847c9144382a950df9c2b9a3471d80",
+    "run3-different-order": "fd120da9d05dcfb9b5764626a825777fb4847c9144382a950df9c2b9a3471d80"
+   },
+   "byte_identical": true
+  }
+ ],
+ "all_identical": true,
+ "commands": [
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run1 --width 1920 --height 1080 --fps 24 --frames 980,1128,1200",
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run2 --width 1920 --height 1080 --fps 24 --frames 980,1128,1200",
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run3-different-order --width 1920 --height 1080 --fps 24 --frames 1200,5,1128,980"
+ ],
+ "note": "each run is a fresh chromium process (ANGLE/SwiftShader); run3 renders the frames in a different order and after other frames"
+}

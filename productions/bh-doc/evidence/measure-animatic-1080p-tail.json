@@ -1,0 +1,606 @@
+{
+ "production_id": "bh-doc",
+ "task_id": "BH-EDIT-01",
+ "author": "w-c-sonnet-01",
+ "status": "animatic draft; no review decision recorded; not locked",
+ "pass": true,
+ "failures": [],
+ "notes": [
+  "graphic overlap S14-dive: banner+hud frames 1152-1160 (9 frames)",
+  "graphic overlap S15-interior: banner+hud frames 1181-1191 (11 frames)"
+ ],
+ "ledger": {
+  "fps": 24,
+  "total_frames": 1440,
+  "shot_count": 17,
+  "contiguous_no_gap_no_overlap": true,
+  "covers_0_to": 1440,
+  "shortest_s": 2.0,
+  "longest_s": 5.25,
+  "hero_assets_used": [
+   "accretion-disk",
+   "black-hole",
+   "galaxy",
+   "probe",
+   "red-supergiant",
+   "starfield",
+   "supernova"
+  ],
+  "hero_assets_all_in_assets_json": true
+ },
+ "sentence_boundary_check": {
+  "line": "L07",
+  "sentence_gap_abs_s": [
+   39.31,
+   39.86
+  ],
+  "S11_S12_cut_frame": 950,
+  "cut_s": 39.583,
+  "cut_inside_gap": true,
+  "silent_runs_in_wav_s_over_0.15": [
+   [
+    1.96,
+    2.29
+   ],
+   [
+    4.56,
+    5.11
+   ]
+  ],
+  "spaghetti_caption_cue_end_s": 39.31,
+  "spaghetti_cue_ends_by_sentence_end": true
+ },
+ "narration": {
+  "voice": "am_michael",
+  "engine": "Kokoro (kokoro-onnx, local, Apache-2.0 model)",
+  "speed": 1.25,
+  "lines": [
+   {
+    "id": "L01",
+    "start_s": 0.5,
+    "end_s": 2.783,
+    "duration_s": 2.283,
+    "start_frame": 12,
+    "end_frame": 66.79,
+    "shots": [
+     "S01-hook"
+    ],
+    "first_shot_start_s": 0.0,
+    "last_shot_end_s": 3.25,
+    "margin_after_shot_start_s": 0.5,
+    "margin_before_shot_end_s": 0.467,
+    "claims": [],
+    "words": 9,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S01-hook"
+    ]
+   },
+   {
+    "id": "L02",
+    "start_s": 3.4166666666666665,
+    "end_s": 9.625,
+    "duration_s": 6.208,
+    "start_frame": 82,
+    "end_frame": 231.0,
+    "shots": [
+     "S02-star",
+     "S03-collapse",
+     "S04-supernova"
+    ],
+    "first_shot_start_s": 3.25,
+    "last_shot_end_s": 10.0,
+    "margin_after_shot_start_s": 0.167,
+    "margin_before_shot_end_s": 0.375,
+    "claims": [
+     "C1"
+    ],
+    "words": 19,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S02-star",
+     "S03-collapse",
+     "S04-supernova"
+    ],
+    "gap_to_previous_s": 0.634
+   },
+   {
+    "id": "L03",
+    "start_s": 10.25,
+    "end_s": 19.018,
+    "duration_s": 8.768,
+    "start_frame": 246,
+    "end_frame": 456.43,
+    "shots": [
+     "S05-galaxy",
+     "S06-core"
+    ],
+    "first_shot_start_s": 10.0,
+    "last_shot_end_s": 19.75,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.732,
+    "claims": [
+     "C2"
+    ],
+    "words": 23,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S05-galaxy",
+     "S06-core"
+    ],
+    "gap_to_previous_s": 0.625
+   },
+   {
+    "id": "L04",
+    "start_s": 20.0,
+    "end_s": 22.837,
+    "duration_s": 2.837,
+    "start_frame": 480,
+    "end_frame": 548.09,
+    "shots": [
+     "S07-scale"
+    ],
+    "first_shot_start_s": 19.75,
+    "last_shot_end_s": 23.5,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.663,
+    "claims": [
+     "C3"
+    ],
+    "words": 8,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S07-scale"
+    ],
+    "gap_to_previous_s": 0.982
+   },
+   {
+    "id": "L05",
+    "start_s": 23.75,
+    "end_s": 28.529,
+    "duration_s": 4.779,
+    "start_frame": 570,
+    "end_frame": 684.7,
+    "shots": [
+     "S08-anatomy"
+    ],
+    "first_shot_start_s": 23.5,
+    "last_shot_end_s": 28.75,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.221,
+    "claims": [
+     "C4"
+    ],
+    "words": 17,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S08-anatomy"
+    ],
+    "gap_to_previous_s": 0.913
+   },
+   {
+    "id": "L06",
+    "start_s": 29.0,
+    "end_s": 34.077,
+    "duration_s": 5.077,
+    "start_frame": 696,
+    "end_frame": 817.85,
+    "shots": [
+     "S09-edge-on",
+     "S10-flyby"
+    ],
+    "first_shot_start_s": 28.75,
+    "last_shot_end_s": 34.5,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.423,
+    "claims": [
+     "C5",
+     "C6"
+    ],
+    "words": 18,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S09-edge-on",
+     "S10-flyby"
+    ],
+    "gap_to_previous_s": 0.471
+   },
+   {
+    "id": "L07",
+    "start_s": 34.75,
+    "end_s": 41.897,
+    "duration_s": 7.147,
+    "start_frame": 834,
+    "end_frame": 1005.53,
+    "shots": [
+     "S11-small-bh",
+     "S12-giant-bh"
+    ],
+    "first_shot_start_s": 34.5,
+    "last_shot_end_s": 42.25,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.353,
+    "claims": [
+     "C7"
+    ],
+    "words": 22,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S11-small-bh",
+     "S12-giant-bh"
+    ],
+    "gap_to_previous_s": 0.673
+   },
+   {
+    "id": "L08",
+    "start_s": 42.5,
+    "end_s": 45.657,
+    "duration_s": 3.157,
+    "start_frame": 1020,
+    "end_frame": 1095.77,
+    "shots": [
+     "S13-watcher"
+    ],
+    "first_shot_start_s": 42.25,
+    "last_shot_end_s": 46.0,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 0.343,
+    "claims": [
+     "C8"
+    ],
+    "words": 12,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S13-watcher"
+    ],
+    "gap_to_previous_s": 0.603
+   },
+   {
+    "id": "L09",
+    "start_s": 46.208333333333336,
+    "end_s": 48.235,
+    "duration_s": 2.027,
+    "start_frame": 1109,
+    "end_frame": 1157.64,
+    "shots": [
+     "S14-dive"
+    ],
+    "first_shot_start_s": 46.0,
+    "last_shot_end_s": 48.75,
+    "margin_after_shot_start_s": 0.208,
+    "margin_before_shot_end_s": 0.515,
+    "claims": [
+     "C8"
+    ],
+    "words": 6,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S14-dive"
+    ],
+    "gap_to_previous_s": 0.551
+   },
+   {
+    "id": "L10",
+    "start_s": 49.0,
+    "end_s": 58.387,
+    "duration_s": 9.387,
+    "start_frame": 1176,
+    "end_frame": 1401.29,
+    "shots": [
+     "S15-interior",
+     "S16-singularity",
+     "S17-end"
+    ],
+    "first_shot_start_s": 48.75,
+    "last_shot_end_s": 60.0,
+    "margin_after_shot_start_s": 0.25,
+    "margin_before_shot_end_s": 1.613,
+    "claims": [
+     "C9"
+    ],
+    "words": 30,
+    "inside_its_shots": true,
+    "overlapped_shots": [
+     "S15-interior",
+     "S16-singularity",
+     "S17-end"
+    ],
+    "gap_to_previous_s": 0.765
+   }
+  ],
+  "total_speech_s": 51.67,
+  "last_line_ends_s": 58.387,
+  "required_facts": {
+   "C1": {
+    "present": true,
+    "missing": []
+   },
+   "C2": {
+    "present": true,
+    "missing": []
+   },
+   "C3": {
+    "present": true,
+    "missing": []
+   },
+   "C4": {
+    "present": true,
+    "missing": []
+   },
+   "C5": {
+    "present": true,
+    "missing": []
+   },
+   "C6": {
+    "present": true,
+    "missing": []
+   },
+   "C7": {
+    "present": true,
+    "missing": []
+   },
+   "C8": {
+    "present": true,
+    "missing": []
+   },
+   "C9": {
+    "present": true,
+    "missing": []
+   }
+  },
+  "tts_model_files_referenced_in_place": [
+   "/home/user/photorealism-3d/runs/blackhole/tts/kokoro-v1.0.onnx",
+   "/home/user/photorealism-3d/runs/blackhole/tts/voices-v1.0.bin"
+  ]
+ },
+ "frames": {
+  "png_count": 1440,
+  "manifest_files": [
+   "manifest-0-479.json",
+   "manifest-480-959.json",
+   "manifest-960-1439.json"
+  ],
+  "manifest_frames": 1440,
+  "fps": 24,
+  "W": 480,
+  "H": 270,
+  "ss": 1,
+  "renderer": "Three.js r170 WebGL2",
+  "gl": {
+   "webgl2": true,
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "three": "170"
+  },
+  "chromium": "158.0.8127.88",
+  "launchArgs": [
+   "--use-gl=angle",
+   "--use-angle=swiftshader",
+   "--enable-unsafe-swiftshader",
+   "--ignore-gpu-blocklist"
+  ],
+  "node": "v22.23.5",
+  "all_480x270": true,
+  "frames_sha256_of_per_frame_sha256": "6501920a423e8330e219f54e3427db5ad8ac243a6dfde5ad2797595be1c48eae",
+  "all_webgl2": true,
+  "shot_id_matches_ledger_every_frame": true,
+  "max_ms_per_frame": 1551,
+  "mean_ms_per_frame": 220.9,
+  "near_black_frames_mean_luma_lt_1_of_255": [
+   [
+    0,
+    2
+   ],
+   [
+    1318,
+    1318
+   ]
+  ],
+  "mean_luma_min_max_of_255": [
+   0.16,
+   103.92
+  ],
+  "motion": {
+   "mean_abs_luma_diff_at_cuts": {
+    "78": 54.64,
+    "144": 5.61,
+    "192": 36.66,
+    "240": 68.54,
+    "354": 47.0,
+    "474": 30.67,
+    "564": 21.7,
+    "690": 24.54,
+    "744": 27.63,
+    "828": 30.22,
+    "950": 34.06,
+    "1014": 33.54,
+    "1104": 39.25,
+    "1170": 11.63,
+    "1254": 6.73,
+    "1318": 1.89
+   },
+   "largest_non_cut_frame_diffs": [
+    {
+     "frame": 1154,
+     "shot": "S14-dive",
+     "diff": 30.48
+    },
+    {
+     "frame": 1155,
+     "shot": "S14-dive",
+     "diff": 30.26
+    },
+    {
+     "frame": 1156,
+     "shot": "S14-dive",
+     "diff": 29.54
+    },
+    {
+     "frame": 1157,
+     "shot": "S14-dive",
+     "diff": 28.3
+    },
+    {
+     "frame": 1153,
+     "shot": "S14-dive",
+     "diff": 27.35
+    },
+    {
+     "frame": 1158,
+     "shot": "S14-dive",
+     "diff": 27.27
+    }
+   ],
+   "median_non_cut_diff": 1.968
+  },
+  "ring_in_frame": {
+   "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
+   "range": [
+    1150,
+    1317
+   ],
+   "frames_out_of_frame": 3,
+   "limit_frames": 9,
+   "ranges": [
+    [
+     1315,
+     1317
+    ]
+   ]
+  },
+  "max_frame_diff_S15_S16_excluding_cuts": {
+   "value": 16.93,
+   "frame": 1184,
+   "limit": 20
+  },
+  "d4_disclosure_hold": {
+   "panel_text": [
+    "ABOUT THIS FILM",
+    "Computed: light paths around the black hole.",
+    "Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe."
+   ],
+   "words_incl_title": 22,
+   "words_body_excl_title": 19,
+   "max_words": 25,
+   "fully_visible_frames": [
+    1320,
+    1439
+   ],
+   "fully_visible_s": 5.0,
+   "contiguous_to_last_frame": true,
+   "min_hold_s": 5.0,
+   "reading_240wpm_s_for_body": 4.75,
+   "rule_words_over_3_plus_2_s": 9.33,
+   "panel_bottom_fraction": 0.6036,
+   "text_found_in_overlay_js": true
+  },
+  "luma_step_inside_S14_S15": {
+   "max_abs_step_mean_luma_of_255": 5.76,
+   "step_at_S14_S15_cut_1169_to_1170": -1.78,
+   "limit": 12
+  }
+ },
+ "encoded": {
+  "file": "review/animatic.mp4",
+  "bytes": 9929827,
+  "sha256": "5d7b7f110c9b16516a1f67f3d3285202b569eb7b9d0f4b266b18d3c6a2a851b4",
+  "container_duration_s": 60.0,
+  "video": {
+   "codec_name": "h264",
+   "profile": "High",
+   "width": 480,
+   "height": 270,
+   "pix_fmt": "yuv420p",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "color_primaries": "bt709",
+   "r_frame_rate": "24/1",
+   "avg_frame_rate": "24/1",
+   "duration": "60.000000",
+   "nb_frames": "1440",
+   "nb_read_frames": "1440"
+  },
+  "audio": {
+   "codec_name": "aac",
+   "sample_rate": "48000",
+   "channels": 1,
+   "duration": "60.000000"
+  },
+  "full_decode_stderr": "none",
+  "full_decode_returncode": 0,
+  "frame_count_counted": 1440,
+  "video_duration_s": 60.0
+ },
+ "captions": {
+  "caption_font": "Inter 12 px at 270 p (4.4 % of frame height), bottom-centre, MarginV 10 px, translucent black box (ASS BorderStyle 3, outline 3 px)",
+  "cue_count": 21,
+  "caption_band_top_fraction_measured_over_all_cues": 0.9074,
+  "ledger_caption_band_top_fraction": 0.8,
+  "frames_with_an_active_caption": 1169,
+  "graphic_boxes_checked_against_captions": 2786,
+  "lowest_graphic_edge_fraction_any_frame": {
+   "y1": 0.7822,
+   "frame": 1439,
+   "element": "credit"
+  },
+  "collisions_caption_vs_graphic_with_1pct_padding": [],
+  "method": "caption bbox (text plus its translucent box) measured from an ffmpeg subtitles render on mid-grey (mid frame of every cue); graphic bboxes are getBoundingClientRect() of every visible overlay element on every rendered frame (render manifests)",
+  "graphic_vs_graphic_text_overlaps_by_shot": {
+   "S14-dive": {
+    "banner+hud": [
+     1152,
+     1160,
+     9
+    ]
+   },
+   "S15-interior": {
+    "banner+hud": [
+     1181,
+     1191,
+     11
+    ]
+   }
+  }
+ },
+ "ledger_sha256": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
+ "narration_sha256": "0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9",
+ "versions": {
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+  "node": "v22.23.5",
+  "python_system": "3.13.18",
+  "playwright": "1.63.0",
+  "three": "0.170.0",
+  "pillow": "12.3.0",
+  "numpy": "2.5.5",
+  "tts": {
+   "kokoro-onnx": "0.6.1",
+   "onnxruntime": "1.32.0",
+   "soundfile": "0.14.0",
+   "numpy": "2.5.5"
+  },
+  "git_head_at_measure": "a3504485d7dd0b494ee4e33193ecd176005d5139",
+  "libass_in_ffmpeg": "subtitles filter present"
+ },
+ "commands": [
+  "git merge --ff-only claude/wizardly-brahmagupta-74dqw0",
+  "npm install   (worktree root; three 0.170.0 from package-lock)",
+  "/tmp/claude-0/s/864284273143/scratchpad/venv/bin/python productions/bh-doc/edit/tts_placeholder.py",
+  "python3 productions/bh-doc/edit/make_ledger.py   (writes edit/shot-ledger.json)",
+  "(narration.json authored by hand; start_s edited by hand to frame boundaries; tts_placeholder.py wrote durations/hashes back into it)",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 0 --end 480 --width 480 --height 270 --fps 24   (three ranges run in parallel: 0-480, 480-960, 960-1440)",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 480 --end 960 --width 480 --height 270 --fps 24",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 960 --end 1440 --width 480 --height 270 --fps 24",
+  "python3 productions/bh-doc/edit/build_animatic.py   (captions.ass, animatic.srt, voice-placeholder.wav, animatic.mp4 libx264 crf20 yuv420p + aac 128k 48 kHz, contact sheet)",
+  "ffprobe -count_frames ... review/animatic.mp4 ; ffmpeg -v error -i review/animatic.mp4 -f null -",
+  "python3 productions/bh-doc/edit/measure_animatic.py"
+ ],
+ "limits": [
+  "placeholder voice only (Kokoro am_michael at speed 1.25); final voice, timing and loudness belong to BH-AUDIO-01",
+  "captions are cut from the script text with proportional timing; they are NOT ASR-checked",
+  "480x270 proxy: text sizes are the 1080p layout scaled by 0.25, so small type is hard to read at this size",
+  "no sound design in the animatic beyond the voice; sound cues in the ledger are plans",
+  "no review decision is made here"
+ ]
+}

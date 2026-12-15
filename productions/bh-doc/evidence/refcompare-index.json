@@ -1,0 +1,61 @@
+{
+ "note": "reference-only boards, evidence for the reviewer, not for shipping; each board puts a rendered 1080p frame beside the licensed reference listed in references/dossier.json",
+ "boards": [
+  {
+   "board": "evidence/refcompare-blackhole-anatomy.png",
+   "frame": 600,
+   "reference": "references/images/svs13326-BH_labeled.jpg",
+   "compares": "S08 anatomy vs NASA SVS 13326: shadow, photon ring, lensed far side, underside",
+   "sha256": "e5c4c9b3e469076979a6037396d01c7ff76ee08341097709e81c532b315c1807"
+  },
+  {
+   "board": "evidence/refcompare-disk-closeup.png",
+   "frame": 790,
+   "reference": "references/images/svs14585-6_BH_Viz_3rg_076c.jpg",
+   "compares": "S10 fly-by vs NASA SVS 14585 (3 rg): disk streak texture, colour, lensed Milky Way",
+   "sha256": "681dea6a54408114a056c3ef863d545891ff697200c265eac74df16ee2281612"
+  },
+  {
+   "board": "evidence/refcompare-plunge.png",
+   "frame": 1120,
+   "reference": "references/images/svs14585-3_BH_Viz_9rg_051c.jpg",
+   "compares": "S14 dive vs NASA SVS 14585 (9 rg): first-person plunge, disk wrapping the sky",
+   "sha256": "7918f1f5728ef15b20926287db42105e7d13d589f5e72b4e3c29b768ddc9c7c6"
+  },
+  {
+   "board": "evidence/refcompare-sgra-ring.png",
+   "frame": 420,
+   "reference": "references/images/eso2208-eht-mwa-large.jpg",
+   "compares": "S06 core vs EHT Sgr A*: ring brightness asymmetry (illustrative resolution)",
+   "sha256": "b0ee14369062e69a8e6a8b2edddda7acedc7a95e1b790f8ef537edb0cd5e6c2a"
+  },
+  {
+   "board": "evidence/refcompare-red-supergiant.png",
+   "frame": 100,
+   "reference": "references/images/eso2003a-betelgeuse-large.jpg",
+   "compares": "S02 star vs Betelgeuse (VLT/SPHERE): convective mottled surface",
+   "sha256": "ac384ba67985749b9ef36cd9f1480b0bc95516344fd4291676a0ae932fba9c0f"
+  },
+  {
+   "board": "evidence/refcompare-supernova.png",
+   "frame": 228,
+   "reference": "references/images/heic0515a-crab-screen.jpg",
+   "compares": "S04 supernova vs Crab remnant: filamentary shell",
+   "sha256": "75d6982898c4e86b25b313b99aa4fb9984b0564082b41d340ba2a998e39882f1"
+  },
+  {
+   "board": "evidence/refcompare-galaxy.png",
+   "frame": 300,
+   "reference": "references/images/PIA10748-milky-way-artist-concept.jpg",
+   "compares": "S05 galaxy vs Spitzer-based Milky Way concept: bar, arms, bulge",
+   "sha256": "504debd3cd80292bd6b9643fe83598a22bf4a36e871f0d9755e4d12f46ef0b85"
+  },
+  {
+   "board": "evidence/refcompare-probe.png",
+   "frame": 1000,
+   "reference": "references/images/PIA17049-voyager-artist-concept.jpg",
+   "compares": "S12 probe glow vs Voyager concept (the probe is an abstract stand-in)",
+   "sha256": "909c5b283ee452a484f13f94eebf5971a3c78e62a0f0e1b908b2fa5a9b770d89"
+  }
+ ]
+}

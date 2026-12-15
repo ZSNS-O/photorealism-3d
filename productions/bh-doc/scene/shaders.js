@@ -16,11 +16,16 @@ uniform float uTanHalf;  // tan(fov/2)
 uniform float uBeta;     // infall speed vs. static observers
 uniform float uTime;     // film seconds
 uniform float uInside;   // 0..1 progress from horizon to singularity (interior view)
+uniform float uWin;      // interior window half-angle W (rad), law in camera.js
+uniform float uRing;     // angle of the window's edge ring from the outward direction (rad), law in camera.js
 uniform float uMix;      // 0 = exterior ray trace only, 1 = interior view only; blended over the crossing
 uniform float uExposure;
+uniform float uSpin;      // disk time compression factor (was a constant 14)
+uniform float uSkyGain;   // per-shot gain on the faint Milky Way band only (stars unchanged); 1 = nominal
 uniform vec2 uJitter;
 uniform vec3 uProbe; uniform float uProbeI, uProbeT;  // small glowing probe
 uniform float uProbeStretch;     // tidal stretch factor (1 = sphere)
+uniform float uProbeSize;        // probe glow size multiplier (1 = nominal)
 uniform int uMode;               // 0 black hole, 1 star / collapse / supernova, 2 galaxy
 uniform float uDisk;             // accretion disk brightness multiplier (0 = no disk)
 uniform float uStarR, uStarT, uStarI, uFlash, uShell;
@@ -71,7 +76,7 @@ vec3 sky(vec3 d){
   float dust = fbm(d*7.0 + 2.0);
   float clouds = fbm(d*3.0 - 5.0);
   vec3 mw = mix(vec3(0.55,0.5,0.62), vec3(1.0,0.82,0.62), smoothstep(0.3,0.8,clouds));
-  vec3 col = mw * band * (0.35 + 0.9*clouds) * smoothstep(0.30, 0.62, dust) * 0.020;
+  vec3 col = mw * band * (0.35 + 0.9*clouds) * smoothstep(0.30, 0.62, dust) * 0.020 * uSkyGain;
   col += stars(d, 160.0, 0.18, 0.9);
   col += stars(d, 420.0, 0.10, 0.35) * (1.0 + 3.0*band);
   return col;
@@ -84,16 +89,16 @@ vec4 diskSample(vec3 p, vec3 k){
   if (r < DISK_IN || r > DISK_OUT) return vec4(0);
   float phi = atan(p.z, p.x);
   float omega = sqrt(0.5 / (r*r*r));           // Keplerian, M = rs/2
-  float rot = phi + omega * uTime * 14.0;       // time-scaled orbital motion
+  float rot = phi + omega * uTime * uSpin;       // time-scaled orbital motion (illustrative time compression; BH-BUILD-01 lowered it from 14 to cut 24 fps strobing, L2-D10)
   float lr = log(r);
   float sp = rot - 1.6*lr;                       // trailing log-spiral shear
   float n1 = fbm(vec3(lr*7.0, cos(sp)*3.2, sin(sp)*3.2));
   float n2 = fbm(vec3(lr*26.0 + 2.5*n1, cos(sp*2.0+n1)*6.0, sin(sp*2.0+n1)*6.0));
   float n3 = vnoise(vec3(lr*60.0, cos(sp*3.0)*14.0, sin(sp*3.0)*14.0));
-  float streak = pow(0.25 + 1.5*n1*n2*(0.6+0.8*n3), 1.6);
-  // Novikov-Thorne-like temperature profile (inner hotter), peak ~ 9000 K here (cinematic choice).
+  float streak = pow(0.25 + 1.5*n1*n2*(0.85+0.3*n3), 1.6);   // L2-D10: the finest streak band (n3) is weakened: it aliased at 24 fps / 1080p
+  // Novikov-Thorne-like temperature profile (inner hotter), peak ~ 5000 K here: warm orange-yellow like the NASA SVS 14585 disk (BH-BUILD-01; was ~9000 K, near-white).
   float x = DISK_IN / r;
-  float T = 10500.0 * pow(x, 0.75) * pow(max(1.0 - sqrt(x), 0.0), 0.25);
+  float T = 5600.0 * pow(x, 0.75) * pow(max(1.0 - sqrt(x), 0.0), 0.25);
   // Redshift: 1+z = u^t (1 - Omega L_z), u^t = 1/sqrt(1 - 1.5/r)
   float Lz = cross(p, k).y;  // photon angular momentum about disk axis (E = 1)
   float g = sqrt(1.0 - 1.5/r) / (1.0 - omega * Lz);
@@ -130,8 +135,8 @@ vec3 trace(vec3 ro, vec3 rd, out float shadow){
         vec3 ax = normalize(uProbe);
         float dr = dot(dp, ax); vec3 dtn = dp - dr*ax;
         float st = max(uProbeStretch, 1.0);
-        float q = dr*dr/(0.012*st*st) + dot(dtn,dtn)*st/0.012;
-        col += trans * blackbody(uProbeT) * uProbeI * exp(-q) * 0.19 * pow(st, 0.35);
+        float q = (dr*dr/(0.012*st*st) + dot(dtn,dtn)*st/0.012) / (uProbeSize*uProbeSize);
+        col += trans * blackbody(uProbeT) * uProbeI * exp(-q) * 0.19 * pow(st, 0.35) * uProbeSize;
       }
     }
     if (x.y*nx.y < 0.0) {
@@ -248,23 +253,42 @@ void main(){
       // shrinking, reddening window behind the infalling observer. The window starts wider than the
       // whole sphere (W > pi) so the outside is visible from the first interior frame.
       vec3 nOut = -nIn;
-      float W = mix(3.3, 0.0, pow(uInside, 0.75));
+      float W = uWin;
       float a = acos(clamp(dot(d, nOut), -1.0, 1.0));
+      // angular size of one pixel at this ray (rectilinear), used to keep the ring sharp but resolution-stable
+      float pixA = 2.0*uTanHalf/uRes.y / (1.0 + uTanHalf*uTanHalf*dot(ndc, ndc));
+      vec3 nTan1 = normalize(cross(nOut, vec3(0.0,1.0,0.0))); vec3 nTan2 = cross(nOut, nTan1);
+      vec3 perp = normalize(d - dot(d,nOut)*nOut + 1e-6);
+      float phi = atan(dot(perp, nTan2), dot(perp, nTan1));
       if (a < W) {
         float q = a / max(W, 1e-3);
-        vec3 perp = normalize(d - dot(d,nOut)*nOut + 1e-6);
         float a2 = q * 2.6;
         vec3 sd = normalize(cos(a2)*nOut + sin(a2)*perp);
         vec3 s = sky(sd) * 2.0;
-        // remnant of the disk as a thin ring near the window edge
-        float ring = exp(-pow((a - 0.86*W)/(0.005 + 0.014*W), 2.0));
-        float swirl = 0.6 + 0.4*fbm(vec3(atan(perp.y, perp.x)*3.0, uTime*0.6, q*6.0));
-        s += blackbody(6000.0 - 3500.0*uInside) * ring * swirl * 1.1;
         float red = uInside;
         s *= mix(vec3(1.0), vec3(1.25, 0.55, 0.3), red) * (1.0 - 0.75*red);
         colI = s;
       }
-      colI += vec3(1.0,0.55,0.3) * exp(-pow((a - W)*16.0, 2.0)) * (1.0 - uInside) * 0.10;
+      // Remnant of the disk: a thin, sharp ring (energy-conserving: widening to the pixel footprint keeps the integrated brightness),
+      // hotter and whiter on its inner edge, with azimuthal streaks (frozen pattern, slow drift) and a Doppler-like bright side.
+      {
+        float sig0 = 0.0035 + 0.006*uRing;
+        float sig = sqrt(sig0*sig0 + 0.45*pixA*pixA);
+        float dd = a - uRing;
+        float core = exp(-dd*dd/(sig*sig)) * (sig0/sig);
+        float inner = dd < 0.0 ? exp(dd/(6.0*sig0 + 0.02*uRing)) * 0.35 : 0.0;
+        float streak = 0.55 + 0.9*fbm(vec3(cos(phi)*2.2, sin(phi)*2.2, uRing*5.0 + uTime*0.05));
+        float dop = 0.65 + 0.35*cos(phi - 0.6);
+        vec3 hot = blackbody(7200.0 - 3200.0*uInside);
+        colI += hot * (core*2.4 + inner) * streak * dop * smoothstep(0.0, 0.05, uRing) ;
+        // final collapse: the shrinking window concentrates into a hot point (keeps the end of the fall readable as the ring becomes tiny)
+        float coll = smoothstep(0.10, 0.0, uRing);
+        colI += hot * coll * 4.5 * exp(-(a*a)/pow(0.7*uRing + 0.004, 2.0));
+        // second, fainter image of the disk just outside (higher-order lensed image)
+        float dd2 = a - uRing*1.07;
+        colI += hot * exp(-dd2*dd2/(sig*sig*2.2)) * (sig0/sig) * 0.35 * streak * dop;
+      }
+      colI += vec3(1.0,0.55,0.3) * exp(-pow((a - W)*40.0, 2.0)) * (1.0 - uInside) * 0.05;   // faint edge of the window (was a wide orange band)
     }
     col = mix(colO, colI, uMix);
   }
@@ -310,3 +334,9 @@ void main(){
   c += (h(gl_FragCoord.xy + fract(uTime)*91.0) - 0.5) * uGrain;
   fragColor = vec4(c * uFade, 1.0);
 }`;
+
+// Shutter accumulation: adds one trace sub-sample, weighted 1/K, into the HDR accumulation target.
+export const addFrag = /* glsl */`
+precision highp float; in vec2 vUv; out vec4 fragColor;
+uniform sampler2D uTex; uniform float uW;
+void main(){ fragColor = vec4(texture(uTex, vUv).rgb * uW, 1.0); }`;

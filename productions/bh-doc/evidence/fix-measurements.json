@@ -1,0 +1,607 @@
+{
+ "definitions": {},
+ "n2_ring_thickness_1080p_no_graphics": {
+  "method": "frames rendered with --nogfx (no overlay); luma profile along the vertical line x=960 (brightest band, FWHM above its local floor, floor = minimum within +/-60 px of the peak) and, for full-circle frames, the mean radial profile around the ring centroid",
+  "frames": {
+   "1160": {
+    "before": {
+     "column_x960": {
+      "fwhm_px": 86,
+      "peak_luma": 224.0,
+      "rise_10_90_px": 34
+     }
+    },
+    "after": {
+     "column_x960": {
+      "fwhm_px": 58,
+      "peak_luma": 231.0,
+      "rise_10_90_px": 21
+     }
+    }
+   },
+   "1176": {
+    "before": {
+     "column_x960": {
+      "fwhm_px": 80,
+      "peak_luma": 221.0,
+      "rise_10_90_px": 38
+     }
+    },
+    "after": {
+     "column_x960": {
+      "fwhm_px": 32,
+      "peak_luma": 236.0,
+      "rise_10_90_px": 12
+     }
+    }
+   },
+   "1200": {
+    "before": {
+     "column_x960": {
+      "fwhm_px": 2,
+      "peak_luma": 218.0,
+      "rise_10_90_px": 0
+     }
+    },
+    "after": {
+     "column_x960": {
+      "fwhm_px": 19,
+      "peak_luma": 242.0,
+      "rise_10_90_px": 40
+     },
+     "radial": {
+      "fwhm_px": 73,
+      "peak_luma": 91.15644383184011,
+      "rise_10_90_px": 46,
+      "centre": [
+       904.5,
+       278.3
+      ],
+      "radius_px": 233
+     }
+    }
+   },
+   "1230": {
+    "before": {
+     "column_x960": {
+      "fwhm_px": 37,
+      "peak_luma": 183.0,
+      "rise_10_90_px": 20
+     }
+    },
+    "after": {
+     "column_x960": {
+      "fwhm_px": 25,
+      "peak_luma": 241.0,
+      "rise_10_90_px": 24
+     },
+     "radial": {
+      "fwhm_px": 56,
+      "peak_luma": 104.74825174825175,
+      "rise_10_90_px": 37,
+      "centre": [
+       952.9,
+       463.6
+      ],
+      "radius_px": 91
+     }
+    }
+   },
+   "1290": {
+    "before": {
+     "column_x960": {
+      "fwhm_px": 50,
+      "peak_luma": 113.0,
+      "rise_10_90_px": 33
+     }
+    },
+    "after": {
+     "column_x960": {
+      "fwhm_px": 115,
+      "peak_luma": 248.0,
+      "rise_10_90_px": 38
+     },
+     "radial": {
+      "fwhm_px": 57,
+      "peak_luma": 250.04761904761904,
+      "rise_10_90_px": 42,
+      "centre": [
+       1011.0,
+       510.1
+      ],
+      "radius_px": 3
+     }
+    }
+   }
+  },
+  "caveats": [
+   "f1200 before: the old arc does not cross x=960 at the ring (fwhm 2 is not a ring width); not comparable",
+   "f1290 after: the ring has collapsed to a glow (radius 3 px), so its width is the glow width; not a ring thickness",
+   "radial profiles of the new ring include the faint interior plateau and outer glow, so they over-state the core width; the visual crops are the better evidence",
+   "most robust numbers: arc frames f1160 and f1176 (same geometry before/after) and f1230 column"
+  ]
+ },
+ "n3_ring_visibility_f1170_1317": {
+  "method": "share of 720 samples of the window-edge ring that fall inside the frame (camera maths identical to the shader's; render manifest field ring.vis)",
+  "before": {
+   "frames": 148,
+   "full_ring_ge_0.9": 11,
+   "partial_0.3_to_0.9": 127,
+   "under_0.3": 10,
+   "mean_visible_fraction": 0.454,
+   "first_frame_with_full_ring_for_good": 1307
+  },
+  "after": {
+   "frames": 148,
+   "full_ring_ge_0.9": 119,
+   "partial_0.3_to_0.9": 26,
+   "under_0.3": 3,
+   "mean_visible_fraction": 0.911,
+   "first_frame_with_full_ring_for_good": 1199
+  },
+  "per_frame_every_6": {
+   "1150": {
+    "before": null,
+    "after": null,
+    "ring_deg_before": null,
+    "ring_deg_after": null
+   },
+   "1156": {
+    "before": 0.7681,
+    "after": 0.6944,
+    "ring_deg_before": 149.2,
+    "ring_deg_after": 144.0
+   },
+   "1162": {
+    "before": 0.4681,
+    "after": 0.3736,
+    "ring_deg_before": 140.1,
+    "ring_deg_after": 123.8
+   },
+   "1168": {
+    "before": 0.3181,
+    "after": 0.2806,
+    "ring_deg_before": 132.2,
+    "ring_deg_after": 99.2
+   },
+   "1174": {
+    "before": 0.3139,
+    "after": 0.3139,
+    "ring_deg_before": 124.8,
+    "ring_deg_after": 73.4
+   },
+   "1180": {
+    "before": 0.3139,
+    "after": 0.4431,
+    "ring_deg_before": 117.9,
+    "ring_deg_after": 53.4
+   },
+   "1186": {
+    "before": 0.3028,
+    "after": 0.6181,
+    "ring_deg_before": 111.4,
+    "ring_deg_after": 41.1
+   },
+   "1192": {
+    "before": 0.2986,
+    "after": 0.7125,
+    "ring_deg_before": 105.1,
+    "ring_deg_after": 33.7
+   },
+   "1198": {
+    "before": 0.3014,
+    "after": 0.8556,
+    "ring_deg_before": 99.1,
+    "ring_deg_after": 28.6
+   },
+   "1204": {
+    "before": 0.3083,
+    "after": 1,
+    "ring_deg_before": 93.2,
+    "ring_deg_after": 24.5
+   },
+   "1210": {
+    "before": 0.3181,
+    "after": 1,
+    "ring_deg_before": 87.5,
+    "ring_deg_after": 21.2
+   },
+   "1216": {
+    "before": 0.3347,
+    "after": 1,
+    "ring_deg_before": 81.9,
+    "ring_deg_after": 18.2
+   },
+   "1222": {
+    "before": 0.3569,
+    "after": 1,
+    "ring_deg_before": 76.5,
+    "ring_deg_after": 15.6
+   },
+   "1228": {
+    "before": 0.3861,
+    "after": 1,
+    "ring_deg_before": 71.1,
+    "ring_deg_after": 13.4
+   },
+   "1234": {
+    "before": 0.4264,
+    "after": 1,
+    "ring_deg_before": 65.9,
+    "ring_deg_after": 11.4
+   },
+   "1240": {
+    "before": 0.4875,
+    "after": 1,
+    "ring_deg_before": 60.8,
+    "ring_deg_after": 9.6
+   },
+   "1246": {
+    "before": 0.5792,
+    "after": 1,
+    "ring_deg_before": 55.7,
+    "ring_deg_after": 8.1
+   },
+   "1252": {
+    "before": 0.6222,
+    "after": 1,
+    "ring_deg_before": 50.8,
+    "ring_deg_after": 6.8
+   },
+   "1258": {
+    "before": 0.2861,
+    "after": 1,
+    "ring_deg_before": 45.9,
+    "ring_deg_after": 5.6
+   },
+   "1264": {
+    "before": 0.3153,
+    "after": 1,
+    "ring_deg_before": 41.0,
+    "ring_deg_after": 4.6
+   },
+   "1270": {
+    "before": 0.3514,
+    "after": 1,
+    "ring_deg_before": 36.3,
+    "ring_deg_after": 3.7
+   },
+   "1276": {
+    "before": 0.4028,
+    "after": 1,
+    "ring_deg_before": 31.6,
+    "ring_deg_after": 3.0
+   },
+   "1282": {
+    "before": 0.4903,
+    "after": 1,
+    "ring_deg_before": 26.9,
+    "ring_deg_after": 2.3
+   },
+   "1288": {
+    "before": 0.5236,
+    "after": 1,
+    "ring_deg_before": 22.3,
+    "ring_deg_after": 1.7
+   },
+   "1294": {
+    "before": 0.5708,
+    "after": 1,
+    "ring_deg_before": 17.8,
+    "ring_deg_after": 1.3
+   },
+   "1300": {
+    "before": 0.6514,
+    "after": 1,
+    "ring_deg_before": 13.2,
+    "ring_deg_after": 0.9
+   },
+   "1306": {
+    "before": 0.8125,
+    "after": 1,
+    "ring_deg_before": 8.8,
+    "ring_deg_after": 0.5
+   },
+   "1312": {
+    "before": 1,
+    "after": 1,
+    "ring_deg_before": 4.4,
+    "ring_deg_after": 0.2
+   }
+  }
+ },
+ "n1_guard_bright_fraction_1150_1317": {
+  "before_frames_below_0.3pct": [
+   1317
+  ],
+  "after_frames_below_0.3pct": [
+   1313,
+   1314,
+   1315,
+   1316,
+   1317
+  ],
+  "limit_frames": 9
+ },
+ "hud_after_crossing": {
+  "crossing_frame": 1150,
+  "before_frames_after_crossing_still_showing_rs_or_percent_c": "16 frames, first ['1151'] last ['1166'], example f1160: ['0.96 rs', '100.0% c']",
+  "after_frames_after_crossing_showing_rs_or_percent_c": [],
+  "after_example_f1152": [
+   "\u2013\u2013",
+   "\u2013\u2013"
+  ],
+  "after_example_f1160": [
+   "\u2013\u2013",
+   "\u2013\u2013"
+  ],
+  "after_last_frame_with_hud": 1161
+ },
+ "n5_label_clip_S11_f850_885": {
+  "max_right_edge_fraction_before": 1.0742,
+  "max_right_edge_fraction_after": 0.8989,
+  "min_left_edge_fraction_after": 0.7525,
+  "frames_before_with_edge_over_1.0": 36,
+  "frames_after_with_edge_over_0.965": 0,
+  "frames": 36
+ },
+ "l2_d6_S07": {
+  "frames_474_to_563_mean_luma_before_min_mean_max": [
+   0.87,
+   2.61,
+   3.35
+  ],
+  "after": [
+   2.43,
+   4.55,
+   5.51
+  ],
+  "min_luma_frames_478_to_563_before": 0.87,
+  "min_luma_frames_478_to_563_after": 3.21,
+  "target": "no frame under luma 3 after f478",
+  "ring_first_visible_frame_after": 475
+ },
+ "l2_d8_exposure": {
+  "per_shot_mean_luma_of_255": {
+   "S01-hook": {
+    "mean_before": 11.3,
+    "mean_after": 10.2
+   },
+   "S02-star": {
+    "mean_before": 77.6,
+    "mean_after": 77.6
+   },
+   "S03-collapse": {
+    "mean_before": 60.3,
+    "mean_after": 60.3
+   },
+   "S04-supernova": {
+    "mean_before": 88.4,
+    "mean_after": 84.0
+   },
+   "S05-galaxy": {
+    "mean_before": 29.9,
+    "mean_after": 29.7
+   },
+   "S06-core": {
+    "mean_before": 26.6,
+    "mean_after": 20.3
+   },
+   "S07-scale": {
+    "mean_before": 2.6,
+    "mean_after": 4.5
+   },
+   "S08-anatomy": {
+    "mean_before": 30.8,
+    "mean_after": 23.9
+   },
+   "S09-edge-on": {
+    "mean_before": 15.5,
+    "mean_after": 20.0
+   },
+   "S10-flyby": {
+    "mean_before": 67.6,
+    "mean_after": 32.6
+   },
+   "S11-small-bh": {
+    "mean_before": 10.4,
+    "mean_after": 35.8
+   },
+   "S12-giant-bh": {
+    "mean_before": 79.0,
+    "mean_after": 32.5
+   },
+   "S13-watcher": {
+    "mean_before": 29.5,
+    "mean_after": 29.1
+   },
+   "S14-dive": {
+    "mean_before": 51.9,
+    "mean_after": 49.8
+   },
+   "S15-interior": {
+    "mean_before": 20.1,
+    "mean_after": 14.2
+   },
+   "S16-singularity": {
+    "mean_before": 14.2,
+    "mean_after": 8.4
+   },
+   "S17-end": {
+    "mean_before": 4.4,
+    "mean_after": 4.4
+   }
+  },
+  "mean_luma_jump_at_cuts_before_after": {
+   "744": {
+    "before": 47.4,
+    "after": 11.4
+   },
+   "828": {
+    "before": 60.3,
+    "after": 0.8
+   },
+   "950": {
+    "before": 72.2,
+    "after": 0.6
+   },
+   "1014": {
+    "before": 57.6,
+    "after": 11.7
+   },
+   "1104": {
+    "before": 12.2,
+    "after": 2.4
+   }
+  },
+  "S10_to_S13_mean_spread_before": 68.6,
+  "S10_to_S13_mean_spread_after": 6.7,
+  "target": "within about +-15 luma across S10-S13 (spread of shot means <= 30)"
+ },
+ "l2_d7": {
+  "S11_dark_region_f860_before": {
+   "dark_region_area_px": 1012128,
+   "equivalent_radius_px": 567.6,
+   "radius_over_frame_height": 0.526
+  },
+  "S11_dark_region_f860_after": {
+   "dark_region_area_px": 161104,
+   "equivalent_radius_px": 226.5,
+   "radius_over_frame_height": 0.21
+  },
+  "S12_dark_region_f980_before": {
+   "dark_region_area_px": 360336,
+   "equivalent_radius_px": 338.7,
+   "radius_over_frame_height": 0.314
+  },
+  "S12_dark_region_f980_after": {
+   "dark_region_area_px": 414128,
+   "equivalent_radius_px": 363.1,
+   "radius_over_frame_height": 0.336
+  },
+  "method": "largest connected region with luma < 8 in the 1080p frame (overlay included; the shadow is the dominant dark region; in S12 the region can merge with the sky so its radius is a lower bound)",
+  "S12_probe_screen_travel_1080p_scale": {
+   "before": {
+    "start_px": [
+     1032,
+     585
+    ],
+    "end_px": [
+     959,
+     539
+    ],
+    "path_length_px": 98,
+    "net_displacement_px": 86
+   },
+   "after": {
+    "start_px": [
+     1066,
+     607
+    ],
+    "end_px": [
+     926,
+     518
+    ],
+    "path_length_px": 166,
+    "net_displacement_px": 166
+   },
+   "frames": "950-1013 (whole shot)"
+  }
+ },
+ "l2_d10_temporal_churn": {
+  "method": "L2's measure: median over the shot of the mean |luma(f)-luma(f-1)| at 480x270; also divided by the shot's mean luma because per-shot exposure changed",
+  "shots": {
+   "S08-anatomy": {
+    "median_abs_luma_diff_before": 3.73,
+    "after": 1.76,
+    "normalised_by_mean_luma_before": 0.121,
+    "normalised_after": 0.074
+   },
+   "S09-edge-on": {
+    "median_abs_luma_diff_before": 3.44,
+    "after": 3.08,
+    "normalised_by_mean_luma_before": 0.222,
+    "normalised_after": 0.154
+   },
+   "S10-flyby": {
+    "median_abs_luma_diff_before": 10.46,
+    "after": 3.58,
+    "normalised_by_mean_luma_before": 0.155,
+    "normalised_after": 0.11
+   },
+   "S12-giant-bh": {
+    "median_abs_luma_diff_before": 12.77,
+    "after": 4.27,
+    "normalised_by_mean_luma_before": 0.162,
+    "normalised_after": 0.131
+   },
+   "S14-dive": {
+    "median_abs_luma_diff_before": 15.7,
+    "after": 11.58,
+    "normalised_by_mean_luma_before": 0.302,
+    "normalised_after": 0.233
+   }
+  },
+  "changes": "disk time-compression factor 14 -> 3, finest streak band weakened, 3-sample 180-degree shutter on S10, S12, S14, S15"
+ },
+ "l2_d9_supernova_title_480p": {
+  "before_f216": {
+   "text_luma": 244.0,
+   "background_median_luma": 14.0,
+   "contrast_ratio": 17.55
+  },
+  "after_f216": {
+   "text_luma": 240.0,
+   "background_median_luma": 78.0,
+   "contrast_ratio": 7.3
+  },
+  "before_all_opaque_frames": {
+   "frames_with_title_opaque": 17,
+   "range": [
+    199,
+    215
+   ],
+   "contrast_ratio_min": 16.36,
+   "contrast_ratio_median": 17.05,
+   "worst_frame": 200
+  },
+  "after_all_opaque_frames": {
+   "frames_with_title_opaque": 17,
+   "range": [
+    199,
+    215
+   ],
+   "contrast_ratio_min": 8.58,
+   "contrast_ratio_median": 14.95,
+   "worst_frame": 215
+  },
+  "method": "WCAG contrast ratio between the 99.5th-percentile luma (the white title) and the median luma of the title box's background (backing gradient included), 480p frames"
+ },
+ "l2_d9_hud_edge_f1120_1080p": {
+  "before_f1120": {
+   "edge_transition_10_90_px": 166,
+   "inside_mean_luma": 32.1,
+   "outside_mean_luma": 12.7
+  },
+  "after_f1128": {
+   "edge_transition_10_90_px": 97,
+   "inside_mean_luma": 16.7,
+   "outside_mean_luma": 2.0
+  },
+  "note": "UNRELIABLE metric (the 320 px window straddles bright disk streaks); the visual crop evidence/hud-before-f1120-after-f1128.png is the evidence: the hard-edged rectangle is gone. after: the HUD now fades in later (first visible f1123), so the after frame is f1128 from the tail render",
+  "method": "10-90 % width of the luma step across the panel's left edge, averaged over the panel's height (smaller = harder edge)"
+ },
+ "l2_d9_text_layers_S14": {
+  "frames_with_chapter_card_and_hud_before": 28,
+  "after": 4,
+  "first_frame_hud_visible_before_after": [
+   1112,
+   1123
+  ]
+ },
+ "banner_hud_overlap_frames": {
+  "before": 24,
+  "after": 19,
+  "note": "accepted by L0/L2 as a fade; banner now has a dark backing so white text no longer sits on the white ring"
+ }
+}

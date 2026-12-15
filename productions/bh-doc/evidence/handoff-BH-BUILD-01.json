@@ -1,0 +1,1266 @@
+{
+ "task": "BH-BUILD-01",
+ "production": "productions/bh-doc",
+ "worker": "w-c-sonnet-01 (construction)",
+ "base_commit": "a350448 (ff-merge of claude/wizardly-brahmagupta-74dqw0)",
+ "status": "ready for independent L2 review; not self-approved",
+ "locked_inputs_unchanged": {
+  "edit/shot-ledger.json sha256": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
+  "expected_lock": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
+  "narration.json": "not touched",
+  "shot ids / frame boundaries / caption and panel text": "not changed (S17 panel text untouched)"
+ },
+ "environment": {
+  "three": "0.170.0",
+  "renderer": "Three.js r170 WebGL2 through headless Chromium 158.0.8127.88 with ANGLE/SwiftShader (Vulkan, software)",
+  "node": "v22.23.5",
+  "ffmpeg": "6.1.1 (zscale available)",
+  "python": "venv with numpy/Pillow"
+ },
+ "outputs": [
+  {
+   "path": "assets.json",
+   "sha256": "4294b8f3e553491a705178b9c957b6a5641d78917e308403f674aeb41bd2e3ee",
+   "bytes": 12150
+  },
+  {
+   "path": "evidence/closeup-disk-f0790.png",
+   "sha256": "5730739f1d717f60b14aabceda75a10ce92b338725c23d27be5b0479a47392ee",
+   "bytes": 603376
+  },
+  {
+   "path": "evidence/closeup-disk-f0990.png",
+   "sha256": "8dff3a25881e47fbf53df812f95639bc907b7b215e301a08a5a1b547317a6c8c",
+   "bytes": 418131
+  },
+  {
+   "path": "evidence/closeup-galaxy-f0300.png",
+   "sha256": "7aa5f6dee02b37b76c89aaa2326d75b95ce93b70d203446d8ab8d987334234bb",
+   "bytes": 827973
+  },
+  {
+   "path": "evidence/closeup-star-f0100.png",
+   "sha256": "8b1264bd788aecb74047935a818dbaea86b79cdf98738e1dd39a2fa89aca91f1",
+   "bytes": 510479
+  },
+  {
+   "path": "evidence/determinism.json",
+   "sha256": "9dda9328771ed3325f877ce463ca784baa7d8a4f92e250bc3c2e798c995f6905",
+   "bytes": 2155
+  },
+  {
+   "path": "evidence/fix-measurements.json",
+   "sha256": "ae204ea95b57c48ce00dca2f01b9b970d74dead8fc21888896d0930d8f321675",
+   "bytes": 13824
+  },
+  {
+   "path": "evidence/hud-before-f1120-after-f1128.png",
+   "sha256": "033ee9bed67264c2720f3358d2eab021903fe723cfa99cb65f36bfd4cf14f763",
+   "bytes": 659414
+  },
+  {
+   "path": "evidence/make_preview.py",
+   "sha256": "99e1d603fcfdb8e08a0c5bef2a2cfa5427a3351ebed38b06335aa560bfea2fb7",
+   "bytes": 5207
+  },
+  {
+   "path": "evidence/make_refcompare.py",
+   "sha256": "75a5dd316f19f08f91db4b994773645bb8fa7020d5e7c0ea4acccb4667059b31",
+   "bytes": 2797
+  },
+  {
+   "path": "evidence/make_scene_before.py",
+   "sha256": "ee0c682630b0149be5a8400b2b9ddf53457d41d7f48f651973286f8715554851",
+   "bytes": 2372
+  },
+  {
+   "path": "evidence/measure-animatic-1080p-tail.json",
+   "sha256": "eb515171a6ad8cbf5a6e97ac5450985e180b57e7fcdd80386bfb2efeb805b512",
+   "bytes": 14502
+  },
+  {
+   "path": "evidence/measure-animatic-480p.json",
+   "sha256": "f79307bdb859b44785fd46198ea93e73dd4d7012896f7c287d8c69ff1657716e",
+   "bytes": 14500
+  },
+  {
+   "path": "evidence/measure_fixes.py",
+   "sha256": "f505d78ecaab9f517940e4a3870b6b6cdda335440c03b9c632d731e0d68a5266",
+   "bytes": 16886
+  },
+  {
+   "path": "evidence/measure_panel.py",
+   "sha256": "f8ba8b75b83b18c8e496c9e09ec450b07a90a3ba7cb3e713f5956331a143edf1",
+   "bytes": 2186
+  },
+  {
+   "path": "evidence/measure_starfield.py",
+   "sha256": "17a5bc53e5ab3248c54cb00cfed9deacb41692bb7dd0918107df84d10f984e2a",
+   "bytes": 2408
+  },
+  {
+   "path": "evidence/n2-n3-ring-before-after-480p.png",
+   "sha256": "33505d9913253f1061756eec01995ac70d5352585bd4883c7bdd6e5b74b42c46",
+   "bytes": 2043520
+  },
+  {
+   "path": "evidence/panel-legibility.json",
+   "sha256": "2a84bdedba8acd5f16af66de4bfe35247765c7ed3e97b8fdca40f686ce0b01b0",
+   "bytes": 1296
+  },
+  {
+   "path": "evidence/refcompare-blackhole-anatomy.png",
+   "sha256": "e5c4c9b3e469076979a6037396d01c7ff76ee08341097709e81c532b315c1807",
+   "bytes": 851854
+  },
+  {
+   "path": "evidence/refcompare-disk-closeup.png",
+   "sha256": "681dea6a54408114a056c3ef863d545891ff697200c265eac74df16ee2281612",
+   "bytes": 835174
+  },
+  {
+   "path": "evidence/refcompare-galaxy.png",
+   "sha256": "504debd3cd80292bd6b9643fe83598a22bf4a36e871f0d9755e4d12f46ef0b85",
+   "bytes": 1175097
+  },
+  {
+   "path": "evidence/refcompare-index.json",
+   "sha256": "ec08eb0af4dec754e3abf140388e6cc8156fa6c45174280d6f677c4c1fe65ef5",
+   "bytes": 2695
+  },
+  {
+   "path": "evidence/refcompare-plunge.png",
+   "sha256": "7918f1f5728ef15b20926287db42105e7d13d589f5e72b4e3c29b768ddc9c7c6",
+   "bytes": 1175960
+  },
+  {
+   "path": "evidence/refcompare-probe.png",
+   "sha256": "909c5b283ee452a484f13f94eebf5971a3c78e62a0f0e1b908b2fa5a9b770d89",
+   "bytes": 693400
+  },
+  {
+   "path": "evidence/refcompare-red-supergiant.png",
+   "sha256": "ac384ba67985749b9ef36cd9f1480b0bc95516344fd4291676a0ae932fba9c0f",
+   "bytes": 541524
+  },
+  {
+   "path": "evidence/refcompare-sgra-ring.png",
+   "sha256": "b0ee14369062e69a8e6a8b2edddda7acedc7a95e1b790f8ef537edb0cd5e6c2a",
+   "bytes": 709001
+  },
+  {
+   "path": "evidence/refcompare-supernova.png",
+   "sha256": "75d6982898c4e86b25b313b99aa4fb9984b0564082b41d340ba2a998e39882f1",
+   "bytes": 952330
+  },
+  {
+   "path": "evidence/render-manifests-summary.json",
+   "sha256": "d8214f6a2ce5bc8299887cdd2e163717af98e18d448afa1f46bdce32c2094ced",
+   "bytes": 1781
+  },
+  {
+   "path": "evidence/run_measure_animatic.py",
+   "sha256": "b2631ca9c338a0c3178215b993fcb785602e86b7af0bfbe9260818061f34ffe6",
+   "bytes": 1309
+  },
+  {
+   "path": "evidence/starfield-statistics.json",
+   "sha256": "3d342697814aa25963f36392b064e9f70c8c57ae543ff0749e5b0994f30702e1",
+   "bytes": 1288
+  },
+  {
+   "path": "evidence/summarize_manifests.py",
+   "sha256": "032420222f3840a660730ea941d9bbe79709d39e83317fe38e2547b7c1332f0b",
+   "bytes": 1417
+  },
+  {
+   "path": "evidence/supernova-title-before-top-after-bottom-f200.png",
+   "sha256": "5230b99fda3294315afd58ad5058fce574b8e131cee1e03800b49dfa1ade70c8",
+   "bytes": 1151437
+  },
+  {
+   "path": "render.cjs",
+   "sha256": "8b32114a798a0e8b3cee6b50814840da0edbc416001ee0169dae6be13e4411af",
+   "bytes": 4260
+  },
+  {
+   "path": "render.sh",
+   "sha256": "b610e96350d03eef7e67618f051f28a04df11fe3c45d7618a058d0967a2bc370",
+   "bytes": 1636
+  },
+  {
+   "path": "review/preview-motion.mp4",
+   "sha256": "6cc6e4d4eff2eae41c077e163b645bb4cbc7e227c99e45b58bc6a9d5fc9c4d80",
+   "bytes": 9557577
+  },
+  {
+   "path": "review/stills/ch00-hook-f0008.png",
+   "sha256": "0b877814c0596896a1a5568c6e4252cac668e33d135b132b6ee3f9a3974894a4",
+   "bytes": 2428457
+  },
+  {
+   "path": "review/stills/ch00-hook-f0030.png",
+   "sha256": "0856efec4999bd39d04e2cb1fa212c214682c26df9031a1b1e5b2aa98a47a5d4",
+   "bytes": 2633677
+  },
+  {
+   "path": "review/stills/ch00-hook-f0048.png",
+   "sha256": "8e7fe6788d90d426828a006d4872e42d290caf0bb0bb0783b6f808c2cf836b51",
+   "bytes": 2639141
+  },
+  {
+   "path": "review/stills/ch00-hook-f0060.png",
+   "sha256": "89df90d0c5e440855f6285bc25eb05475f8ff45eb1519a472b96ac6130bda5ea",
+   "bytes": 2641267
+  },
+  {
+   "path": "review/stills/ch00-hook-f0070.png",
+   "sha256": "de0e145da73f40d0e09b275bf63d668b5258b651aec6064c80802ba32bef70a9",
+   "bytes": 2644574
+  },
+  {
+   "path": "review/stills/ch00-hook-f0077.png",
+   "sha256": "4c645909cc20d9e015bad562f703cafe87aa18e7ac4e1fb1636ebd0121163781",
+   "bytes": 2649928
+  },
+  {
+   "path": "review/stills/ch01-origin-f0084.png",
+   "sha256": "0c92a009e10c7ff9b28f9b88d98d679a3cbde9aec4cfc4e48a3e550cdb8ae0ad",
+   "bytes": 2599960
+  },
+  {
+   "path": "review/stills/ch01-origin-f0118.png",
+   "sha256": "41a55db87d3ecf2548ad3f9e7813565b51c7e2f9fec74ac7b1ab0a60af9bb374",
+   "bytes": 2604085
+  },
+  {
+   "path": "review/stills/ch01-origin-f0150.png",
+   "sha256": "1f3f432ce48f8c24db0286ee2813bb0ede3648a8e11056330142e09cc017f76e",
+   "bytes": 2579669
+  },
+  {
+   "path": "review/stills/ch01-origin-f0184.png",
+   "sha256": "b506f816c67518ebbbc86ba4ae835bfec40c988de34b6c9b5c825e6784e7d953",
+   "bytes": 2389138
+  },
+  {
+   "path": "review/stills/ch01-origin-f0204.png",
+   "sha256": "c42c473b99a110edf3a6d1a1dc6ef4aac3bce418c6fedfce77d60903388c4239",
+   "bytes": 2427163
+  },
+  {
+   "path": "review/stills/ch01-origin-f0230.png",
+   "sha256": "dd5f20be99163247cf3a5c9782ad935db9b16f014e37c94e416be5bdbeb46c11",
+   "bytes": 2523860
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0260.png",
+   "sha256": "d7038120bf32c6cdfcebbcf2d2aafc69cf9b05f7891dadcb8689ba47ef819a94",
+   "bytes": 3309441
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0330.png",
+   "sha256": "6279cdac2f1dacc705025f6b38a58f54ac9346f9da9eb1259359c3c2322dbbd6",
+   "bytes": 3603822
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0400.png",
+   "sha256": "29dee8a881db40bf4ea3d36b2b780808171942239a16ad150643b6e6219eb42b",
+   "bytes": 2771762
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0460.png",
+   "sha256": "a4b49624e14e567c57604f17e5686377f827aef256ad3e7bc973278935d40c18",
+   "bytes": 3019486
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0500.png",
+   "sha256": "9eac5d2cffb1cc8636b33edf9d06a33181cf9d78c04f7dd9bffe4870359ea6d8",
+   "bytes": 1656370
+  },
+  {
+   "path": "review/stills/ch02-where-how-big-f0548.png",
+   "sha256": "ac67a0f32cc0a7c67e9f063f604168987020bbce026a9a84d52645fb47743415",
+   "bytes": 1597837
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0580.png",
+   "sha256": "e9515d3ff170c8cd84b2d6262972b913ea25fa916971079fb73290d71cf7cc45",
+   "bytes": 2960367
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0640.png",
+   "sha256": "7b40f316521e29dbc283aeb6c0fefbd8945150fce16ded02e85d3a2766392a8f",
+   "bytes": 3010889
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0700.png",
+   "sha256": "3bc3d197f787967297c8a2680704b932bdb720679b82c0fd28195bdda919cbdf",
+   "bytes": 2815353
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0735.png",
+   "sha256": "6fe8cb5651220fa39c5bc4a28a38a909d052b5b0f088fe8384f7e99d0abacbca",
+   "bytes": 2744236
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0770.png",
+   "sha256": "33559e443366ca34c56b6edfc1cc0d583cf85ca1cd1481dd7ef3abae057b49c4",
+   "bytes": 3020947
+  },
+  {
+   "path": "review/stills/ch03-anatomy-f0815.png",
+   "sha256": "5d8e364533f04e16fe87193f38a2f2478e22271d0e7351e8b3f8233c2a1efa85",
+   "bytes": 2843077
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f0840.png",
+   "sha256": "4ddd95b44e8f90c8c80b4eee7fe26352c1463ddcb353cfce0759ef7b4c705b8d",
+   "bytes": 2572023
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f0880.png",
+   "sha256": "f98aad1c156c34b2d19b6a08e75a45cd166a254ea2c63ce4bb900491afce4893",
+   "bytes": 2574523
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f0930.png",
+   "sha256": "e26493360a02deee27e53aa9b5dec32c4faa4ad78eb7466ba9ba1719ddc05c92",
+   "bytes": 2591947
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f0960.png",
+   "sha256": "5d3f78d4da261301aac22c0b26c861d1ef609409ec2e03e13cec477cb4f0ca6b",
+   "bytes": 3040492
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f0985.png",
+   "sha256": "86e7705ee35bb050e06fbdc50875d039cd334173280252c472463ad02a0ed76a",
+   "bytes": 2947234
+  },
+  {
+   "path": "review/stills/ch04-size-fate-f1008.png",
+   "sha256": "7ff988c80e711b6c4b56e450e1b1ccee1b45b457232d1a3563e7653cd822179d",
+   "bytes": 2996832
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1020.png",
+   "sha256": "a460042a27e7e0e24e93dd16697035c3b5cae890340742f1c7e992082e82c856",
+   "bytes": 2822245
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1040.png",
+   "sha256": "b4d3a5d9bfc0db65ebc2401bbd97a1b7a6a90d2b0008aad1b198d4812b859e82",
+   "bytes": 2897589
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1060.png",
+   "sha256": "b7071a5f15c8cd16cbe49ce37e154a05c0f5f7664afbe20c5fe4dc0cb7d285e5",
+   "bytes": 3037062
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1076.png",
+   "sha256": "06bbf01e1afd3b3755f0f82ae0eedbde19720b3aca9efc927c00aae9771ab0f2",
+   "bytes": 3190300
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1090.png",
+   "sha256": "1e29821801e259d0f9832f5f10d3174ff929bcdc87d2106feca9a6bcde4cadd1",
+   "bytes": 3303567
+  },
+  {
+   "path": "review/stills/ch05-two-views-f1100.png",
+   "sha256": "2f386b59b2320eaf77ae313fde5f44db7b8ce5b35617064e1e987167c0e701cf",
+   "bytes": 3352107
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1112.png",
+   "sha256": "d52a4bd28f66ba951a92bc7b707521bd3b84b9bd14dd93d87273f1604d6b1f7e",
+   "bytes": 3074113
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1140.png",
+   "sha256": "148fbfe9af8e33165c7d993650e2b767b27191d91784609d167ee08f6f039a47",
+   "bytes": 2575490
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1152.png",
+   "sha256": "6c46d1dbfdc81960f9de932fc9cb6a4f78f47878702b97f8be7c65943f42d69f",
+   "bytes": 2915559
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1190.png",
+   "sha256": "b0b6aa8280ca88e19cf8de8b644e77ead58c694118db611964bd41f329e2eccd",
+   "bytes": 2100721
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1260.png",
+   "sha256": "11f1b08b56e8468d64f203b846d6b473a3e128d7bf17d36bebd43b16a1057df8",
+   "bytes": 1440205
+  },
+  {
+   "path": "review/stills/ch06-the-fall-f1380.png",
+   "sha256": "27384b93c3404045a518b357d8bcc498ebe6403d00707bb2aa9b27511e361b9c",
+   "bytes": 1107033
+  },
+  {
+   "path": "scene/camera.js",
+   "sha256": "c4233a27dbb9a11f9cac42100790f7bb9e3f61c1b3b0b9231cff91c5d038faea",
+   "bytes": 5353
+  },
+  {
+   "path": "scene/doc.js",
+   "sha256": "79bbbd3be7a4bed0bd3e4c9ee569a511491ad88a28a11b2544e04c095d6c60dc",
+   "bytes": 13816
+  },
+  {
+   "path": "scene/measure.js",
+   "sha256": "0df69c3e0c53ea8aba697fc86d51573a7b00925f90bc1c67acc1d5c8f3de2d7e",
+   "bytes": 1887
+  },
+  {
+   "path": "scene/overlay.js",
+   "sha256": "66cfb6753f60dd4ef52756b52e2565143ffd414c07bdef58ab47457b4afe3994",
+   "bytes": 12183
+  },
+  {
+   "path": "scene/scene.js",
+   "sha256": "1eb3e25f175e8d3c8c9ff4e48b52a64212a4d0c568ecdfec7b503e10e7082a65",
+   "bytes": 8546
+  },
+  {
+   "path": "scene/shaders.js",
+   "sha256": "5f84cd94a8b11acf5f60f33c589112b821bbded1f3240a230c4a06ed3fbfe463",
+   "bytes": 16290
+  }
+ ],
+ "commands": [
+  "git merge --ff-only claude/wizardly-brahmagupta-74dqw0",
+  "python3 productions/bh-doc/evidence/make_scene_before.py   # scratch copy of scene/ at a350448 + measurement fields, for before/after renders (scene_before/ deleted before commit)",
+  "node productions/bh-doc/render.cjs --out <dir> --width 480 --height 270 --fps 24 --start S --end E   # 3 parallel ranges 0-480/480-960/960-1440 -> full 480p 'after' set; same with --scenedir scene_before for 'before' ranges",
+  "node productions/bh-doc/render.cjs --out <dir> --width 1920 --height 1080 --fps 24 --frames 1160,1176,1200,1230,1290 --nogfx   # N2 thickness frames, before (--scenedir scene_before) and after",
+  "python3 productions/bh-doc/evidence/run_measure_animatic.py <frames dir> <report.json>   # wrapper that exec's edit/measure_animatic.py unmodified; used so edit/animatic-report.json is not overwritten",
+  "python3 productions/bh-doc/evidence/make_preview.py all   # stills, closeups (+ref/measure frames), tail 1100-1439, motion mp4, determinism",
+  "python3 productions/bh-doc/evidence/measure_fixes.py <before480> <after480> <before480-ranges> <before1080> preview-frames/closeups <before-nogfx> <after-nogfx> productions/bh-doc/evidence/fix-measurements.json",
+  "python3 productions/bh-doc/evidence/measure_panel.py preview-frames/tail productions/bh-doc/evidence/panel-legibility.json",
+  "python3 productions/bh-doc/evidence/make_refcompare.py preview-frames/closeups",
+  "python3 productions/bh-doc/evidence/measure_starfield.py preview-frames productions/bh-doc/evidence/starfield-statistics.json",
+  "python3 productions/bh-doc/evidence/summarize_manifests.py productions/bh-doc/evidence/render-manifests-summary.json stills1080=... closeups1080=... tail1080=... determinism1080=... full480=...",
+  "sh productions/bh-doc/render.sh   # smoke-tested only with BH_RANGES=\"0:6 6:12\" (12 frames, 1080p, encode OK); the full render was NOT run"
+ ],
+ "acceptance_checks": {
+  "material_closeups_1080p": {
+   "result": "done",
+   "files": [
+    "evidence/closeup-disk-f0790.png",
+    "evidence/closeup-disk-f0990.png",
+    "evidence/closeup-star-f0100.png",
+    "evidence/closeup-galaxy-f0300.png"
+   ],
+   "note": "1:1 960x540 crops of 1920x1080 renders; full frames are in preview-frames/closeups (git-ignored, regenerable)"
+  },
+  "six_stills_per_chapter": {
+   "result": "done",
+   "files": "review/stills/ch00..ch06-*.png (42 frames, 1920x1080)",
+   "chapters": 7
+  },
+  "motion_preview": {
+   "result": "done",
+   "file": "review/preview-motion.mp4",
+   "detail": "f1100-1259, 160 frames at 24 fps (6.67 s), 1920x1080, H.264 crf18, BT.709 limited via zscale; covers the S14 dive, the horizon crossing (f1150) and S15 interior up to just inside S16",
+   "caveat": "container reports 161 frames (concat tail repeat); the 160 rendered frames are f1100-1259"
+  },
+  "determinism": {
+   "result": "byte-identical",
+   "file": "evidence/determinism.json",
+   "detail": "f980 (S12 disk+shutter), f1128 (S14 dive+shutter), f1200 (S15 interior+shutter) rendered in three fresh Chromium processes (third in a different order, after other frames): sha256 equal in all runs; the f1200 tail render is also byte-equal to the determinism run"
+  },
+  "page_errors_and_webgl2": {
+   "result": "0 errors",
+   "file": "evidence/render-manifests-summary.json",
+   "detail": "42+12+340+10 1080p frames and 1440 480p frames all webgl2=true; render.cjs aborts on any page error, console error/warning, failed request or non-WebGL2 context, so every manifest is from an error-free run"
+  },
+  "panel_legibility_1080p": {
+   "result": "pass",
+   "file": "evidence/panel-legibility.json",
+   "detail": "S17 panel fully visible (opacity >= 0.99) on 120 of 120 frames f1320-1439; body cap height 23 px, the small label line 'ABOUT THIS FILM' 18 px (a deliberate caps label)"
+  },
+  "measure_animatic": {
+   "result": "PASS 0 failures",
+   "files": [
+    "evidence/measure-animatic-480p.json",
+    "evidence/measure-animatic-1080p-tail.json"
+   ],
+   "detail": "the unmodified edit/measure_animatic.py logic via evidence/run_measure_animatic.py on (a) the full 480p render and (b) a hybrid set: 480p for f0-1099 and f1100-1439 taken from the 1080p renders downscaled to 480x270 (box filter). D1/D2/N1/D3/D12 checks pass in both; 'hybrid' means the first 1100 frames of that run are not 1080p"
+  }
+ },
+ "defects": {
+  "N2_ring_thick_blurred_after_horizon": {
+   "before_after_1080p_nogfx": {
+    "f1160_x960": {
+     "before": {
+      "fwhm_px": 86,
+      "rise_10_90_px": 34
+     },
+     "after": {
+      "fwhm_px": 58,
+      "rise_10_90_px": 21
+     }
+    },
+    "f1176_x960": {
+     "before": {
+      "fwhm_px": 80,
+      "rise_10_90_px": 38
+     },
+     "after": {
+      "fwhm_px": 32,
+      "rise_10_90_px": 12
+     }
+    },
+    "f1230_x960": {
+     "before": {
+      "fwhm_px": 37,
+      "rise_10_90_px": 20
+     },
+     "after": {
+      "fwhm_px": 25,
+      "rise_10_90_px": 24
+     }
+    }
+   },
+   "reading": "the bright core is sharper and thinner (FWHM 86->58 px and 80->32 px on the arc frames; 10-90 rise 34->21 and 38->12 px; 37->25 px FWHM at f1230). The earlier-frame and later-frame comparisons are partly not like-for-like (see caveats in fix-measurements.json: f1200 before arc does not cross x=960, f1290 after is a collapse glow). Visual crops (evidence/n2-n3-ring-before-after-480p.png, review/stills ch06) are the stronger evidence.",
+   "fix": "scene/shaders.js: thin pixel-footprint-aware ring (sigma 0.0035+0.006*ring rad, energy conserving), core + inner glow + faint 1.07x second image; window rim narrowed",
+   "status": "fixed, caveats noted"
+  },
+  "N3_ring_partial_arc_curvature_inverts": {
+   "geometric_ring_visibility_f1170_1317": {
+    "method": "share of 720 samples of the window-edge ring that fall inside the frame (camera maths identical to the shader's; render manifest field ring.vis)",
+    "before": {
+     "frames": 148,
+     "full_ring_ge_0.9": 11,
+     "partial_0.3_to_0.9": 127,
+     "under_0.3": 10,
+     "mean_visible_fraction": 0.454,
+     "first_frame_with_full_ring_for_good": 1307
+    },
+    "after": {
+     "frames": 148,
+     "full_ring_ge_0.9": 119,
+     "partial_0.3_to_0.9": 26,
+     "under_0.3": 3,
+     "mean_visible_fraction": 0.911,
+     "first_frame_with_full_ring_for_good": 1199
+    },
+    "per_frame_every_6": {
+     "1150": {
+      "before": null,
+      "after": null,
+      "ring_deg_before": null,
+      "ring_deg_after": null
+     },
+     "1156": {
+      "before": 0.7681,
+      "after": 0.6944,
+      "ring_deg_before": 149.2,
+      "ring_deg_after": 144.0
+     },
+     "1162": {
+      "before": 0.4681,
+      "after": 0.3736,
+      "ring_deg_before": 140.1,
+      "ring_deg_after": 123.8
+     },
+     "1168": {
+      "before": 0.3181,
+      "after": 0.2806,
+      "ring_deg_before": 132.2,
+      "ring_deg_after": 99.2
+     },
+     "1174": {
+      "before": 0.3139,
+      "after": 0.3139,
+      "ring_deg_before": 124.8,
+      "ring_deg_after": 73.4
+     },
+     "1180": {
+      "before": 0.3139,
+      "after": 0.4431,
+      "ring_deg_before": 117.9,
+      "ring_deg_after": 53.4
+     },
+     "1186": {
+      "before": 0.3028,
+      "after": 0.6181,
+      "ring_deg_before": 111.4,
+      "ring_deg_after": 41.1
+     },
+     "1192": {
+      "before": 0.2986,
+      "after": 0.7125,
+      "ring_deg_before": 105.1,
+      "ring_deg_after": 33.7
+     },
+     "1198": {
+      "before": 0.3014,
+      "after": 0.8556,
+      "ring_deg_before": 99.1,
+      "ring_deg_after": 28.6
+     },
+     "1204": {
+      "before": 0.3083,
+      "after": 1,
+      "ring_deg_before": 93.2,
+      "ring_deg_after": 24.5
+     },
+     "1210": {
+      "before": 0.3181,
+      "after": 1,
+      "ring_deg_before": 87.5,
+      "ring_deg_after": 21.2
+     },
+     "1216": {
+      "before": 0.3347,
+      "after": 1,
+      "ring_deg_before": 81.9,
+      "ring_deg_after": 18.2
+     },
+     "1222": {
+      "before": 0.3569,
+      "after": 1,
+      "ring_deg_before": 76.5,
+      "ring_deg_after": 15.6
+     },
+     "1228": {
+      "before": 0.3861,
+      "after": 1,
+      "ring_deg_before": 71.1,
+      "ring_deg_after": 13.4
+     },
+     "1234": {
+      "before": 0.4264,
+      "after": 1,
+      "ring_deg_before": 65.9,
+      "ring_deg_after": 11.4
+     },
+     "1240": {
+      "before": 0.4875,
+      "after": 1,
+      "ring_deg_before": 60.8,
+      "ring_deg_after": 9.6
+     },
+     "1246": {
+      "before": 0.5792,
+      "after": 1,
+      "ring_deg_before": 55.7,
+      "ring_deg_after": 8.1
+     },
+     "1252": {
+      "before": 0.6222,
+      "after": 1,
+      "ring_deg_before": 50.8,
+      "ring_deg_after": 6.8
+     },
+     "1258": {
+      "before": 0.2861,
+      "after": 1,
+      "ring_deg_before": 45.9,
+      "ring_deg_after": 5.6
+     },
+     "1264": {
+      "before": 0.3153,
+      "after": 1,
+      "ring_deg_before": 41.0,
+      "ring_deg_after": 4.6
+     },
+     "1270": {
+      "before": 0.3514,
+      "after": 1,
+      "ring_deg_before": 36.3,
+      "ring_deg_after": 3.7
+     },
+     "1276": {
+      "before": 0.4028,
+      "after": 1,
+      "ring_deg_before": 31.6,
+      "ring_deg_after": 3.0
+     },
+     "1282": {
+      "before": 0.4903,
+      "after": 1,
+      "ring_deg_before": 26.9,
+      "ring_deg_after": 2.3
+     },
+     "1288": {
+      "before": 0.5236,
+      "after": 1,
+      "ring_deg_before": 22.3,
+      "ring_deg_after": 1.7
+     },
+     "1294": {
+      "before": 0.5708,
+      "after": 1,
+      "ring_deg_before": 17.8,
+      "ring_deg_after": 1.3
+     },
+     "1300": {
+      "before": 0.6514,
+      "after": 1,
+      "ring_deg_before": 13.2,
+      "ring_deg_after": 0.9
+     },
+     "1306": {
+      "before": 0.8125,
+      "after": 1,
+      "ring_deg_before": 8.8,
+      "ring_deg_after": 0.5
+     },
+     "1312": {
+      "before": 1,
+      "after": 1,
+      "ring_deg_before": 4.4,
+      "ring_deg_after": 0.2
+     }
+    }
+   },
+   "reading": "frames with the whole ring in frame (>=0.9): 11 -> 119 of 148; mean visible fraction 0.454 -> 0.911; ring is a full circle for good from f1199 (was f1307). The curvature inversion itself remains: the ring passes through 90 deg angular radius (a straight line in a rectilinear view) at about f1166-1172, then is an up-curved then down-curved arc until about f1195 (visible in review/stills ch06-f1190 and the motion mp4). The new law passes through 90 deg in about 6 frames instead of dwelling there",
+   "fix": "scene/camera.js ring law (RING_NC=22, RING_W=6.0) and gaze; scene/shaders.js",
+   "status": "mitigated, inversion shortened not removed (inherent to a ring around the outward direction)"
+  },
+  "N1_guard": {
+   "measured": {
+    "before_frames_below_0.3pct": [
+     1317
+    ],
+    "after_frames_below_0.3pct": [
+     1313,
+     1314,
+     1315,
+     1316,
+     1317
+    ],
+    "limit_frames": 9
+   },
+   "reading": "5 frames below 0.3 % bright pixels (f1313-1317, ring collapsed to a small glow) vs 1 before; locked limit is 9",
+   "status": "within the lock but worse than before"
+  },
+  "N5_label_clip_S11_f850_885": {
+   "measured": {
+    "max_right_edge_fraction_before": 1.0742,
+    "max_right_edge_fraction_after": 0.8989,
+    "min_left_edge_fraction_after": 0.7525,
+    "frames_before_with_edge_over_1.0": 36,
+    "frames_after_with_edge_over_0.965": 0,
+    "frames": 36
+   },
+   "fix": "scene/overlay.js measures each label after layout and mirrors it to the other side when it would leave the 3.5 % margin",
+   "status": "fixed"
+  },
+  "HUD_above_horizon_values_after_crossing": {
+   "measured": {
+    "crossing_frame": 1150,
+    "before_frames_after_crossing_still_showing_rs_or_percent_c": "16 frames, first ['1151'] last ['1166'], example f1160: ['0.96 rs', '100.0% c']",
+    "after_frames_after_crossing_showing_rs_or_percent_c": [],
+    "after_example_f1152": [
+     "\u2013\u2013",
+     "\u2013\u2013"
+    ],
+    "after_example_f1160": [
+     "\u2013\u2013",
+     "\u2013\u2013"
+    ],
+    "after_last_frame_with_hud": 1161
+   },
+   "fix": "HUD shows two en dashes for distance and speed once inside, and fades out over 0.6 s from the crossing",
+   "status": "fixed"
+  },
+  "banner_HUD_overlap": {
+   "measured": {
+    "before": 24,
+    "after": 19,
+    "note": "accepted by L0/L2 as a fade; banner now has a dark backing so white text no longer sits on the white ring"
+   },
+   "status": "accepted fade (by L0/L2); banner has a dark backing so white text is not on the white ring; manifests list S14 f1152-1160 and S15 f1181-1191 as overlap notes"
+  },
+  "L2-D6_S07_dead_dark_open": {
+   "measured": {
+    "frames_474_to_563_mean_luma_before_min_mean_max": [
+     0.87,
+     2.61,
+     3.35
+    ],
+    "after": [
+     2.43,
+     4.55,
+     5.51
+    ],
+    "min_luma_frames_478_to_563_before": 0.87,
+    "min_luma_frames_478_to_563_after": 3.21,
+    "target": "no frame under luma 3 after f478",
+    "ring_first_visible_frame_after": 475
+   },
+   "fix": "ring draw-in starts at once in S07; Milky Way band gain and exposure raised for S07",
+   "status": "improved; the shot is still a dark scene (mean luma 4.5 of 255, min 3.2 after f478) - L2 to judge"
+  },
+  "L2-D7_S11_size_contrast_and_S12_probe_travel": {
+   "measured": {
+    "S11_dark_region_f860_before": {
+     "dark_region_area_px": 1012128,
+     "equivalent_radius_px": 567.6,
+     "radius_over_frame_height": 0.526
+    },
+    "S11_dark_region_f860_after": {
+     "dark_region_area_px": 161104,
+     "equivalent_radius_px": 226.5,
+     "radius_over_frame_height": 0.21
+    },
+    "S12_dark_region_f980_before": {
+     "dark_region_area_px": 360336,
+     "equivalent_radius_px": 338.7,
+     "radius_over_frame_height": 0.314
+    },
+    "S12_dark_region_f980_after": {
+     "dark_region_area_px": 414128,
+     "equivalent_radius_px": 363.1,
+     "radius_over_frame_height": 0.336
+    },
+    "method": "largest connected region with luma < 8 in the 1080p frame (overlay included; the shadow is the dominant dark region; in S12 the region can merge with the sky so its radius is a lower bound)",
+    "S12_probe_screen_travel_1080p_scale": {
+     "before": {
+      "start_px": [
+       1032,
+       585
+      ],
+      "end_px": [
+       959,
+       539
+      ],
+      "path_length_px": 98,
+      "net_displacement_px": 86
+     },
+     "after": {
+      "start_px": [
+       1066,
+       607
+      ],
+      "end_px": [
+       926,
+       518
+      ],
+      "path_length_px": 166,
+      "net_displacement_px": 166
+     },
+     "frames": "950-1013 (whole shot)"
+    }
+   },
+   "fix": "S11 camera pulled back (distance 15 -> 34 rs, DEVIATION from the ledger camera text, see open items) and probe size scaled; S12 camera target fixed so the probe visibly travels",
+   "status": "improved: S11 shadow now 0.21 of frame height vs S12 0.34 (before 0.53 vs 0.31, i.e. the 'small' hole was the bigger); S12 probe travel 98 -> 166 px (1080p scale)"
+  },
+  "L2-D8_exposure_jumps": {
+   "measured": {
+    "per_shot_mean_luma_of_255": {
+     "S01-hook": {
+      "mean_before": 11.3,
+      "mean_after": 10.2
+     },
+     "S02-star": {
+      "mean_before": 77.6,
+      "mean_after": 77.6
+     },
+     "S03-collapse": {
+      "mean_before": 60.3,
+      "mean_after": 60.3
+     },
+     "S04-supernova": {
+      "mean_before": 88.4,
+      "mean_after": 84.0
+     },
+     "S05-galaxy": {
+      "mean_before": 29.9,
+      "mean_after": 29.7
+     },
+     "S06-core": {
+      "mean_before": 26.6,
+      "mean_after": 20.3
+     },
+     "S07-scale": {
+      "mean_before": 2.6,
+      "mean_after": 4.5
+     },
+     "S08-anatomy": {
+      "mean_before": 30.8,
+      "mean_after": 23.9
+     },
+     "S09-edge-on": {
+      "mean_before": 15.5,
+      "mean_after": 20.0
+     },
+     "S10-flyby": {
+      "mean_before": 67.6,
+      "mean_after": 32.6
+     },
+     "S11-small-bh": {
+      "mean_before": 10.4,
+      "mean_after": 35.8
+     },
+     "S12-giant-bh": {
+      "mean_before": 79.0,
+      "mean_after": 32.5
+     },
+     "S13-watcher": {
+      "mean_before": 29.5,
+      "mean_after": 29.1
+     },
+     "S14-dive": {
+      "mean_before": 51.9,
+      "mean_after": 49.8
+     },
+     "S15-interior": {
+      "mean_before": 20.1,
+      "mean_after": 14.2
+     },
+     "S16-singularity": {
+      "mean_before": 14.2,
+      "mean_after": 8.4
+     },
+     "S17-end": {
+      "mean_before": 4.4,
+      "mean_after": 4.4
+     }
+    },
+    "mean_luma_jump_at_cuts_before_after": {
+     "744": {
+      "before": 47.4,
+      "after": 11.4
+     },
+     "828": {
+      "before": 60.3,
+      "after": 0.8
+     },
+     "950": {
+      "before": 72.2,
+      "after": 0.6
+     },
+     "1014": {
+      "before": 57.6,
+      "after": 11.7
+     },
+     "1104": {
+      "before": 12.2,
+      "after": 2.4
+     }
+    },
+    "S10_to_S13_mean_spread_before": 68.6,
+    "S10_to_S13_mean_spread_after": 6.7,
+    "target": "within about +-15 luma across S10-S13 (spread of shot means <= 30)"
+   },
+   "fix": "per-shot exposure table EXPO and sky gain in scene/doc.js, calibrated after the disk colour change",
+   "status": "fixed by the measure: S10-S13 mean spread 68.6 -> 6.7 luma; mean jump at cut f828 60.3 -> 0.8, f950 72.2 -> 0.6, f1014 57.6 -> 11.7, f744 47.4 -> 11.4"
+  },
+  "L2-D9_supernova_title_and_hud_and_text_layers": {
+   "measured": {
+    "supernova_title": {
+     "before_f216": {
+      "text_luma": 244.0,
+      "background_median_luma": 14.0,
+      "contrast_ratio": 17.55
+     },
+     "after_f216": {
+      "text_luma": 240.0,
+      "background_median_luma": 78.0,
+      "contrast_ratio": 7.3
+     },
+     "before_all_opaque_frames": {
+      "frames_with_title_opaque": 17,
+      "range": [
+       199,
+       215
+      ],
+      "contrast_ratio_min": 16.36,
+      "contrast_ratio_median": 17.05,
+      "worst_frame": 200
+     },
+     "after_all_opaque_frames": {
+      "frames_with_title_opaque": 17,
+      "range": [
+       199,
+       215
+      ],
+      "contrast_ratio_min": 8.58,
+      "contrast_ratio_median": 14.95,
+      "worst_frame": 215
+     },
+     "method": "WCAG contrast ratio between the 99.5th-percentile luma (the white title) and the median luma of the title box's background (backing gradient included), 480p frames"
+    },
+    "hud_edge": {
+     "before_f1120": {
+      "edge_transition_10_90_px": 166,
+      "inside_mean_luma": 32.1,
+      "outside_mean_luma": 12.7
+     },
+     "after_f1128": {
+      "edge_transition_10_90_px": 97,
+      "inside_mean_luma": 16.7,
+      "outside_mean_luma": 2.0
+     },
+     "note": "UNRELIABLE metric (the 320 px window straddles bright disk streaks); the visual crop evidence/hud-before-f1120-after-f1128.png is the evidence: the hard-edged rectangle is gone. after: the HUD now fades in later (first visible f1123), so the after frame is f1128 from the tail render",
+     "method": "10-90 % width of the luma step across the panel's left edge, averaged over the panel's height (smaller = harder edge)"
+    },
+    "text_layers_S14": {
+     "frames_with_chapter_card_and_hud_before": 28,
+     "after": 4,
+     "first_frame_hud_visible_before_after": [
+      1112,
+      1123
+     ]
+    }
+   },
+   "fix": "dark gradient backing and stronger text shadow on the SUPERNOVA card; feathered HUD (no hard rectangle); S14 chapter card shortened and HUD delayed",
+   "status": "fixed visually (evidence/hud-before-f1120-after-f1128.png, evidence/supernova-title-before-top-after-bottom-f200.png); the contrast metric does NOT discriminate (before was already 16-17:1 by it) and the HUD edge-width metric is flagged unreliable; frames with chapter card and HUD together 28 -> 4"
+  },
+  "L2-D10_temporal_churn": {
+   "measured": {
+    "method": "L2's measure: median over the shot of the mean |luma(f)-luma(f-1)| at 480x270; also divided by the shot's mean luma because per-shot exposure changed",
+    "shots": {
+     "S08-anatomy": {
+      "median_abs_luma_diff_before": 3.73,
+      "after": 1.76,
+      "normalised_by_mean_luma_before": 0.121,
+      "normalised_after": 0.074
+     },
+     "S09-edge-on": {
+      "median_abs_luma_diff_before": 3.44,
+      "after": 3.08,
+      "normalised_by_mean_luma_before": 0.222,
+      "normalised_after": 0.154
+     },
+     "S10-flyby": {
+      "median_abs_luma_diff_before": 10.46,
+      "after": 3.58,
+      "normalised_by_mean_luma_before": 0.155,
+      "normalised_after": 0.11
+     },
+     "S12-giant-bh": {
+      "median_abs_luma_diff_before": 12.77,
+      "after": 4.27,
+      "normalised_by_mean_luma_before": 0.162,
+      "normalised_after": 0.131
+     },
+     "S14-dive": {
+      "median_abs_luma_diff_before": 15.7,
+      "after": 11.58,
+      "normalised_by_mean_luma_before": 0.302,
+      "normalised_after": 0.233
+     }
+    },
+    "changes": "disk time-compression factor 14 -> 3, finest streak band weakened, 3-sample 180-degree shutter on S10, S12, S14, S15"
+   },
+   "fix": "disk rotation time-compression 14 -> 3, finest streak band weakened, 3-sample 180-degree shutter on S10/S12/S14/S15",
+   "status": "improved: S10 10.46 -> 3.58, S12 12.77 -> 4.27, S14 15.7 -> 11.58 (S14 is still high)"
+  },
+  "L2-D11_voice_speed": {
+   "status": "not mine: BH-AUDIO-01"
+  }
+ },
+ "regressions_or_side_effects": [
+  "S14 crossing frame diffs rose: largest non-cut diff 30.1 at f1154 (before 26.1 at f1148); no limit applies there; the S15/S16 limit is 20 and the max there is about 17 (was 6.3)",
+  "N1 spare frames: 5 of 9 used (was 1)",
+  "the interior ring still has a straight-band and an inverted-curvature moment f1164-1182 (a full-frame white band across the view)",
+  "the disk colour changed from beige-white to a warm orange (disk temperature 10500 -> 5600 in the shader) to match the NASA SVS references, so every disk shot looks different from the animatic"
+ ],
+ "reference_comparisons": {
+  "index": "evidence/refcompare-index.json",
+  "boards": [
+   "evidence/refcompare-blackhole-anatomy.png",
+   "evidence/refcompare-disk-closeup.png",
+   "evidence/refcompare-plunge.png",
+   "evidence/refcompare-sgra-ring.png",
+   "evidence/refcompare-red-supergiant.png",
+   "evidence/refcompare-supernova.png",
+   "evidence/refcompare-galaxy.png",
+   "evidence/refcompare-probe.png"
+  ],
+  "usage": "reference-only side-by-side boards (left render, right reference crop); the boards embed reference images, so they are review evidence and must NOT be shipped in the delivery",
+  "what_differs": {
+   "black-hole": "structure matches the NASA SVS labelled image (shadow, photon ring, far-side arc, underside image, Doppler asymmetry); the render is less saturated and the disk is built from fine hair-like streaks where the reference is smooth and red-orange",
+   "accretion-disk": "orange hue and Doppler beaming match; the texture is streakier and less smooth than SVS; no thick/thin vertical structure",
+   "starfield": "sparse point stars and a faint Milky Way band; the SVS plunge reference shows a rich dust-lane Milky Way that the S14 frames do not",
+   "red-supergiant": "render is pale yellow-cream with large soft blotches; Betelgeuse reference is deeper orange with a single bright hot spot; no granulation detail",
+   "supernova": "abstract white glow plus a lilac ring; the Crab reference has filaments and a blue core, none of which is modelled",
+   "galaxy": "spiral structure, dust lanes and pink star-forming regions read well; two main arms plus a thin outer arm where the reference has four; point stars are speckle-like",
+   "probe": "a glowing sprite with a small orange marker, not a spacecraft; the Voyager reference is a modelled object"
+  }
+ },
+ "assets_json_changes": {
+  "fields_edited": [
+   "material_evidence",
+   "materials_verified",
+   "geometry"
+  ],
+  "licenses_and_rights": "unchanged",
+  "values": {
+   "black-hole": {
+    "geometry": "final",
+    "materials_verified": true,
+    "material_evidence": "evidence/refcompare-blackhole-anatomy.png"
+   },
+   "accretion-disk": {
+    "geometry": "final",
+    "materials_verified": true,
+    "material_evidence": "evidence/closeup-disk-f0790.png"
+   },
+   "starfield": {
+    "geometry": "final",
+    "materials_verified": true,
+    "material_evidence": "evidence/starfield-statistics.json"
+   },
+   "galaxy": {
+    "geometry": "final",
+    "materials_verified": true,
+    "material_evidence": "evidence/closeup-galaxy-f0300.png"
+   },
+   "red-supergiant": {
+    "geometry": "final",
+    "materials_verified": false,
+    "material_evidence": "evidence/refcompare-red-supergiant.png"
+   },
+   "supernova": {
+    "geometry": "proxy",
+    "materials_verified": false,
+    "material_evidence": "evidence/refcompare-supernova.png"
+   },
+   "probe": {
+    "geometry": "proxy",
+    "materials_verified": false,
+    "material_evidence": "evidence/refcompare-probe.png"
+   }
+  },
+  "consequence": "scripts/production_gate.py requires geometry=final and materials_verified=true for every hero in the ledger; red-supergiant (S02, S03), supernova (S04) and probe (S11-S13) are heroes, so the gate WILL refuse the render until they are either built up to final or L0/L1/L2 decide otherwise. I did not mark them true to pass the gate. 'true' on the four others is my claim from my own comparisons; L2 verifies it."
+ },
+ "proposed_production_json": {
+  "scene_inputs": [
+   "scene/index.html",
+   "scene/scene.js",
+   "scene/shaders.js",
+   "scene/camera.js",
+   "scene/doc.js",
+   "scene/overlay.js",
+   "scene/measure.js",
+   "render.cjs",
+   "render.sh",
+   "edit/shot-ledger.json",
+   "package-lock.snapshot.json"
+  ],
+  "render_command": [
+   "sh",
+   "render.sh"
+  ],
+  "preview_clip": "review/preview-motion.mp4",
+  "render_command_notes": "run from the run dir productions/bh-doc by scripts/production_gate.py render productions/bh-doc -- sh render.sh; renders 1440 frames at 1920x1080 in 4 parallel render.cjs processes into frames/ (git-ignored), then encodes delivery/video-1080p24-silent.mp4 (zscale BT.709 limited, libx264 crf 14). Estimated 25-40 min on this machine (1080p mean about 2-4 s per frame in the 340 tail frames, up to 12 s on K=3 frames); NOT run",
+  "stages": {
+   "assets": {
+    "status": "complete only if L0 accepts the asset gate consequences above",
+    "outputs": [
+     "assets.json",
+     "evidence/starfield-statistics.json",
+     "evidence/closeup-disk-f0790.png",
+     "evidence/closeup-disk-f0990.png",
+     "evidence/closeup-star-f0100.png",
+     "evidence/closeup-galaxy-f0300.png"
+    ],
+    "evidence": [
+     "assets.json",
+     "evidence/refcompare-index.json",
+     "evidence/starfield-statistics.json",
+     "evidence/closeup-disk-f0790.png",
+     "evidence/closeup-galaxy-f0300.png",
+     "evidence/refcompare-blackhole-anatomy.png"
+    ],
+    "commands": [
+     "python3 evidence/make_preview.py closeups",
+     "python3 evidence/make_refcompare.py preview-frames/closeups",
+     "python3 evidence/measure_starfield.py preview-frames evidence/starfield-statistics.json"
+    ],
+    "blockers": [
+     "red-supergiant, supernova and probe are not verified/final (see assets_json_changes.consequence)"
+    ]
+   },
+   "lookdev": {
+    "outputs": [
+     "scene/shaders.js",
+     "scene/overlay.js",
+     "scene/doc.js",
+     "evidence/closeup-disk-f0790.png",
+     "evidence/closeup-disk-f0990.png",
+     "evidence/closeup-star-f0100.png",
+     "evidence/closeup-galaxy-f0300.png",
+     "review/stills/*.png",
+     "evidence/n2-n3-ring-before-after-480p.png",
+     "evidence/hud-before-f1120-after-f1128.png",
+     "evidence/supernova-title-before-top-after-bottom-f200.png"
+    ],
+    "evidence": [
+     "evidence/fix-measurements.json",
+     "evidence/refcompare-index.json",
+     "evidence/closeup-disk-f0790.png",
+     "evidence/panel-legibility.json",
+     "review/stills/ch06-the-fall-f1190.png"
+    ],
+    "commands": [
+     "python3 evidence/make_preview.py stills",
+     "python3 evidence/make_preview.py closeups",
+     "python3 evidence/measure_fixes.py ...",
+     "python3 evidence/measure_panel.py preview-frames/tail evidence/panel-legibility.json"
+    ]
+   },
+   "motion": {
+    "outputs": [
+     "scene/camera.js",
+     "scene/doc.js",
+     "scene/scene.js",
+     "scene/measure.js",
+     "review/preview-motion.mp4",
+     "evidence/determinism.json"
+    ],
+    "evidence": [
+     "review/preview-motion.mp4",
+     "evidence/determinism.json",
+     "evidence/render-manifests-summary.json",
+     "evidence/measure-animatic-480p.json",
+     "evidence/measure-animatic-1080p-tail.json",
+     "evidence/fix-measurements.json"
+    ],
+    "commands": [
+     "python3 evidence/make_preview.py tail",
+     "python3 evidence/make_preview.py motion",
+     "python3 evidence/make_preview.py determinism",
+     "python3 evidence/run_measure_animatic.py <frames> evidence/measure-animatic-480p.json"
+    ]
+   },
+   "versions": [
+    "three 0.170.0",
+    "node v22.23.5",
+    "chromium 158.0.8127.88 (playwright) via ANGLE/SwiftShader",
+    "ffmpeg 6.1.1"
+   ]
+  }
+ },
+ "open_items": [
+  "red-supergiant (pale yellow, no granulation), supernova (abstract glow, no filaments) and probe (a glow sprite) are not final; they are heroes, so the render gate will refuse until resolved (assets_json_changes)",
+  "the interior ring still passes through a straight band and an inverted arc between about f1164 and f1190 (inherent geometry; shortened, not removed)",
+  "the S16 singularity collapse is a glowing disc/point, not a physical rendering",
+  "the disk is still hair-streaked rather than smooth, and S14 temporal churn stays high (11.6)",
+  "starfield may show a faint cell-lattice look at 1:1 by eye in very dark regions; Clark-Evans statistics (0.75-1.05) do not show regularity; not resolved",
+  "S11 camera distance 15 -> 34 rs and the probe size scale deviate from the locked ledger camera text for S11 (needed to get the size contrast of L2-D7); L2 to confirm, otherwise S11 needs another approach",
+  "the ring-law timing changed; the 3 s turn envelope is retained but the angular speed profile differs from the animatic",
+  "S07 is still a very dark shot (mean luma 4.5)",
+  "review/stills is 108 MB of lossless PNG (42 frames at 1920x1080); the preview-frames they come from are git-ignored and byte-reproducible with make_preview.py stills",
+  "L2-D11 voice speed and N6 belong to BH-AUDIO-01",
+  "the full 1440-frame 1080p render has not been run (by instruction); only 340 + 54 1080p frames and a 1440-frame 480p set were rendered"
+ ],
+ "visually_inspected": [
+  "all 42 stills as contact sheets (3 per row), the 1150-1316 tail frames, the four 1:1 close-up crops, all eight reference boards, the HUD and SUPERNOVA before/after crops and the N2 1080p crops"
+ ],
+ "not_inspected": [
+  "every frame of the motion mp4 (checked as a frame sequence in the contact sheet and by measure_animatic, not played)"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "method": "BH-BUILD-01: starfield evidence. Clark-Evans nearest-neighbour ratio of detected star points in star-only regions of 1080p frames (1.0 = random, >1.3 would indicate a visible lattice, <1 = clustering). Local maxima of (luma - 25 px box blur) above a threshold.",
+ "frames": {
+  "f0030_hook_right": {
+   "file": "stills/000030.png",
+   "box_xyxy": [
+    1400,
+    50,
+    1900,
+    300
+   ],
+   "stars_detected": 540,
+   "clark_evans": 0.745
+  },
+  "f0100_star_right": {
+   "file": "closeups/000100.png",
+   "box_xyxy": [
+    1500,
+    150,
+    1900,
+    900
+   ],
+   "stars_detected": 1493,
+   "clark_evans": 1.053
+  },
+  "f0500_scale": {
+   "file": "stills/000500.png",
+   "box_xyxy": [
+    100,
+    100,
+    800,
+    900
+   ],
+   "stars_detected": 3733,
+   "clark_evans": 0.916
+  },
+  "f0700_edge_on_corner": {
+   "file": "stills/000700.png",
+   "box_xyxy": [
+    1500,
+    100,
+    1900,
+    400
+   ],
+   "stars_detected": 719,
+   "clark_evans": 1.03
+  }
+ },
+ "summary": {
+  "range": [
+   0.745,
+   1.053
+  ],
+  "reading": "values 0.75-1.05 are random-to-slightly-clustered; no regular lattice (a lattice would give > 1.3). The cell-lattice look seen by eye at 1:1 in dark regions is therefore not supported by the point statistics; left open for L2 visual review."
+ }
+}

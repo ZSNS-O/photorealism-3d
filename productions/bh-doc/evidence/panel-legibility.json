@@ -1,0 +1,110 @@
+{
+ "frames_with_panel_opacity_ge_0.99_in_1320_1439": 120,
+ "all_120_frames": true,
+ "frames_expected": 120,
+ "panel_boxes": {
+  "1320": {
+   "x0": 0.18,
+   "y0": 0.4,
+   "x1": 0.82,
+   "y1": 0.5982
+  },
+  "1380": {
+   "x0": 0.18,
+   "y0": 0.4,
+   "x1": 0.82,
+   "y1": 0.5982
+  },
+  "1439": {
+   "x0": 0.18,
+   "y0": 0.4,
+   "x1": 0.82,
+   "y1": 0.5982
+  }
+ },
+ "cap_height_px_by_frame": {
+  "1320": {
+   "text_lines_found": 4,
+   "first_glyph_cap_heights_px": [
+    18,
+    23,
+    23,
+    23
+   ],
+   "line_rows_px": [
+    [
+     33,
+     51
+    ],
+    [
+     85,
+     115
+    ],
+    [
+     132,
+     162
+    ],
+    [
+     178,
+     207
+    ]
+   ]
+  },
+  "1380": {
+   "text_lines_found": 4,
+   "first_glyph_cap_heights_px": [
+    18,
+    23,
+    23,
+    23
+   ],
+   "line_rows_px": [
+    [
+     33,
+     51
+    ],
+    [
+     85,
+     115
+    ],
+    [
+     132,
+     162
+    ],
+    [
+     178,
+     207
+    ]
+   ]
+  },
+  "1439": {
+   "text_lines_found": 4,
+   "first_glyph_cap_heights_px": [
+    18,
+    23,
+    23,
+    23
+   ],
+   "line_rows_px": [
+    [
+     33,
+     51
+    ],
+    [
+     85,
+     115
+    ],
+    [
+     132,
+     162
+    ],
+    [
+     178,
+     207
+    ]
+   ]
+  }
+ },
+ "body_cap_height_px": 23,
+ "target": "cap height >= about 20 px at 1080p; panel fully visible f1320-1439"
+}

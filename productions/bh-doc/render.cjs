@@ -8,6 +8,7 @@ const path = require('path');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, all) => (x.startsWith('--') ? a.concat([[x.slice(2), all[i + 1] && !all[i + 1].startsWith('--') ? all[i + 1] : '1']]) : a), []));
 const ROOT = path.resolve(__dirname, '../..');
+const sceneDir = args.scenedir || 'scene';   // 'scene' is the production scene; another sibling dir can be rendered for before/after measurements
 const fps = +(args.fps || 24), W = +(args.width || 480), H = +(args.height || 270), ss = +(args.ss || 1);
 if (!args.out) { console.error('--out DIR required'); process.exit(2); }
 const out = path.resolve(args.out);
@@ -34,7 +35,7 @@ const server = http.createServer((req, res) => {
   page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('GL Driver Message')) errors.push(m.text()); });
   page.on('requestfailed', (r) => errors.push('request failed: ' + r.url()));
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
-  await page.goto(`http://127.0.0.1:${server.address().port}/${path.relative(ROOT, __dirname).split(path.sep).join('/')}/scene/index.html?width=${W}&height=${H}&ss=${ss}${args.noprobe ? '&noprobe=1' : ''}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${path.relative(ROOT, __dirname).split(path.sep).join('/')}/${sceneDir}/index.html?width=${W}&height=${H}&ss=${ss}${args.spin ? '&spin=' + args.spin : ''}${args.noprobe ? '&noprobe=1' : ''}${args.nogfx ? '&nogfx=1' : ''}`);
   await page.waitForFunction('window.sceneReady === true', null, { timeout: 120000 }).catch((e) => { throw new Error('scene did not become ready: ' + e.message + '\n' + errors.join('\n')); });
   const glInfo = await page.evaluate(() => window.glInfo);
   if (!glInfo.webgl2) throw new Error('WebGL2 context not available');
