@@ -5,9 +5,19 @@
  "task": "T3-ANIMATIC",
  "status": "author draft: awaiting independent review (not approved)",
  "global_rules": {
-  "screen_direction": "Screen-direction rule for the whole film: west is screen-left, east is screen-right. Every German advance (map arrows, gun fire, bomber flight, tank column) travels screen-left to screen-right; the Western Allies' response in S08 enters from screen-left.",
+  "screen_direction": "Screen-direction rule for the whole film: west is screen-left, east is screen-right. German movement is generally toward the east, i.e. screen-right (gun fire, bomber flight, tank column, the west arrow on the map); the Western Allies' response in S08 enters from screen-left. Exception: converging map arrows (the north arrow comes down and the south arrow comes up into Poland), which cannot all run left to right.",
   "focal_mm_equiv_definition": "35 mm-equivalent focal length for a 36 x 20.25 mm (16:9) frame; vertical FOV = 2*atan(10.125/f); film.js proxy FOVs converted with horizontal FOV = 2*atan(tan(vfov/2)*16/9).",
   "no_human_figures": "No human figure or hand in any shot (foreground, midground, background); vehicles have closed hatches; the staged Gleiwitz attack is conveyed by sound and a window flicker only.",
+  "no_national_insignia": "No national insignia (swastika, Balkenkreuz, naval ensign or flag emblem, tactical markings) on any ship, aircraft or vehicle. Deliberate reconstruction choice (orchestrator decision 2026-12-15, brief: no insignia as decoration), disclosed in CREDITS.md and the delivery description, not on the 4 s end card.",
+  "lighting_progression": {
+   "method": "Approximate solar elevation (low-precision NOAA algorithm, no refraction, CET = UTC+1) from runs/ww2-1939-v2/animatic/tools/solar_check.py, output in animatic/solar_check.log; moon age from the mean synodic month (+-1 d). The 1939 time zone (CET, no summer time) is assumed, not verified.",
+   "S04": "Night of 31 Aug 1939: moon age about 16.5 d (about 97% lit, nearly full; not a half moon): bright moonlit night; sun far below the horizon. Moon altitude not computed.",
+   "S05": "04:45 CET at Danzig: sun -1.6 deg (sunrise about 04:51): civil twilight, east glow, no shadows; treat S05 and S06 as the same sky state.",
+   "S06": "04:45 CET at Wielun: sun -2.6 deg (-3.4 deg at 04:40): civil twilight, same sky state as S05: no direct sun, no long or hard shadows; the town is lit only by sky glow and the bomb flashes/fires.",
+   "S07": "Same or slightly later: 04:45-04:55 CET at the border (sun about -2.5 to -1.5 deg at 51-52 N): early dawn, glow a little brighter than S06 with ground mist; still no direct sun, no hard shadows, no sun rim light.",
+   "order": "S04 night (moonlit) -> S05 pre-dawn -> S06 pre-dawn (same state) -> S07 early dawn (same or slightly brighter): the film never gets darker or colder from S06 to S07 and never shows morning sun."
+  },
+  "text_cards": "At most two on-screen text cards at any frame (checked by validate.py); the SRT captions are additional and need a caption safe area so cards and captions do not collide.",
   "propaganda_photos": "Staged or propaganda photographs (Danzig border re-enactment; Bundesarchiv border/Munich photos with identifiable people) are study references only and never appear on screen or are imitated; every 3D shot carries a 'reconstruction' card and no shot is presented as footage.",
   "transitions": "Handles for dissolves/dips (6 frames each side) are rendered outside the ledger ranges; ledger ranges themselves tile 0..2880 with no overlap."
  },
@@ -24,8 +34,11 @@
     "move": "Slow crane-down plus push-in over 16 s with ease-in/ease-out (no constant-speed move); starts SW of Britain looking ENE, ends 4.6 m from the table over Berlin/Vienna. No shake (it is a locked-off model camera).",
     "framing": "Wide establishing (Western/Central Europe plus Britain and Scandinavia) resolving to a medium on Germany/Central Europe; Berlin at the lower-right third, Vienna just below it."
    },
-   "world_refs": [],
+   "world_refs": [
+    "europe_land"
+   ],
    "assets": [
+    "europe_land (map-addendum.json; Natural Earth, public domain)",
     "procedural:europe_map",
     "procedural:map_table",
     "procedural:map_pins_labels",
@@ -91,7 +104,7 @@
      "text": "Schematic map: modern coastlines, no political borders"
     }
    ],
-   "world_refs_note": "No sourced map data exists in the reference pack (T2 blocker B3). Coastlines: films/ww2-1939-v2/data/europe-land.json (modern coastlines, provenance to be recorded by construction). 'Summer 1939' is the film's framing, not a narrated claim.",
+   "world_refs_note": "Map data: id 'europe_land' in runs/ww2-1939-v2/references/orchestrator/map-addendum.json (Natural Earth ne_50m_land, public domain, clipped to lon -14..48 / lat 33..66, sha256 5a8d765c...; identical to films/ww2-1939-v2/data/europe-land.json). Modern coastlines, no political borders. 'Summer 1939' is the film's framing, not a narrated claim.",
    "keyframes": {
     "first": {
      "frame": 0,
@@ -109,7 +122,7 @@
    "transition_out": {
     "type": "cross-dissolve",
     "frames": 12,
-    "logic": "Light match: the warm pin glow / lamp pool dissolves into the warm desk-lamp pool of S02 (both are the same warm tungsten colour, same lower-right highlight). 6-frame handles each side are rendered outside the ledger range; ledger ranges do not overlap."
+    "logic": "Light match: the warm pin glow / lamp pool dissolves into the warm desk-lamp pool of S02 (both are the same warm tungsten colour; the S02 key lamp sits upper-left of frame and the S01 lamp pool is centred over the map). 6-frame handles each side are rendered outside the ledger range; ledger ranges do not overlap."
    },
    "proxy_camera_note": "Proxy (film.js) camera: 32 deg vertical FOV = 35.3 mm equiv, path [-2,9,9] -> [0.8,4.2,4.6] looking at Berlin: matches the plan closely. Proxy also bakes a 0.5 s dip-to-black into every shot start/end, which the plan does not use here (dissolve)."
   },
@@ -121,7 +134,7 @@
    "action": "A typewritten agreement-style document (illegible greeked text, no signatures, no insignia) lies on a worn wooden desk under a warm desk-lamp pool; an inkwell/stationery set and an unlit oil lamp sit at the edge of frame. Camera creeps in on the sheet. At the narrated 'In March 1939' the lamp slowly sags and the room cools, and the camera eases back so the sheet is left at the edge of the light.",
    "camera": {
     "focal_mm_equiv": 70,
-    "height_m": "0.55 -> 0.32 above the desk top (desk top about 0.75 m above floor), then easing back to 0.45",
+    "height_m": "0.55 -> 0.32 above the desk top surface, then easing back to 0.45 (heights are relative to the desk top; WoodenTable_01 is 0.549 m high per the catalog bbox Y, 0.657 m deep)",
     "move": "Slow dolly-in on a low slider for 8.5 s (ease-out), then a slower dolly-out/pull-back of about 0.15 m while the lamp dims; shallow depth of field (about f/2.8 equivalent), focus on the sheet's upper third, no handheld shake.",
     "framing": "Close tabletop: the document fills the lower two thirds, desk lamp and stationery soft in the upper-left; camera 3/4 to the sheet at about 35 deg down."
    },
@@ -165,10 +178,10 @@
      "cue": "Paper-edge rustle tail and room tone hold into the cut"
     }
    ],
-   "continuity": "Same warm tungsten colour as S01's lamp so the dissolve reads as the same light. Desk lamp is lower-left of frame throughout; the pale rectangle of the sheet is the graphic anchor handed to S03's map sheet. No figures or hands in frame. Text on the sheet stays unreadable (greeked) to avoid fabricating a document.",
+   "continuity": "Same warm tungsten colour as S01's lamp so the dissolve reads as the same light. The key lamp is upper-left of frame throughout (framing, lighting and continuity agree); the pale rectangle of the sheet is the graphic anchor handed to S03's map sheet. No figures or hands in frame. Text on the sheet stays unreadable (greeked) to avoid fabricating a document.",
    "emotional_beat": "Intimate and slightly hollow: a promise on paper, then the light going out of it.",
    "acceptance": [
-    "Frames 384-719; document has no legible signature or insignia and is labelled a reconstruction (card frames 396-480)",
+    "Frames 384-719; document has no legible text, signature or insignia and is labelled a reconstruction (card frames 396-480); at most two cards on screen at any frame",
     "Lamp sag starts within +/-6 frames of frame 552 (VO 'In March 1939' onset 558)",
     "No human figure or hand in frame",
     "VO ends 1.01 s before the cut (>= 0.4 s)",
@@ -180,8 +193,15 @@
    "on_screen_text": [
     {
      "frames": [
-      408,
-      504
+      396,
+      480
+     ],
+     "text": "RECONSTRUCTION: tabletop prop, not the original document"
+    },
+    {
+     "frames": [
+      456,
+      552
      ],
      "text": "MUNICH  |  SEPTEMBER 1938"
     },
@@ -191,13 +211,6 @@
       648
      ],
      "text": "MARCH 1939"
-    },
-    {
-     "frames": [
-      396,
-      480
-     ],
-     "text": "RECONSTRUCTION: tabletop prop, not the original document"
     }
    ],
    "world_refs_note": "The Reichsgesetzblatt page is a typography reference only (printed Fraktur page, not the signed original); the Bundesarchiv photo shows identifiable people and is lighting/mood study only: neither appears on screen. The prop must never be presented as the signed original.",
@@ -234,8 +247,11 @@
     "move": "Lateral track Berlin -> Moscow (screen-left to screen-right) with ease-in/out over about 9 s, then a 4 s push-in and descend toward Warsaw; 55 deg down-angle flattening to 45 deg.",
     "framing": "Medium-wide on the Berlin-Moscow corridor; Berlin lower-left, Moscow upper-right; Warsaw lands at frame centre at the end of the move."
    },
-   "world_refs": [],
+   "world_refs": [
+    "europe_land"
+   ],
    "assets": [
+    "europe_land (map-addendum.json; Natural Earth, public domain)",
     "procedural:europe_map",
     "procedural:pact_line_overlay (schematic)",
     "procedural:division_line_overlay (schematic)",
@@ -278,6 +294,7 @@
     "Frames 720-1055; no political borders; schematic-line card visible while the lines draw",
     "Dividing line starts within +/-6 frames of frame 931 ('Its secret protocol' onset 937)",
     "Moscow is named on a card/pin as the signing place (claim: signed in Moscow) and the date appears as 23 AUGUST 1939",
+    "The dividing line is dashed, labelled illustrative, and does not pass through a pin or place label (no border read-through Poland)",
     "VO ends 1.15 s before the cut",
     "No figure, no insignia"
    ],
@@ -294,13 +311,13 @@
     },
     {
      "frames": [
-      744,
-      888
+      792,
+      912
      ],
      "text": "Schematic map: lines are illustrative, not surveyed borders"
     }
    ],
-   "world_refs_note": "No sourced map data (T2 blocker B3); the dividing line is illustrative and not a surveyed boundary (claims.md note).",
+   "world_refs_note": "Map data 'europe_land' (references/orchestrator/map-addendum.json: Natural Earth, public domain; modern coastlines). The pact line and dividing line are illustrative, not surveyed boundaries (claims.md note): the dividing line is drawn dashed, with a gap at each pin/label, and never through a place label.",
    "keyframes": {
     "first": {
      "frame": 720,
@@ -327,12 +344,12 @@
    "start": 1056,
    "end_exclusive": 1392,
    "beat": "Staged Gleiwitz 'attack', night of 31 Aug",
-   "action": "Night. A single lit window in a small radio-station building at the foot of the 112 m timber radio tower; wind in grass. Camera tilts up the tower to the red aviation lamp. After the narration, three distant pistol-like pops are heard and the window flickers (a staged attack, no people shown); then wind and silence.",
+   "action": "Night (nearly full moon). A single lit window in a small radio-station building at the foot of the 112 m timber radio tower; wind in grass. Camera tilts up the tower to the red aviation lamp. After the narration, three distant pistol-like pops are heard and the window flickers (a staged attack, no people shown); then wind and silence.",
    "camera": {
     "focal_mm_equiv": 28,
     "height_m": "1.7 (tripod at eye height), 80 m from the tower base",
-    "move": "Locked-off for 2.5 s on the building and window, then a slow fluid-head tilt-up over 8 s (ease-in/out) from 0 to about 38 deg above horizon, ending with the lantern and red lamp near the upper third; 40 mm of dolly creep only if needed to hide the tower base width.",
-    "framing": "Low wide: building and window lower-left third, tower tapering to the upper right; tower never fully inside the frame (112 m at 80 m needs ~54 deg), so the scale is read by tilting."
+    "move": "Locked-off for 4 s on the building and window (frames 1056-1164), then a slow fluid-head tilt-up from frame 1164 to about 1300 (ease-in/out) from 0 to about 38 deg above horizon, ending with the lantern and red lamp at top centre; no dolly.",
+    "framing": "Low wide: building and window lower-left third, tower tapering to the upper right; the whole tower never fits one frame at the start (112 m at 80 m subtends 54 deg), so the scale is read by tilting; at the final 38 deg tilt (frame spans 18-58 deg elevation) the lantern box and red lamp are inside the frame."
    },
    "world_refs": [
     "ref-Gliwice_Radio_Tower",
@@ -351,7 +368,7 @@
     "tex-polyhaven-worn_plaster_wall",
     "tex-ambientcg-Grass004"
    ],
-   "lighting": "Night: cool moonlight (about 6500 K, low intensity, soft shadow from a half moon), deep blue-black sky with sparse stars; one warm practical window light (about 2700 K) and a flickering red aviation lamp on the lantern box; slight fog haze near the ground. Exposure fixed, no auto-brightening.",
+   "lighting": "Night: cool moonlight (about 6500 K) from a nearly full moon (age about 16.5 d, about 97% lit, by the mean-synodic estimate in solar_check.log; moon altitude not computed, place it in the south-east sky), soft but readable shadows; deep blue-black sky with sparse stars; one warm practical window light (about 2700 K) and a flickering red aviation lamp on the lantern box; slight fog haze near the ground. Exposure fixed, no auto-brightening.",
    "duration_frames": 336,
    "duration_s": 14.0,
    "sound_cues": [
@@ -384,10 +401,10 @@
      "cue": "Wind alone; tower lamp hum for the final second; no music (pad ducked -10 dB since frame 1056)"
     }
    ],
-   "continuity": "Night colour grade (cool blue) is the film's only blue-black shot; carried by S05's pre-dawn. The tower's vertical axis sits at frame centre-right in the last frame and the aviation lamp at top centre: S05 opens with a ship mast top at the same screen position (graphic match). No figures: the staged 'attack' is conveyed only by sound and a window flicker. Pistol pops are quiet and far away: documentary restraint, no action-movie shots.",
+   "continuity": "The moonlit night grade (cool blue, brightest shadows of the film's dark shots) is the film's only full-night shot; S05's pre-dawn follows it. In the last frame the tower's vertical axis runs through frame centre and the aviation lamp is at top centre: S05 opens with a ship mast top at the same screen position (graphic match). No figures: the staged 'attack' is conveyed only by sound and a window flicker. Pistol pops are quiet and far away: documentary restraint, no action-movie shots.",
    "emotional_beat": "Unease: a calm, ordinary night with something wrong in it.",
    "acceptance": [
-    "Frames 1056-1391; the tower reads at ~112 m scale (platform spacing per refs), timber lattice not steel",
+    "Frames 1056-1391; the tower reads at ~112 m scale (platform spacing per refs), timber lattice not steel; moon is near full, not a half moon",
     "No human figure, no muzzle flashes, no uniforms; window flicker only",
     "Pops start at or after VO end (frame 1307); VO ends 3.55 s before the cut",
     "Labels read 'reconstruction'; building not captioned as the real station",
@@ -400,16 +417,16 @@
     {
      "frames": [
       1068,
-      1164
+      1152
      ],
-     "text": "GLEIWITZ (GLIWICE)  |  NIGHT OF 31 AUGUST 1939"
+     "text": "RECONSTRUCTION: tower and building rebuilt from references, not footage"
     },
     {
      "frames": [
-      1068,
-      1164
+      1128,
+      1224
      ],
-     "text": "RECONSTRUCTION: tower and building rebuilt from references, not footage"
+     "text": "GLEIWITZ (GLIWICE)  |  NIGHT OF 31 AUGUST 1939"
     }
    ],
    "world_refs_note": "Excluded: ref-Gl-funkturm (no recorded author; never on screen). Platform heights 40.4/55.3/80/109.7 m, 112 m total, base width UNVERIFIED (0.25-0.30 of height by photo). The radio-station building has no reference image: it is a generic stand-in and must not be captioned as the real building.",
@@ -439,11 +456,11 @@
    "start": 1392,
    "end_exclusive": 1824,
    "beat": "04:45, 1 Sep: Schleswig-Holstein fires on Westerplatte",
-   "action": "Pre-dawn harbour mouth at Danzig. The battleship (procedural, built from the two Westerplatte references) lies calm with funnel haze, bow pointing screen-right toward the Westerplatte peninsula in the far distance. After the narration of the courtesy visit, the main battery fires its first salvo; a second salvo lands with the narrated 'opened fire'; far shell impacts and smoke rise on the peninsula.",
+   "action": "Pre-dawn harbour mouth at Danzig, sun still below the horizon. The battleship (procedural, built from the two Westerplatte references) lies calm with funnel haze, bow pointing screen-right toward the Westerplatte peninsula in the far distance. The picture stays still through the two narrated sentences; on the words 'opened fire' (frame 1716) the forward turret fires the first salvo; the aft turret follows 44 frames later; far shell impacts and smoke rise on the peninsula.",
    "camera": {
     "focal_mm_equiv": 50,
-    "height_m": "4.0 (quay level), about 260 m from the ship's beam, creeping to about 220 m",
-    "move": "Locked tripod on the quay; a 'lens creep' dolly-in of about 40 m over 18 s with ease-in only after the first salvo (no push before it, so the first flash lands on a still frame); water-level micro-motion from the ocean only, no camera shake except a 2-frame recoil nudge at each salvo.",
+    "height_m": "4.0 (quay level), about 260 m from the ship's beam, creeping to about 250 m",
+    "move": "Locked tripod on the quay for frames 1392-1715 (13.5 s hold, only the ocean moves); at the first salvo a slow dolly creep of about 10 m over the remaining 4.5 s with ease-in (no push before it, so the flash lands on a still frame); 2-frame recoil nudge at each salvo, no other shake.",
     "framing": "Medium-wide on the ship, hull length filling ~70% of the frame width (127.6 m at 260 m ~ 28 deg of 39.6 deg hFOV); bow toward screen-right, peninsula in the right third at far distance; horizon on the lower third."
    },
    "world_refs": [
@@ -451,7 +468,7 @@
     "ref-Schleswig-Holstein_podczas_ostrza_u_Westerplatte"
    ],
    "assets": [
-    "procedural:schleswig_holstein (reference-based; NOT model-thingiverse-2543025, which is a Deutschland-class stand-in and must not be shown as the hero, even far away, without a leader stand-in decision)",
+    "procedural:schleswig_holstein (reference-based; NOT model-thingiverse-2543025, which is a Deutschland-class stand-in and must not be shown as the hero, even far away, without a leader stand-in decision; no ensign, flag emblem or other national insignia)",
     "procedural:ocean_gerstner",
     "tex-ambientcg-Foam001",
     "tex-ambientcg-PaintedMetal014",
@@ -461,7 +478,7 @@
     "hdri-blouberg_sunrise_1",
     "hdri-pink_sunrise (dawn colour only; not Baltic)"
    ],
-   "lighting": "Pre-dawn twilight: pink-orange glow low in the east behind the peninsula, cold blue upper sky, flat low-contrast light on the ship's hull; funnel haze; the muzzle flash is a brief 3-4 frame hot white/orange key that lights the water, hull and smoke (flash geometry decays over ~10 frames). Sun angle at 04:45 on 1 Sep at Danzig is not yet verified: check against a solar-position calculation (open issue).",
+   "lighting": "Civil twilight, sun below the horizon: approximate calculation (tools/solar_check.py) gives solar elevation -1.6 deg at Danzig at 04:45 CET on 1 Sep 1939, sunrise about 04:51 CET. Look: pink-orange glow low in the east behind the peninsula (screen-right), cold blue upper sky, flat soft low-contrast light on the hull, no cast shadows, funnel haze; the muzzle flash (3-4 frames, decaying over ~10) is the only hard key and lights water, hull and smoke. Brightness order across the film: S04 night (near-full moon) < S05 = S06 (04:45) <= S07 (same or slightly later).",
    "duration_frames": 432,
    "duration_s": 18.0,
    "sound_cues": [
@@ -475,23 +492,27 @@
     },
     {
      "frame": 1591,
-     "cue": "VO S05a ends; 0.3 s of room for the salvo"
-    },
-    {
-     "frame": 1597,
-     "cue": "Salvo 1: four 28 cm guns, flash on this frame, boom tail 3-4 s (peak -6 dBFS before VO, pad out)"
+     "cue": "VO S05a ends; sea bed alone for about 1.4 s"
     },
     {
      "frame": 1615,
-     "cue": "VO line S05b begins; effects ducked -8 dB under the VO"
-    },
-    {
-     "frame": 1631,
-     "cue": "Distant shell impacts on the peninsula (+1.4 s sound delay), low rumble"
+     "cue": "VO line S05b begins; 'about 4:45 on 1 September'"
     },
     {
      "frame": 1716,
-     "cue": "Salvo 2 on the narrated 'opened fire' (frame-synced flash and boom), impacts +34 frames"
+     "cue": "Salvo 1 on the narrated 'opened fire': flash frame, forward turret, boom with 3-4 s tail; the VO is ducked -8 dB under it"
+    },
+    {
+     "frame": 1750,
+     "cue": "Distant shell impacts on the peninsula (+34 frames sound delay), low rumble"
+    },
+    {
+     "frame": 1760,
+     "cue": "Salvo 2 (aft turret) flash and boom"
+    },
+    {
+     "frame": 1794,
+     "cue": "Impacts of salvo 2"
     },
     {
      "frame": 1800,
@@ -502,15 +523,16 @@
      "cue": "Gun-tail rolls off; engine drone of S06 pre-laps from frame 1810 (14-frame sound bridge)"
     }
    ],
-   "continuity": "Screen direction: guns and fire go screen-right (rule). The peninsula is always at screen-right; the same waterline and tidal haze as proxy S05. Smoke from salvo 2 drifts screen-right, and the last frame carries smoke across the frame left to right into S06's pale sky. Flag of the ship: no ensign close-up; any ensign is a small functional detail and not a decorative element (leader decision pending).",
+   "continuity": "Screen direction: guns and fire go screen-right (rule). The peninsula is always at screen-right; same waterline and tidal haze throughout. Smoke from the salvos drifts screen-right, so the last frame carries smoke across the frame left to right into S06. Light: S05 is the 04:45 civil-twilight reference that S06 and S07 continue (see global lighting_progression). No ensign, flag emblem, turret marking or other national insignia on the ship.",
    "emotional_beat": "Held breath, then a flat, matter-of-fact violence: the calm is the point.",
    "acceptance": [
     "Frames 1392-1823; ship is the procedural reference build, not the catalog Deutschland hull",
     "Ship visible at medium-wide distance only (hull length >= 55% frame width, never closer than ~150 m)",
-    "Salvo 1 flash at frame 1597 (VO S05a ends frame 1591); salvo 2 flash within +/-6 frames of frame 1716",
-    "No human figure, no uniforms on deck; no insignia as decoration",
+    "Camera locked and no flash before frame 1716; salvo 1 flash within +/-6 frames of frame 1716 (the words 'opened fire')",
+    "The date card '1 SEPTEMBER 1939' appears at or after frame 1615 (never during VO S05a, which says 25 August; place-only card 'DANZIG' during S05a)",
+    "No human figure, no uniforms on deck; no national insignia (swastika, Balkenkreuz, ensign) on the ship",
     "VO S05b ends 0.98 s before the cut (>= 0.4 s)",
-    "Muzzle flash lights water and hull correctly (light moves with flash, not a sprite only)"
+    "Muzzle flash lights water and hull correctly (light moves with flash, not a sprite only); no sun disc or long shadows (civil twilight)"
    ],
    "narration_lines": [
     "S05a",
@@ -520,58 +542,65 @@
     {
      "frames": [
       1404,
-      1500
-     ],
-     "text": "DANZIG  |  1 SEPTEMBER 1939"
-    },
-    {
-     "frames": [
-      1404,
-      1500
+      1488
      ],
      "text": "RECONSTRUCTION: ship rebuilt from references, not footage"
     },
     {
      "frames": [
-      1700,
-      1800
+      1440,
+      1536
+     ],
+     "text": "DANZIG"
+    },
+    {
+     "frames": [
+      1615,
+      1711
+     ],
+     "text": "1 SEPTEMBER 1939"
+    },
+    {
+     "frames": [
+      1728,
+      1812
      ],
      "text": "WESTERPLATTE (peninsula, far right)"
     }
    ],
-   "world_refs_note": "Photos are study only (PD tags are uploader-asserted, confidence medium). Hull 127.6 x 22.2 x 8.21 m draught, four 28 cm guns in two twin turrets (fore and aft), two tall tubular masts with fighting tops, funnel count unverified, hull paint monochrome light grey with darker waterline: 1939 scheme unconfirmed. Freeboard, mast/funnel heights, turret size not found: need a profile drawing before blocking in (open issue).",
+   "world_refs_note": "Photos are study only (PD tags are uploader-asserted, confidence medium). Hull 127.6 x 22.2 x 8.21 m draught, four 28 cm guns in two twin turrets (fore and aft), two tall tubular masts with fighting tops, funnel count unverified, hull paint monochrome light grey with darker waterline: 1939 scheme unconfirmed. Freeboard, mast/funnel heights, turret size not found: need a profile drawing before blocking in (open issue). The 1.8 s interval between the two turrets' salvos is an editorial assumption, not a historical figure.",
    "keyframes": {
     "first": {
      "frame": 1392,
-     "desc": "Pre-dawn, ship centred-left, masts at top, calm sea."
+     "desc": "Pre-dawn, ship centred-left, masts at top, calm sea, east glow at right."
     },
     "middle": {
-     "frame": 1608,
-     "desc": "Salvo 1: flash and smoke from forward turret, hull lit orange."
+     "frame": 1716,
+     "desc": "Salvo 1: flash and smoke from the forward turret, hull lit orange for a few frames."
     },
     "last": {
      "frame": 1823,
-     "desc": "Smoke drifting across the right half, ship still in left third, dawn glow low."
+     "desc": "Smoke drifting across the right half, ship still in left third, glow low."
     }
    },
    "transition_out": {
     "type": "hard cut",
     "frames": 0,
-    "logic": "Cut on the smoke: S05's last frame is smoke crossing screen-right; S06's first frame is pale, clean morning sky with the first aircraft specks entering from screen-left. Audio bridge: gun-tail overlapped by the first engine drone (J-cut, 14 frames)."
+    "logic": "Cut on the smoke: S05's last frame is smoke crossing screen-right; S06's first frame is clean pre-dawn sky with the first aircraft entering from screen-left. Audio bridge: gun-tail overlapped by the first engine drone (J-cut, 14 frames)."
    },
-   "proxy_camera_note": "Proxy S05 camera is 36 deg vertical = 31.2 mm equiv from [70,3.5,60] (looking toward -x/-z): planned 50 mm from the quay gives a tighter, more dignified ship. Proxy ship has two funnels and a flat grey hull (proxy geometry: not the reference build) and its salvo times (local 4.0/4.6/9.2/9.8/14.0 s) differ from the plan (local 8.5 and 13.5 s)."
+   "proxy_camera_note": "Proxy S05 camera is 36 deg vertical = 31.2 mm equiv from [70,3.5,60] (looking toward -x/-z): planned 50 mm from the quay gives a tighter, more dignified ship. Proxy ship has two funnels and a flat grey hull (proxy geometry: not the reference build) and its salvo times (local 4.0/4.6/9.2/9.8/14.0 s) differ from the plan (first salvo local 13.5 s, the words 'opened fire')."
   },
   {
    "id": "S06_wielun",
    "start": 1824,
    "end_exclusive": 2160,
    "beat": "Dive-bomber raid on Wielun",
-   "action": "Morning over a small town (procedural masonry houses, hipped roofs, a baroque twin-tower church silhouette). Three Ju 87 dive bombers in echelon cross the sky screen-left to screen-right, dive, release and pull out. After the narration of the raid, bombs burst between the houses; smoke columns rise across the skyline; the aircraft leave frame right.",
+   "action": "Pre-dawn over a small town (procedural masonry houses, hipped roofs, a baroque twin-tower church silhouette) seen from 800-1,100 m. Three Ju 87 dive bombers enter frame top-left already in their dive and fly screen-left to screen-right, release, and pull out. The bombs burst between the houses after the narration of the raid; smoke columns rise across the skyline; the aircraft leave frame top-right as the camera tilts down to the roofline.",
    "camera": {
-    "focal_mm_equiv": 50,
-    "height_m": "1.7 (tripod at the south edge of the market square), aircraft kept 120-220 m from camera",
-    "move": "Locked-off wide for 3 s (town and empty sky), then a fluid-head pan-and-tilt follow of the lead aircraft screen-right (about 40 deg of pan over 5 s, eased), then a slow tilt down to the roofline and smoke; focal length fixed (no zoom).",
-    "framing": "Wide-medium; aircraft occupy 8-15% of frame width (13.8 m span at 120-220 m); rooftops and church silhouette across the lower third; never a close-up of aircraft or ground victims."
+    "focal_mm_equiv": 135,
+    "height_m": "1.7 (tripod at the south edge of the town), aircraft kept 840-1,110 m from camera (never closer than 60 m)",
+    "move": "Fluid-head tele follow of the lead aircraft, pre-aimed at bearing -20 deg / elevation +64 deg (empty sky at frame 1824): follow in bearing -20 -> +7 deg (max 6.5 deg/s) and elevation +64 -> +20 deg (max 9 deg/s) from frame 1843 to 1987, then leave the aircraft and tilt down to the roofline (+20 -> +4 deg, 7.5 deg/s) over frames 1987-2038 so the bursts are in frame while the aircraft pull out and exit the top of frame; focal length fixed (no zoom); eased starts/stops, no shake.",
+    "framing": "Sky-led tele frame (135 mm: 15.2 x 8.5 deg): the lead Ju 87 is 4.7-6.2% of frame width (60-80 px at 1280); wingmen about 60 m to its left, 1.3 s behind; after the tilt down the skyline and church silhouette sit in the lower third with the bursts."
    },
    "world_refs": [
     "ref-Junkers_Ju_87_Inverted_Wings",
@@ -582,7 +611,7 @@
     "ref-Zniszczenia1939_0"
    ],
    "assets": [
-    "model-thingiverse-5595097 (hero Ju 87, hide crew figure, regenerate smooth normals, triplanar paint RLM 70/71 over 65; keep >= 60 m from camera)",
+    "model-thingiverse-5595097 (hero Ju 87, hide crew figure, regenerate smooth normals, triplanar paint RLM 70/71 over 65; no national insignia; at 840+ m a decimated LOD suffices, closest permitted approach 60 m)",
     "model-thingiverse-4921130 (alternate Ju 87 only if a second silhouette is needed; CC BY credit required)",
     "procedural:wielun_town_block (period houses, twin-tower church silhouette)",
     "procedural:smoke_columns_and_dust",
@@ -592,16 +621,16 @@
     "tex-ambientcg-RoofingTiles013A",
     "tex-ambientcg-Bricks105",
     "tex-polyhaven-gravel_road",
-    "hdri-bloem_field_sunrise",
-    "hdri-etzwihl (morning sky character; not Poland)"
+    "hdri-pink_sunrise",
+    "hdri-bloem_field_sunrise (pre-dawn sky colour only; not Poland)"
    ],
-   "lighting": "Early morning: low raking warm sun from screen-left (consistent with S05 dawn; about 8-12 deg elevation), soft haze, long shadows across the square; aircraft backlit/side-lit so the gull-wing silhouette reads; bomb flashes add a brief orange fill, then dark smoke columns lit warm from the sun side.",
+   "lighting": "Civil twilight at about 04:45 CET (tools/solar_check.py: solar elevation -2.6 deg at Wielun, -3.4 deg at 04:40; sunrise after 05:00): sun below the horizon, no direct sun and no cast shadows. Deep blue zenith grading to a pink-orange band low in the east/north-east (screen-right, the direction the aircraft fly), low ambient exposure, the town unlit and dark blue-grey, aircraft read as dark silhouettes against the brighter sky. The bomb flashes (orange, 3-5 frames) and the burning houses are the only warm key; smoke columns are lit from below by the fires. No raking sun, no long shadows.",
    "duration_frames": 336,
    "duration_s": 14.0,
    "sound_cues": [
     {
      "frame": 1824,
-     "cue": "Hard cut: gun-tail rolls off; distant radial-engine drone fades in, morning birds"
+     "cue": "Hard cut: gun-tail rolls off; distant radial-engine drone fades in (pre-dawn, no birdsong)"
     },
     {
      "frame": 1843,
@@ -617,33 +646,35 @@
     },
     {
      "frame": 2038,
-     "cue": "Bomb impact 1 (low boom, debris, no screams)"
+     "cue": "Bomb burst 1 (low boom, debris, no screams), picture-synced"
     },
     {
-     "frame": 2052,
-     "cue": "Bomb impact 2"
+     "frame": 2046,
+     "cue": "Burst 2"
+    },
+    {
+     "frame": 2056,
+     "cue": "Burst 3; all impacts decay before frame 2074"
     },
     {
      "frame": 2074,
-     "cue": "VO line S06b begins ('Many civilians were killed'); aircraft drone receding"
-    },
-    {
-     "frame": 2079,
-     "cue": "Bomb impact 3, distant, -14 dB under VO"
+     "cue": "VO line S06b begins ('Many civilians were killed') over low wind and fire crackle only"
     },
     {
      "frame": 2129,
      "cue": "VO S06b ends; fire crackle and low wind only; no music swell"
     }
    ],
-   "continuity": "Screen direction: aircraft travel screen-left to screen-right (rule). Raking sun from screen-left matches S05's dawn glow side. The last frame has a vertical smoke column at x about 0.38 of frame width (match to S07's barrier post). Aircraft markings: only small, correct functional markings (leader decision on the tail swastika: omitted by default; 'no insignia as decoration' per brief). No dead or wounded figures: the narration 'many civilians were killed' is carried by sound and smoke only.",
+   "continuity": "Screen direction: aircraft travel screen-left to screen-right (rule), toward the glow in the east at screen-right. Same 04:45 twilight state as S05 (sun below the horizon, no shadows); S07 continues it at the same or slightly later light. No smoke before frame 2038. No dead or wounded figures: 'many civilians were killed' is carried by sound and smoke only. No national insignia (swastika, Balkenkreuz) on the aircraft; the omission is disclosed in the credits. The last frame carries smoke columns on the skyline; a vertical match to S07's barrier post is a goal to check in the preview, not an acceptance criterion.",
    "emotional_beat": "Dread, then sober aftermath: restraint instead of spectacle.",
    "acceptance": [
-    "Frames 1824-2159; the Ju 87 is the 5595097 hero (crew hidden), never closer than ~60 m to camera, apparent span 8-15% of frame width",
-    "No human figures in foreground or midground; no casualty depiction; no insignia as decoration",
-    "Bomb impact 1 at frame 2038 (>= VO S06a end 2023); VO S06b ends 1.28 s before the cut",
-    "Smoke columns present in the last 24 frames, one near x = 0.38",
-    "Casualty numbers and the exact first-bomb time are not stated in narration or on screen"
+    "Frames 1824-2159; the Ju 87 is the 5595097 hero (crew hidden), never closer than 60 m to camera; at the planned 840-1,110 m the lead aircraft spans 4-7% of frame width",
+    "Flight path matches the profile table (dive 60 deg at 139 m/s, release at frame ~1953); measured bearing rate <= 8 deg/s and elevation rate <= 11 deg/s in the preview render; aircraft travel left to right",
+    "No human figures in foreground or midground; no casualty depiction; no national insignia (swastika, Balkenkreuz) on the aircraft",
+    "First smoke/burst at frame 2038 (>= VO S06a end 2023), all impacts decayed before VO S06b at frame 2074; VO S06b ends 1.28 s before the cut",
+    "Lighting is twilight: no hard sun shadows, no sun disc in frame",
+    "Casualty numbers and the exact first-bomb time are not stated in narration or on screen",
+    "The card reads 'WIELUŃ' with the Ń glyph (font must contain it)"
    ],
    "narration_lines": [
     "S06a",
@@ -653,46 +684,113 @@
     {
      "frames": [
       1836,
-      1932
+      1920
      ],
-     "text": "WIELUN  |  1 SEPTEMBER 1939"
+     "text": "RECONSTRUCTION: town and aircraft rebuilt from references, not footage"
     },
     {
      "frames": [
-      1836,
-      1932
+      1884,
+      1980
      ],
-     "text": "RECONSTRUCTION: town and aircraft rebuilt from references, not footage"
+     "text": "WIELUŃ  |  1 SEPTEMBER 1939"
     }
    ],
    "world_refs_note": "Aircraft: no confirmed 1939 B-1 colour photo (references are Ju 87A 1938, 1940 ground, museum, D-1 1943). Town: photo-estimated only (2-3 storey masonry, pale stucco, hipped roofs, twin-tower baroque church ~35 m, all UNVERIFIED). The Johnsburg church model (model-thingiverse-3708098) is NOT used here (licence unverified; never presented as a Wielun building).",
    "keyframes": {
     "first": {
      "frame": 1824,
-     "desc": "Pale morning sky, first aircraft speck at the left edge, rooftops below."
+     "desc": "Clean pre-dawn sky, no aircraft yet, glow low at right."
     },
     "middle": {
-     "frame": 1992,
-     "desc": "Lead Ju 87 mid-dive at frame centre-right, ~10% frame width, siren peak."
+     "frame": 1953,
+     "desc": "Lead Ju 87 at the release point, ~6% frame width, silhouetted against the lightening sky."
     },
     "last": {
      "frame": 2159,
-     "desc": "Skyline with 3-4 vertical smoke columns, one at x=0.38, aircraft gone."
+     "desc": "Skyline with 3-4 smoke columns lit from below, aircraft gone."
     }
    },
    "transition_out": {
     "type": "hard cut",
     "frames": 0,
-    "logic": "Graphic match on a vertical: the smoke column at x=0.38 (S06 last frame) cuts to the vertical barrier post at x=0.38 (S07 first frame). Audio: fire/wind bed cuts to a dawn-birdless low engine rumble."
+    "logic": "Hard cut from the smoke-filled skyline to the misty dawn road; a graphic match of a vertical smoke column to the vertical barrier post (S07) is a goal, to be verified in the preview, not an acceptance criterion. Audio: fire/wind bed cuts to a low engine rumble."
    },
-   "proxy_camera_note": "Proxy S06 camera is 42 deg vertical = 26.4 mm equiv looking up from [0,2,40]; the proxy aircraft fly from +x to -x (screen-right to screen-left, opposite to the plan's rule), are small and high and the proxy town is a flat cluster of cubes with a conical spire; plan lens is 50 mm with a pan-follow, and the aircraft pass is longer; proxy bombs burst at local 6.2/7.0/8.1/10.5/11.3 s versus plan 8.9/9.5/10.6 s."
+   "proxy_camera_note": "Proxy S06 camera is 42 deg vertical = 26.4 mm equiv looking up from [0,2,40]; the proxy aircraft fly from +x to -x (screen-right to screen-left, opposite to the plan's rule), are small and high, and the proxy town is a flat cluster of cubes with a conical spire lit by warm low sun (the plan is twilight: no direct sun). Plan lens is 135 mm with a follow-tilt; proxy bombs burst at local 6.2/7.0/8.1/10.5/11.3 s versus plan 8.9/9.2/9.6 s (frames 2038/2046/2056).",
+   "flight_profile": {
+    "status": "ASSUMPTION PROFILE for the preview greybox, not measured history; numbers from tools/s06_flight.py (output runs/ww2-1939-v2/animatic/s06_flight.log)",
+    "sources": [
+     "Wikipedia 'Junkers Ju 87' (operational description citing Griehl 2001 p.61, fetched 2026-12-15): dive angle 60-90 deg (cockpit lines at 60/75/80 deg), constant dive speed 500-600 km/h with dive brakes, bomb release at a minimum of about 450 m, automatic 6 g pull-out; certified for 600 km/h dives; maximum level speed 340 km/h."
+    ],
+    "assumptions": "Dive 60 deg at 139 m/s (500 km/h, the lower end of the sourced range); entry into frame at 1,000 m altitude (the real dive starts far higher, near 4,600 m; this is only the last 4.6 s of it); release at 450 m altitude at frame 1953 (local 5.4 s); bomb fall time 3.3 s from the dive line, so the first burst is at frame ~2033 (planned 2038); pull-out at 5.5 g net (radius about 360 m) reaching level at about 270 m altitude; target 900 m ahead and 150 m right of the camera, dive heading 35 deg right of the line of sight; wingmen echeloned 60 m left and staggered 1.3 s (editorial). Level cruise before the dive is not shown. Sound is edited in sync with picture (no 2.6 s distance delay) by editorial convention.",
+    "lead_aircraft_table_135mm": [
+     {
+      "local_s": 0.8,
+      "frame": 1843,
+      "range_m": 1110,
+      "bearing_deg": -19.9,
+      "elevation_deg": 64.3,
+      "span_pct": 4.7,
+      "altitude_m": 1000
+     },
+     {
+      "local_s": 2.8,
+      "frame": 1891,
+      "range_m": 951,
+      "bearing_deg": -8.4,
+      "elevation_deg": 53.0,
+      "span_pct": 5.5,
+      "altitude_m": 759
+     },
+     {
+      "local_s": 4.8,
+      "frame": 1939,
+      "range_m": 855,
+      "bearing_deg": -0.4,
+      "elevation_deg": 37.3,
+      "span_pct": 6.1,
+      "altitude_m": 518
+     },
+     {
+      "local_s": 5.4,
+      "frame": 1953,
+      "range_m": 844,
+      "bearing_deg": 1.3,
+      "elevation_deg": 33.0,
+      "span_pct": 6.2,
+      "altitude_m": 450,
+      "note": "bomb release"
+     },
+     {
+      "local_s": 6.8,
+      "frame": 1987,
+      "range_m": 891,
+      "bearing_deg": 6.8,
+      "elevation_deg": 20.6,
+      "span_pct": 5.8,
+      "altitude_m": 313
+     },
+     {
+      "local_s": 8.3,
+      "frame": 2023,
+      "range_m": 1022,
+      "bearing_deg": 11.5,
+      "elevation_deg": 15.4,
+      "span_pct": 5.1,
+      "altitude_m": 271,
+      "note": "level again"
+     }
+    ],
+    "angular_rates": "Bearing rate <= 6.5 deg/s, elevation rate <= 9 deg/s: a fluid-head follow is realistic, unlike the previous 120-220 m crossing plan which implied 25 m/s. The span criterion is lowered to 4-7% of frame width accordingly. If the preview reviewer needs a larger aircraft, the alternative is to move the camera so the pull-out passes at about 450 m (span about 11% at 135 mm) at the price of a 15 deg/s peak pan; decide on the greybox, not on paper.",
+    "verification": "Measure bearing/elevation rates and span in the preview render from the actual camera and aircraft transforms; accept if within +/-20% of this table."
+   }
   },
   {
    "id": "S07_border",
    "start": 2160,
    "end_exclusive": 2496,
    "beat": "German forces cross the border from three directions",
-   "action": "Dawn on a dirt road, mist in the fields. A raised striped border barrier and a boarded customs hut stand beside the road. A column of light tanks (Panzer I leads; Panzer II only far behind in the column) rolls screen-left to screen-right past the barrier; dust and engine noise build. At the narrated 'north / west / south' a small schematic inset map in the lower right draws three arrows converging on Poland; the inset then grows into the S08 map.",
+   "action": "Dawn on a dirt road, mist in the fields. A raised striped border barrier and a boarded customs hut stand beside the road. A column of light tanks (Panzer I leads; Panzer II only far behind in the column) rolls screen-left to screen-right past the barrier; dust and engine noise build. At the narrated 'north / west / south' a small schematic inset map in the upper right (clear sky/mist area, away from the tank and its dust) draws three arrows converging on Poland; the inset then grows into the S08 map.",
    "camera": {
     "focal_mm_equiv": 50,
     "height_m": "1.2 (low roadside tripod), about 25 m from the road centreline",
@@ -724,7 +822,7 @@
     "hdri-bloem_field_sunrise",
     "hdri-etzwihl"
    ],
-   "lighting": "Cool dawn: low sun behind-left through ground mist, rim light on dust, soft fill from the pale sky; warm-grey tank paint (Panzergrau), desaturated greens; the dust cloud is backlit.",
+   "lighting": "Early dawn, the same sky state as S06 or slightly later (04:45-04:55 CET; sun about -2.5 to -1.5 deg at 51-52 N, see global lighting_progression): no direct sun, no sun rim light and no hard shadows; soft glow in the east (screen-right) a little brighter than in S06, ground mist scattering it; Panzergrau paint, desaturated greens; the dust is lit only by the diffuse sky glow, no backlit golden dust.",
    "duration_frames": 336,
    "duration_s": 14.0,
    "sound_cues": [
@@ -761,14 +859,15 @@
      "cue": "Rumble sustains through the dissolve into S08 (12-frame overlap)"
     }
    ],
-   "continuity": "Screen direction: column moves screen-left to screen-right (rule); barrier post at x about 0.38 in the first frame (graphic match from S06). The inset map matches S08's map state exactly (arrows N, W, S drawn); the camera does not show people: tank hatches are closed, the hut is empty, the barrier is already raised (no staged barrier-breaking). Dust and mist carry the shot's depth, not any soldier.",
+   "continuity": "Screen direction: column moves screen-left to screen-right (rule); the first frame shows the barrier post as a vertical near x = 0.38 (a graphic-match goal from S06, to be checked in the preview, not an acceptance criterion). The inset map matches S08's map state exactly (arrows N, W, S drawn); the camera does not show people: tank hatches are closed, the hut is empty, the barrier is already raised (no staged barrier-breaking). Dust and mist carry the shot's depth, not any soldier. No national insignia on any vehicle (swastika, Balkenkreuz, tactical numbers omitted; disclosed in the credits).",
    "emotional_beat": "Inevitable, mechanical advance: something enormous moving through ordinary landscape.",
    "acceptance": [
     "Frames 2160-2495; Panzer I is the hero at a medium distance (>= 15 m from camera), Panzer II background only (>= 50 m), no human figure anywhere",
-    "The staged propaganda photograph is not shown and not reproduced; the barrier is a reconstruction (card frames 2172-2268)",
+    "The staged propaganda photograph is not shown and not reproduced; the barrier is a reconstruction (card frames 2172-2256)",
+    "No national insignia (swastika, Balkenkreuz, tactical numbers) on any vehicle; light is early-dawn twilight, same as S06 or slightly brighter, with no sun shadows",
+    "The inset map never overlaps the lead tank or its dust cloud",
     "Inset arrows N/W/S draw within +/-6 frames of frames 2285/2308/2336",
-    "VO ends 5.92 s before the cut",
-    "Barrier post at x about 0.38 in frame 2160"
+    "VO ends 5.92 s before the cut"
    ],
    "narration_lines": [
     "S07"
@@ -777,7 +876,7 @@
     {
      "frames": [
       2172,
-      2268
+      2256
      ],
      "text": "RECONSTRUCTION: vehicles and border post rebuilt from references, not footage"
     },
@@ -797,7 +896,7 @@
     },
     "middle": {
      "frame": 2328,
-     "desc": "Lead Panzer I at frame centre-right, inset arrows drawn lower right, dust backlit."
+     "desc": "Lead Panzer I at frame centre-right, inset arrows drawn upper right, dust grey and diffusely lit."
     },
     "last": {
      "frame": 2495,
@@ -823,8 +922,11 @@
     "move": "Crane-up and pull-back over 14 s with ease-in/ease-out (opposite of S01's push-in: the film's bookend); starts over Warsaw at 3.4 m and ends wide over Europe at 11 m, looking ENE; last 3 s locked.",
     "framing": "Starts as a medium on Warsaw with the arrows; ends wide with Britain and France on the left third and Poland on the right third; Paris near frame centre."
    },
-   "world_refs": [],
+   "world_refs": [
+    "europe_land"
+   ],
    "assets": [
+    "europe_land (map-addendum.json; Natural Earth, public domain)",
     "procedural:europe_map",
     "procedural:invasion_arrows (schematic)",
     "procedural:map_pins_labels",
@@ -834,7 +936,7 @@
     "tex-ambientcg-Paper001",
     "hdri-lythwood_lounge"
    ],
-   "lighting": "Same warm hanging lamp as S01 but a stop lower (the end of the day); London/Paris pins cool blue (about 6500 K) against warm paper; red arrows remain warm; during the last 2 s the lamp fades to black.",
+   "lighting": "Same warm hanging lamp as S01 but a stop lower (the end of the day); London/Paris pins cool blue (about 6500 K) against warm paper; red arrows remain warm; the picture and lamp fade to black over the last 24 frames (f2856-2880), after the end card has been held for 4 s.",
    "duration_frames": 384,
    "duration_s": 16.0,
    "sound_cues": [
@@ -855,18 +957,23 @@
      "cue": "London and Paris pins light blue: soft double tick; blue arrows draw (frames 2729-2783)"
     },
     {
+     "frame": 2760,
+     "cue": "End card appears (one short line, held 96 frames = 4.0 s, until frame 2856)"
+    },
+    {
      "frame": 2786,
      "cue": "VO S08 ends; pad resolves to an open fifth"
     },
     {
      "frame": 2832,
-     "cue": "Fade to silence over 2 s; end card visible until frame 2850"
+     "cue": "Audio fades to silence over 2 s; picture fades from frame 2856"
     }
    ],
    "continuity": "Bookend with S01: same lamp and table, reversed camera move (push-in to pull-back). Screen direction: red arrows L->R into Poland (already drawn), blue arrows also L->R from London/Paris toward Germany. First frame equals S07's last frame (inset arrow map) at the dissolve. Last frame is black.",
    "emotional_beat": "Resolution without triumph: the map is quiet, two blue lights come on far from the fighting.",
    "acceptance": [
-    "Frames 2496-2879 (last frame black); end card legible for >= 2.5 s (frames 2784-2850) and the full credit list is delivered in CREDITS.md",
+    "Frames 2496-2879 (last frame black); the end card is one line of 8 words ('Reconstruction from references; not historical footage.') at full opacity for >= 96 frames (f2760-2856)",
+    "Model credits (CC BY), the map-data credit and the insignia-omission disclosure are NOT on the card: they are in CREDITS.md (outline in editorial/CREDITS.md) and the delivery description",
     "Blue pins light within +/-6 frames of frame 2729 ('declared' onset 2735)",
     "No political borders; arrows labelled schematic",
     "VO ends 3.92 s before the final frame (>= 0.4 s)",
@@ -885,20 +992,20 @@
     },
     {
      "frames": [
-      2520,
-      2640
+      2556,
+      2676
      ],
      "text": "Schematic map: modern coastlines, no borders; arrows are illustrative"
     },
     {
      "frames": [
-      2784,
-      2850
+      2760,
+      2856
      ],
-     "text": "Reconstruction from references; not historical footage. Models: JackTheTinkerer, P. Oesterle-Pekrun (CC BY 4.0, modified). Full credits: CREDITS.md"
+     "text": "Reconstruction from references; not historical footage."
     }
    ],
-   "world_refs_note": "No map data from T2 (B3). Same europe-land.json coastlines as S01.",
+   "world_refs_note": "Map data 'europe_land' (references/orchestrator/map-addendum.json: Natural Earth, public domain; modern coastlines, no borders); same data as S01. Arrows are illustrative.",
    "keyframes": {
     "first": {
      "frame": 2496,
@@ -915,8 +1022,8 @@
    },
    "transition_out": {
     "type": "fade to black",
-    "frames": 48,
-    "logic": "End of film: lamp and picture fade over the last 2 s; audio fades to silence."
+    "frames": 24,
+    "logic": "End of film: the end card is held for 4 s, then the lamp and picture fade over the last 24 frames; audio fades to silence over 2 s."
    },
    "proxy_camera_note": "Proxy S08 camera is 32 deg vertical = 35.3 mm: matches the plan; its Warsaw-start crane to [(P+Wa)/2, 11, 10] is the same move; proxy has fixed pin timings (London 4-5.5 s, Paris 5-6.5 s local) which precede the planned VO word 'declared' (local 9.7 s) and must be retimed."
   }
