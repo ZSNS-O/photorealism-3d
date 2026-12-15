@@ -471,9 +471,24 @@
   },
   "lessons": [],
   "author": "w-c-sonnet-01",
-  "scene_inputs": [],
-  "render_command": [],
-  "preview_clip": "",
+  "scene_inputs": [
+    "scene/index.html",
+    "scene/scene.js",
+    "scene/shaders.js",
+    "scene/camera.js",
+    "scene/doc.js",
+    "scene/overlay.js",
+    "scene/measure.js",
+    "render.cjs",
+    "render.sh",
+    "edit/shot-ledger.json",
+    "package-lock.snapshot.json"
+  ],
+  "render_command": [
+    "sh",
+    "render.sh"
+  ],
+  "preview_clip": "review/preview-motion.mp4",
   "skill_log": {
     "audio-narration": "",
     "cinematography-export": "",
