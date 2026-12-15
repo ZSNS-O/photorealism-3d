@@ -1,0 +1,90 @@
+{
+  "assets": [
+    {
+      "id": "gleiwitz_tower",
+      "file": "films/ww2-1939-v2/assets/environments/gleiwitz-tower.js",
+      "reference": [
+        "runs/ww2-1939-v2/references/images/gleiwitz_tower/Gliwice_Radio_Tower_01.jpg (study only; CC BY 4.0, Derbrauni; not shown on screen)",
+        "runs/ww2-1939-v2/references/images/gleiwitz_tower/Gliwice_tower_detail_2018.jpg"
+      ],
+      "license": "Procedural geometry; textures CC0 (ambientCG Planks023A, Poly Haven wood_table_worn, ambientCG Metal064, Grass004). Reference photos are study only.",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/gleiwitz_tower_closeup_iter3.png",
+      "attribution": "CC0 sets need no attribution (credit: ambientCG, Poly Haven). Reference photo Gliwice_Radio_Tower_01.jpg CC BY 4.0 by Derbrauni: attribute only if ever reproduced, which it is not.",
+      "notes": "112 m, platforms 40.4/55.3/80/109.7 m, top deck 2.13 m square. Base outer width 23.3 m (range 21-26) from a pinhole fit to the reference photo (RMS 8 px of 1280); taper exponent 1.88; the T2 raw-ratio estimate of 28-34 m was superseded. Station building is procedural and UNREFERENCED. Night hooks: userData.setNight(f). Render shows a lighter, less dense lattice than the reference. Author self-review only."
+    },
+    {
+      "id": "town",
+      "file": "films/ww2-1939-v2/assets/environments/town.js",
+      "reference": [
+        "runs/ww2-1939-v2/references/images/town_wielun/Wielun_zbombardowaneCentrum.jpg",
+        "runs/ww2-1939-v2/references/images/town_wielun/Zniszczenia1939_0.jpg"
+      ],
+      "license": "Procedural (seeded), CC0 textures (Poly Haven roof_tiles_14, worn_plaster_wall, worn_brick_wall, gravel_road, ambientCG PaintedPlaster017, Grass004). Johnsburg church NOT used.",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/town_closeup_iter2.png",
+      "attribution": "CC0, no attribution required (ambientCG, Poly Haven).",
+      "notes": "Wielun-style, not a survey: 192 houses (2-3 storeys), twin-tower church (dimensions estimated), ~246k triangles. Intact (pre-bombing) state only; no ruin variant. Trees are procedural low-fidelity. Night hook userData.setNight. Author self-review only."
+    },
+    {
+      "id": "munich_document",
+      "file": "films/ww2-1939-v2/assets/environments/munich-desk.js",
+      "reference": [
+        "runs/ww2-1939-v2/references/images/munich_document/Deutsches_Reichsgesetzblatt_38T2_049_0853.jpg (typography reference only; never presented as the signed original)"
+      ],
+      "license": "Poly Haven CC0 models (WoodenTable_01, vintage_oil_lamp, stationery_supplies), CC0 ambientCG Paper001; text of the published Munich Agreement (public domain treaty text); procedural signatures.",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/munich_document_closeup_iter3.png",
+      "attribution": "CC0 sets need no attribution (Poly Haven, ambientCG).",
+      "notes": "Abstract seeded signature scribbles, not reproductions. No Fraktur font among accepted assets: masthead is a serif (open defect). Table scaled x1.3665 to match lamp scale. Desk-wood close-up texture is soft. Author self-review only."
+    },
+    {
+      "id": "europe_map",
+      "file": "films/ww2-1939-v2/assets/environments/map-table.js",
+      "reference": [
+        "No photograph of a war-room map in the reference pack; compared against a PIL plot of the Natural Earth data (same projection)."
+      ],
+      "license": "Natural Earth land 1:50m (public domain), data/europe-land.json sha256 5a8d765cfdaffa4dac765a2f4ea4e6c9635f327fae4e135e478e5c4667ce0bd3; CC0 ambientCG Paper001, Paper006, Poly Haven wood_table_worn.",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/europe_map_closeup_iter2.png",
+      "attribution": "Natural Earth is public domain (credit courtesy: naturalearthdata.com).",
+      "notes": "No political borders drawn. Routes (pact, invasion arrows, London/Paris-Berlin) and the protocol line are schematic. Flat paper land, no relief. Animated routes via userData.api. No flags or insignia. Author self-review only."
+    },
+    {
+      "id": "ocean",
+      "file": "films/ww2-1939-v2/assets/environments/ocean.js",
+      "reference": [
+        "runs/ww2-1939-v2/references/images/battleship/Schleswig-Holstein_podczas_ostrza_u_Westerplatte.jpg (water band only; harbour, not open sea)"
+      ],
+      "license": "Procedural Gerstner waves and procedural detail normals; foam from CC0 ambientCG Foam001.",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/ocean_closeup_iter2.png",
+      "attribution": "CC0, no attribution required (ambientCG).",
+      "notes": "Hs 1.2 m, six waves 3.3-46 m. Foam coverage uncalibrated against real Baltic data. Twilight render set provided: overviews/twilight_*. Author self-review only."
+    },
+    {
+      "id": "border_set",
+      "file": "films/ww2-1939-v2/assets/environments/border.js",
+      "reference": [
+        "runs/ww2-1939-v2/references/images/border/Danzig_Police_at_Polish_Border_1939-09-01_.jpg (hut crop only; people never shown)"
+      ],
+      "license": "Procedural geometry and cobbles; CC0 textures (Poly Haven brown_mud_dry, ambientCG PaintedPlaster017, Planks023A, Grass004, PaintedMetal014).",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/border_set_closeup_iter2.png",
+      "attribution": "CC0, no attribution required.",
+      "notes": "Barrier pole red/white stripes are a generic pattern, no flags, signs or insignia. Pole and hut scale are eyeball estimates. Cobbles are procedural. Lollipop-style procedural trees. Author self-review only."
+    }
+  ]
+}
