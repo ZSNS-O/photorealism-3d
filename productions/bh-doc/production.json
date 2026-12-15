@@ -69,7 +69,160 @@
       "source": "claims.json"
     }
   ],
-  "shot_ledger": [],
+  "shot_ledger": [
+    {
+      "id": "S01-hook",
+      "start": 0,
+      "end_exclusive": 78,
+      "heroes": [
+        "black-hole",
+        "accretion-disk",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S02-star",
+      "start": 78,
+      "end_exclusive": 144,
+      "heroes": [
+        "red-supergiant",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S03-collapse",
+      "start": 144,
+      "end_exclusive": 192,
+      "heroes": [
+        "red-supergiant"
+      ]
+    },
+    {
+      "id": "S04-supernova",
+      "start": 192,
+      "end_exclusive": 240,
+      "heroes": [
+        "supernova"
+      ]
+    },
+    {
+      "id": "S05-galaxy",
+      "start": 240,
+      "end_exclusive": 354,
+      "heroes": [
+        "galaxy",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S06-core",
+      "start": 354,
+      "end_exclusive": 474,
+      "heroes": [
+        "black-hole",
+        "accretion-disk",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S07-scale",
+      "start": 474,
+      "end_exclusive": 564,
+      "heroes": [
+        "black-hole",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S08-anatomy",
+      "start": 564,
+      "end_exclusive": 690,
+      "heroes": [
+        "black-hole",
+        "accretion-disk"
+      ]
+    },
+    {
+      "id": "S09-edge-on",
+      "start": 690,
+      "end_exclusive": 744,
+      "heroes": [
+        "accretion-disk",
+        "black-hole"
+      ]
+    },
+    {
+      "id": "S10-flyby",
+      "start": 744,
+      "end_exclusive": 828,
+      "heroes": [
+        "accretion-disk",
+        "black-hole"
+      ]
+    },
+    {
+      "id": "S11-small-bh",
+      "start": 828,
+      "end_exclusive": 950,
+      "heroes": [
+        "black-hole",
+        "probe"
+      ]
+    },
+    {
+      "id": "S12-giant-bh",
+      "start": 950,
+      "end_exclusive": 1014,
+      "heroes": [
+        "black-hole",
+        "accretion-disk",
+        "probe"
+      ]
+    },
+    {
+      "id": "S13-watcher",
+      "start": 1014,
+      "end_exclusive": 1104,
+      "heroes": [
+        "probe",
+        "black-hole",
+        "accretion-disk"
+      ]
+    },
+    {
+      "id": "S14-dive",
+      "start": 1104,
+      "end_exclusive": 1170,
+      "heroes": [
+        "black-hole",
+        "accretion-disk",
+        "starfield"
+      ]
+    },
+    {
+      "id": "S15-interior",
+      "start": 1170,
+      "end_exclusive": 1254,
+      "heroes": [
+        "starfield",
+        "black-hole"
+      ]
+    },
+    {
+      "id": "S16-singularity",
+      "start": 1254,
+      "end_exclusive": 1318,
+      "heroes": [
+        "starfield"
+      ]
+    },
+    {
+      "id": "S17-end",
+      "start": 1318,
+      "end_exclusive": 1440,
+      "heroes": []
+    }
+  ],
   "asset_manifest": "assets.json",
   "tools": [],
   "stages": [
@@ -132,13 +285,47 @@
     },
     {
       "id": "animatic",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "brief.md",
+        "claims.json",
+        "narration.json",
+        "references/dossier.json"
+      ],
+      "outputs": [
+        "edit/shot-ledger.json",
+        "narration.json",
+        "review/animatic.mp4",
+        "review/animatic-contact.png",
+        "review/animatic.srt",
+        "edit/captions.ass",
+        "edit/caption-cues.json",
+        "edit/handoff-BH-EDIT-01.json"
+      ],
+      "commands": [
+        "node render.cjs --out animatic-frames --width 480 --height 270 --fps 24",
+        "python3 edit/build_animatic.py",
+        "python3 edit/measure_animatic.py",
+        "ffprobe -count_frames review/animatic.mp4"
+      ],
+      "versions": [
+        "three 0.170.0",
+        "node v22.23.5",
+        "chromium 1243 (playwright, ANGLE SwiftShader)",
+        "kokoro-onnx placeholder voice (proxy, D9)",
+        "ffmpeg (system)"
+      ],
+      "evidence": [
+        "edit/animatic-report.json",
+        "edit/round1-fix-report.json",
+        "edit/round2-fix-report.json",
+        "edit/round3-fix-report.json",
+        "edit/round4-fix-report.json",
+        "review/BH-EDIT-01-review.json",
+        "review/BH-EDIT-01-review.md",
+        "decisions.md"
+      ],
+      "reviewer": "l2-visualdir-sonnet-01 (approved round 4, commit f17760b; animatic sha256 5d7b7f11...; round 4 user-authorized D11)",
       "blockers": []
     },
     {
