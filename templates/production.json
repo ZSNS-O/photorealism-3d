@@ -192,5 +192,25 @@
     "license_manifest": "",
     "sha256": ""
   },
-  "lessons": []
+  "lessons": [],
+  "author": "",
+  "scene_inputs": [],
+  "render_command": [],
+  "preview_clip": "",
+  "skill_log": {
+    "audio-narration": "",
+    "cinematography-export": "",
+    "delivery-qc": "",
+    "editorial-story": "",
+    "environment-construction": "",
+    "lighting-atmosphere": "",
+    "materials-lookdev": "",
+    "photorealistic-studio": "",
+    "physics-animation": "",
+    "production-workflow": "",
+    "reference-assets": "",
+    "video-enhancement": "",
+    "visual-verification": "",
+    "webgl2-rendering": ""
+  }
 }

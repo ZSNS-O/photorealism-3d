@@ -1,5 +1,12 @@
 # Aby — project agent instructions
 This is a portable workflow kit, not a 3D renderer. Read only the files needed for your assigned task.
+
+## Mandatory production route
+For every new scene or video, including test films, start with the canonical `.agents/skills/photorealistic-studio/SKILL.md` and `.agents/skills/production-workflow/SKILL.md`. Follow [production gates](production/gates.md). Initialize the run before construction. Read the routed skill files for each phase and record concrete actions. Activate this route even when the user does not name a skill.
+- Allow calibration, stills, animatics and short motion previews while reviews are pending. Keep placeholder figures out of final foreground shots. Inspect licensed references, hero geometry, material close-ups, ground contact, lighting, scale and movement.
+- Run full production only via `python scripts/production_gate.py render RUN -- COMMAND ...`. Require an independent preview decision before rendering and an independent playback decision via `release RUN` before final delivery. Never substitute decode, metrics or the author's own assessment for either review. Report blocked work as a draft with the exact missing evidence. Never fabricate reviewer identities.
+
+## General requirements
 - Three.js + WebGL2 only for final 3D frames; GLSL/JS/WASM permitted. No external renderer, WebGPU, or AI-video substitution. Asset preparation and FFmpeg encoding allowed.
 - Start with actual repository audit, reference evidence, asset licenses, and reproducible baseline. Use real scans or vetted models before procedural hero geometry. No paid services, secret disclosure, destructive edits, or new public release without authorization.
 - For a production, activate `photorealistic-studio`; for a scoped subsystem use the appropriate skill in `.agents/skills/`. For a demonstrated failure or postmortem activate `learn`; for handoff/context budget use `context-management`.

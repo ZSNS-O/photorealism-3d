@@ -33,6 +33,17 @@ def validate():
         assert stage["id"] not in seen and stage["skill"] in routes
         assert set(stage["depends_on"]) <= seen, "invalid dependency order"
         seen.add(stage["id"])
+    if __package__:
+        from .production_gate import WORKFLOW, dependencies, skills_for
+    else:
+        from production_gate import WORKFLOW, dependencies, skills_for
+    template = json.loads((ROOT / "templates/production.json").read_text())
+    assert [s["id"] for s in template["stages"]] == [s["id"] for s in workflow], "stage template drift"
+    assert set(template["skill_log"]) == skills_for("release") <= set(routes), "production skill drift"
+    assert {"brief", "references", "animatic", "assets", "lookdev", "motion", "preview"} <= dependencies("render")
+    assert {"render", "qc"} <= dependencies("release")
+    for phase in ("preview", "qc"):
+        assert "no_major_defects" in WORKFLOW["reviews"][phase]
     print(f"PASS: {len(canonical)} skills, {len(modules)} standards, native copies, JSON and production DAG")
 
 

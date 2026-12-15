@@ -5,6 +5,9 @@ description: "Independently compare actual rendered frames and motion against re
 # visual-verification
 Run from the target repository root. Read `AGENTS.md`; load only the relevant standards and evidence for this task. If this kit is outside the target repo, resolve these paths relative to its root.
 
+## Production gates
+Follow `production/gates.md` and use `scripts/production_gate.py`. Initialize the production record and apply the routed skills before construction. Gate the actual render command on the independent preview review and gate delivery on the independent QC review. Record concrete shot observations and return major defects for repair. Solo self-review remains pending. Starter commands below are calibration or diagnostics only.
+
 ## Procedure
 Use matched camera/lighting/time A/B, six representative frames, close-ups and playback. Identify defect, frame/time, observed evidence, suspected cause, severity, owner and test. Independent reviewer must differ from author. Missing evidence is not evaluated. Correct 1–2 biggest defects per round, max three by default; re-render and regress. No major defect may be waived by a score.
 

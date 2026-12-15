@@ -13,6 +13,9 @@ Clone this repository and open it in your agent, or copy its instruction/skill/s
 
 Ask your agent: “Use the photorealistic-studio skill. Audit my target repo, render a verified baseline, plan the next work packages, and use the learn and context-management skills at handoff.” Runtime-native invocation varies: Codex may accept `$photorealistic-studio`; Claude and Antigravity may expose `/photorealistic-studio`; Gemini supports skill activation. If discovery fails, explicitly read the SKILL.md. Antigravity has its own `/learn`; use the repository skill by path to avoid conflicts.
 
+## Production gates
+Start each film with `python scripts/production_gate.py init runs/film --author NAME`. This creates the production record and lists the required skills. Follow the [render and delivery checks](production/gates.md). The launcher checks files, skills, a short decoded preview and independent visual findings before executing your renderer. Release checks the resulting video and a separate playback decision. Calibration remains available without a production record.
+
 ## Runnable calibration
 See [starter](starter/README.md) for a grey/chrome/glass sphere scene, chart, HDRI support, Playwright capture, quantitative QC and MP4 encoding. Run `npm install`, `python -m pip install -r requirements-dev.txt`, and `python -m playwright install chromium` before the starter. Run the one-frame test before a full video. No rendered sample is claimed until actual capture succeeds.
 
@@ -34,7 +37,7 @@ python scripts/encode_starter.py runs/shot output/shot.mp4
 Use [asset pipeline](assets/README.md) to fetch selected CC0 Poly Haven files and optimize local GLBs with installed glTF Transform and KTX tooling. Keep source files and licenses.
 
 ## End-to-end video production
-Activate `production-workflow` for a complete video, from research/animatic through rendering, optional local enhancement, audio, editing, captions and final QC. See [production DAG](production/workflow.json), [open tool registry](production/tools.json), [workflow standard](standards/modules/production-workflow.md) and [tool guide](standards/modules/open-video-tools.md). All 3D frames remain Three.js/WebGL2. Use `templates/production.json` for a per-run record. No paid services or platform upload by default. This is an agent-executed workflow specification, not an installed NLE, GPU renderer or autonomous scheduler.
+Activate `production-workflow` for a complete video, from research/animatic through rendering, optional local enhancement, audio, editing, captions and final QC. See [production DAG](production/workflow.json), [open tool registry](production/tools.json), [workflow standard](standards/modules/production-workflow.md) and [tool guide](standards/modules/open-video-tools.md). All 3D frames remain Three.js/WebGL2. Use `templates/production.json` for a per-run record. No paid services or platform upload by default. The gate wraps a project-supplied renderer. Editing, visual decisions and task scheduling remain agent or reviewer responsibilities.
 
 ## Example scoped context
 `python scripts/context_pack.py --skill lighting-atmosphere --task-id LIGHT-01 --budget 6000 --query lighting --output context-packet.md`

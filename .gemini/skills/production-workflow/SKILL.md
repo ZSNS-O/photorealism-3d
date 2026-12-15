@@ -5,6 +5,9 @@ description: "Orchestrate complete cinematic video production from brief to veri
 # production-workflow
 Run from the target repository root. Read AGENTS.md; resolve kit paths relative to its root. Load only relevant task context.
 
+## Production gates
+Follow `production/gates.md` and use `scripts/production_gate.py`. Initialize the production record and apply the routed skills before construction. Gate the actual render command on the independent preview review and gate delivery on the independent QC review. Record concrete shot observations and return major defects for repair. Solo self-review remains pending. Starter commands below are calibration or diagnostics only.
+
 ## Procedure
 Load the stage DAG, create a production record and assign only relevant specialists. Audit required binaries and licenses, set budget and immutable output root. Validate animatic before final render. Enforce independent gates, cache by inputs and invalidate downstream outputs after changes. On fail, repair upstream or explicitly block. Use learn at retrospective. Deliver verified local files, never publish without permission.
 

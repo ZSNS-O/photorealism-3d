@@ -5,6 +5,9 @@ description: "Plan or orchestrate an end-to-end reference-driven Three.js/WebGL2
 # photorealistic-studio
 Run from the target repository root. Read `AGENTS.md`; load only the relevant standards and evidence for this task. If this kit is outside the target repo, resolve these paths relative to its root.
 
+## Production gates
+Follow `production/gates.md` and use `scripts/production_gate.py`. Initialize the production record and apply the routed skills before construction. Gate the actual render command on the independent preview review and gate delivery on the independent QC review. Record concrete shot observations and return major defects for repair. Solo self-review remains pending. Starter commands below are calibration or diagnostics only.
+
 ## Procedure
 Audit the target repository and GPU/runtime capabilities; preserve baseline frames. Resolve roles and budgets, build a dependency DAG, assign task contracts, and dispatch only required workers. Require source/license, asset, world, motion, lookdev, render and release gates. Use raster baseline; path tracing only after per-feature compatibility pilot. Review independently; stop on budget or missing evidence; deliver actual MP4 and evidence. Use `orchestration/task-template.json`.
 

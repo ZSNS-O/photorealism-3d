@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "mode": "agent-executed DAG specification, not a multi-agent launcher",
   "stages": [
     {
@@ -140,5 +140,23 @@
       "exit": "Deliver local files; no platform upload without authorization; retrospective and learn"
     }
   ],
-  "blocking": "Missing evidence or dependency = blocked. Repair upstream and invalidate dependent approvals. Enhancement can be bypassed with evidence; no other gate silently skipped."
+  "blocking": "Missing evidence or dependency = blocked. Repair upstream and invalidate dependent approvals. Enhancement can be bypassed with evidence; no other gate silently skipped.",
+  "reviews": {
+    "preview": [
+      "reference_match",
+      "hero_geometry",
+      "materials",
+      "lighting_and_contact",
+      "motion_and_scale",
+      "no_major_defects"
+    ],
+    "qc": [
+      "watched_delivery",
+      "picture_and_motion",
+      "sound_and_sync",
+      "captions",
+      "rights",
+      "no_major_defects"
+    ]
+  }
 }
