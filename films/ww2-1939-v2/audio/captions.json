@@ -1,0 +1,13 @@
+{
+ "_comment": "Caption cue splits per locked narration line. 'text' is a slice of narration.json 'text' (the chunks of one line must concatenate, with single spaces, to the full text; checked by captions.py). 'last_word' is the Kokoro word token (kokoro_text spelling) on which the cue ends; cue start = the token after the previous cue's last word. Limits: <=2 lines of <=42 chars, 1-7 s per cue.",
+ "S01": [["Europe, 1939. Under Hitler, Germany had rearmed,", "rearmed"], ["and in March 1938 it had annexed Austria.", "Austria"]],
+ "S02": [["In September 1938, the Munich Agreement let Germany annex the Sudetenland.", "Sudetenland"], ["In March 1939, it seized the rest of Czechoslovakia.", "Czechoslovakia"]],
+ "S03": [["On 23 August 1939,", "thirty-nine"], ["Germany and the Soviet Union signed the Molotov-Ribbentrop Pact.", "Pact"], ["Its secret protocol divided Eastern Europe.", "Europe"]],
+ "S04": [["On the night of 31 August, the SS staged a false-flag attack", "attack"], ["on the Gleiwitz radio station, as a pretext for war.", "war"]],
+ "S05a": [["On 25 August, the battleship Schleswig-Holstein", "Schleswig-Holstein"], ["arrived at Danzig on a courtesy visit.", "visit"]],
+ "S05b": [["At about 4:45 on 1 September,", "September"], ["she opened fire on the Polish garrison at Westerplatte.", "Westerplatte"]],
+ "S06a": [["At about the same time,", "time"], ["German Ju 87 dive bombers attacked the Polish town of Wieluń.", "Wieluń"]],
+ "S06b": [["Many civilians were killed.", "killed"]],
+ "S07": [["German forces crossed the border into Poland", "Poland"], ["from the north, the west and the south.", "south"]],
+ "S08": [["On 3 September 1939, a British ultimatum expired at 11:00.", "o'clock"], ["Britain and France declared war on Germany.", "Germany"]]
+}

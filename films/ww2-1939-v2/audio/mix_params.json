@@ -1,0 +1,20 @@
+{
+ "duck_lookahead_s": 0.15,
+ "duck_hold_s": 0.4,
+ "duck_attack_s": 0.1,
+ "duck_release_s": 0.6,
+ "music_duck_db": -9,
+ "ambience_duck_db": -5,
+ "vo_under_salvo_db": -8,
+ "stem_gain_db": {
+  "dialogue": 0,
+  "music": 5,
+  "ambience": 5,
+  "effects": 0
+ },
+ "pre_filter": "volume=5dB,alimiter=limit=0.40:attack=3:release=60:level=disabled",
+ "target_I": -14,
+ "target_TP": -1,
+ "target_LRA": 11,
+ "dialogue_filter": "acompressor=threshold=0.05:ratio=3:attack=6:release=160:makeup=1.5:knee=4"
+}
