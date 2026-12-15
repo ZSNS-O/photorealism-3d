@@ -220,7 +220,9 @@
       "id": "S17-end",
       "start": 1318,
       "end_exclusive": 1440,
-      "heroes": []
+      "heroes": [
+        "end-card"
+      ]
     }
   ],
   "asset_manifest": "assets.json",
@@ -491,18 +493,18 @@
   "preview_clip": "review/preview-motion.mp4",
   "skill_log": {
     "audio-narration": "",
-    "cinematography-export": "",
+    "cinematography-export": "Physical camera per shot in edit/shot-ledger.json (vertical FOV and full-frame focal equivalents, eased moves; the camera tracks the ring after the horizon, D13a). Colour: linear HDR half-float, bloom, ACES fit, sRGB PNG, then zscale sRGB to BT.709 limited in render.sh; x264 encode. Audio and export are handled in BH-AUDIO-01 and the master stage.",
     "delivery-qc": "",
-    "editorial-story": "",
-    "environment-construction": "",
-    "lighting-atmosphere": "",
-    "materials-lookdev": "",
+    "editorial-story": "w-c-sonnet-01 (BH-EDIT-01): 17-shot ledger, timed narration, 480x270 animatic, caption cues; L2 locked it after 4 rounds (round 4 user-authorized, D11), review/BH-EDIT-01-review.json f17760b.",
+    "environment-construction": "Documented exception: no terrain, roads, vegetation, buildings or oceans in this film. The environment is space (procedural starfield, Clark-Evans checked in evidence/starfield-statistics.json, plus the galaxy).",
+    "lighting-atmosphere": "Emissive-only space scene: the disk and stars are the light sources; probe lit by a disk key light (an illustrative distant key in S11); bloom from HDR. No atmosphere or volumetrics apply (vacuum); the supernova shell is an emissive volume approximation.",
+    "materials-lookdev": "w-c-sonnet-01 (BH-BUILD-01, rounds 1-2): procedural shader materials for the disk (5600 K, Doppler beaming), the star (multi-scale convection, limb darkening, hot spot), supernova filaments, the probe body (key light, terminator) and the galaxy; 1:1 close-ups and refcompare boards in evidence/; L2 verifies in preview-review.json.",
     "photorealistic-studio": "Team mode (user-selected). Audit: no GPU; software WebGL2 via SwiftShader; three r170 pinned; starter one-frame smoke + image_qc passed (runs/baseline-qc.json). Raster baseline only; no path tracer pilot needed (no path tracing used).",
-    "physics-animation": "",
+    "physics-animation": "Motion is physics-derived where claimed: geodesic lensing, Keplerian disk angular velocity, redshift g = sqrt(1-1.5/r)/(1-Omega*Lz), probe infall rp = 1+11 exp(-t/0.75) (illustrative time compression, disclosed on the end panel), tidal stretch on the probe geometry. No rigid-body, cloth or fluid simulation needed.",
     "production-workflow": "L0 loaded production/workflow.json DAG, created this record, assigned tasks/*.json contracts (only required specialists: S01/S02 research, editorial, construction, audio, L1, L2), set budget (no paid services, 3 render hours, 3 correction rounds).",
     "reference-assets": "w-a-sonnet-01 built a licensed local dossier (8 reference-only images, 27 saved pages, sha256 + licence per item), claims C1-C9 with verified quotes and derivations; L1 review approved after one correction round (review/BH-REF-01-review.json).",
     "video-enhancement": "",
-    "visual-verification": "",
-    "webgl2-rendering": ""
+    "visual-verification": "Independent reviewer l2-visualdir-sonnet-01 (author w-c-sonnet-01): editorial review in 4 rounds; preview review round 1 changes_requested (preview-review.json, 43f8fc4), with 1-2 biggest defects fixed per round.",
+    "webgl2-rendering": "Three.js r170 ShaderMaterial on WebGL2 (ANGLE SwiftShader, headless Chromium). Schwarzschild null geodesics by RK4 in GLSL; WebGL2 is verified per frame and page errors are fatal in render.cjs; determinism shows byte-identical re-renders (evidence/determinism.json)."
   }
 }

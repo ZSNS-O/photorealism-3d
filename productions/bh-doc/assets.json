@@ -259,6 +259,27 @@
         "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
         "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
       }
+    },
+    {
+      "id": "end-card",
+      "file": "scene/overlay.js",
+      "reference": "brief.md",
+      "license": "author-generated HTML/CSS graphic (no third-party assets; system/web-safe font stack)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": true,
+      "material_evidence": "evidence/panel-legibility.json",
+      "description": "S17 end card: SINGULARITY title and the computed/illustrative disclosure panel (2D graphic, no 3D geometry)",
+      "planned_by": "L0 decision D14",
+      "reference_ids": [],
+      "claims": [],
+      "provenance": {
+        "id": "end-card",
+        "license": "author-generated",
+        "commercial_use": "yes - author-generated",
+        "reference_usage": "brief.md fact/illustration boundary (lines 21-24) is the content reference",
+        "validation_status": "legibility measured at 1080p in evidence/panel-legibility.json (cap 23 px, fully visible f1320-1439); L2 to confirm in preview review"
+      }
     }
   ]
 }
