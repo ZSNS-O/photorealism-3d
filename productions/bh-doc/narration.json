@@ -1,0 +1,229 @@
+{
+ "production_id": "bh-doc",
+ "task_id": "BH-EDIT-01",
+ "status": "placeholder voice for animatic timing only; final narration belongs to BH-AUDIO-01",
+ "fps": 24,
+ "voice": "am_michael",
+ "engine": "Kokoro (kokoro-onnx, local, Apache-2.0 model)",
+ "speed": 1.25,
+ "tts": {
+  "model": "/home/user/photorealism-3d/runs/blackhole/tts/kokoro-v1.0.onnx",
+  "voices": "/home/user/photorealism-3d/runs/blackhole/tts/voices-v1.0.bin",
+  "note": "model files are referenced in place and never copied into git",
+  "versions": {
+   "kokoro-onnx": "0.6.1",
+   "onnxruntime": "1.32.0",
+   "soundfile": "0.14.0",
+   "numpy": "2.5.5"
+  }
+ },
+ "lines": [
+  {
+   "id": "L01",
+   "start_s": 0.5,
+   "text": "What happens if you fall into a black hole?",
+   "shots": [
+    "S01-hook"
+   ],
+   "claims": [],
+   "wav": "animatic/L01.wav",
+   "sample_rate": 24000,
+   "duration_s": 2.283,
+   "wav_sha256": "52a65d0ac6a362634c2fd95728e6974cc4dd4463792e21a7154034e529b0408f",
+   "lead_silence_s": 0.068,
+   "trail_silence_s": 0.296,
+   "start_frame": 12,
+   "end_s": 2.783,
+   "wording_changes": "hook question; not a claims.json fact"
+  },
+  {
+   "id": "L02",
+   "start_s": 3.4166666666666665,
+   "text": "Some massive stars end when their core collapses and they explode as a supernova, leaving a black hole behind.",
+   "shots": [
+    "S02-star",
+    "S03-collapse",
+    "S04-supernova"
+   ],
+   "claims": [
+    "C1"
+   ],
+   "wav": "animatic/L02.wav",
+   "sample_rate": 24000,
+   "duration_s": 6.208,
+   "wav_sha256": "3deaa035f1ba3ed7e6c6abc1a2a6857371867153bbafba4935d3119a796a8126",
+   "lead_silence_s": 0.043,
+   "trail_silence_s": 0.221,
+   "start_frame": 82,
+   "end_s": 9.625,
+   "wording_changes": "safe wording: 'end their lives when the core collapses and the star explodes' -> 'end when their core collapses and they explode'; no 'every star' claim"
+  },
+  {
+   "id": "L03",
+   "start_s": 10.25,
+   "text": "At our galaxy's heart sits Sagittarius A-star, a black hole of about four million times the Sun's mass, roughly 26,000 light-years from Earth.",
+   "shots": [
+    "S05-galaxy",
+    "S06-core"
+   ],
+   "claims": [
+    "C2"
+   ],
+   "wav": "animatic/L03.wav",
+   "sample_rate": 24000,
+   "duration_s": 8.768,
+   "wav_sha256": "2bb25dc28c994b79750a772ffbc35e2abed04f64fd5b537fbc5973ab6355d48a",
+   "lead_silence_s": 0.046,
+   "trail_silence_s": 0.216,
+   "start_frame": 246,
+   "end_s": 19.018,
+   "wording_changes": "'At the heart of our galaxy' -> 'At our galaxy's heart'; 'a black hole with about four million times the Sun's mass' -> 'a black hole of about four million times the Sun's mass'; 'roughly 26,000 light-years from Earth' unchanged"
+  },
+  {
+   "id": "L04",
+   "start_s": 20.0,
+   "text": "Its event horizon is smaller than Mercury's orbit.",
+   "shots": [
+    "S07-scale"
+   ],
+   "claims": [
+    "C3"
+   ],
+   "wav": "animatic/L04.wav",
+   "sample_rate": 24000,
+   "duration_s": 2.837,
+   "wav_sha256": "adbafe0cbbd589e08980da65042ea67681488c4334a2c7b6a60190aa4d1eccfd",
+   "lead_silence_s": 0.035,
+   "trail_silence_s": 0.111,
+   "start_frame": 480,
+   "end_s": 22.837,
+   "wording_changes": "'about a fifth of the Sun-to-Mercury distance' is not spoken; it is on screen in S07 (card plus to-scale rings)"
+  },
+  {
+   "id": "L05",
+   "start_s": 23.75,
+   "text": "Its gravity bends light, so the far side of the glowing disk arches over the dark shadow.",
+   "shots": [
+    "S08-anatomy"
+   ],
+   "claims": [
+    "C4"
+   ],
+   "wav": "animatic/L05.wav",
+   "sample_rate": 24000,
+   "duration_s": 4.779,
+   "wav_sha256": "dcce3917a5a610c481c224cb2a291052ea17a9f77489fed0d8b72eaaf6536298",
+   "lead_silence_s": 0.034,
+   "trail_silence_s": 0.17,
+   "start_frame": 570,
+   "end_s": 28.529,
+   "wording_changes": "'and even the underside bent into view below it' is not spoken; it is the S08 label 'Underside / bent into view below'"
+  },
+  {
+   "id": "L06",
+   "start_s": 29.0,
+   "text": "Gas rushing toward us looks brighter, and inner-disk gas can circle at around half the speed of light.",
+   "shots": [
+    "S09-edge-on",
+    "S10-flyby"
+   ],
+   "claims": [
+    "C5",
+    "C6"
+   ],
+   "wav": "animatic/L06.wav",
+   "sample_rate": 24000,
+   "duration_s": 5.077,
+   "wav_sha256": "d4898eb089f76a1f2ac1850270d9b6a2f25fc3a713e3f60c7cf819c53f9b8b76",
+   "lead_silence_s": 0.023,
+   "trail_silence_s": 0.126,
+   "start_frame": 696,
+   "end_s": 34.077,
+   "wording_changes": "'gas moving away looks dimmer' and the name 'relativistic Doppler beaming' are not spoken; both are in the S09 card"
+  },
+  {
+   "id": "L07",
+   "start_s": 34.75,
+   "text": "Near a small, stellar-mass black hole, tides stretch you like spaghetti before the horizon. At a giant one, you cross it intact.",
+   "shots": [
+    "S11-small-bh",
+    "S12-giant-bh"
+   ],
+   "claims": [
+    "C7"
+   ],
+   "wav": "animatic/L07.wav",
+   "sample_rate": 24000,
+   "duration_s": 7.147,
+   "wav_sha256": "6c54fe47fc116c6ecbe8f3c40c5ef3bc216c3789e64da7e65d56b307b144e64f",
+   "lead_silence_s": 0.044,
+   "trail_silence_s": 0.099,
+   "start_frame": 834,
+   "end_s": 41.897,
+   "wording_changes": "'tidal forces' shortened to 'tides'; 'even before you reach the horizon' shortened to 'before the horizon'"
+  },
+  {
+   "id": "L08",
+   "start_s": 42.5,
+   "text": "A distant friend would see you slow down, turn red and fade.",
+   "shots": [
+    "S13-watcher"
+   ],
+   "claims": [
+    "C8"
+   ],
+   "wav": "animatic/L08.wav",
+   "sample_rate": 24000,
+   "duration_s": 3.157,
+   "wav_sha256": "db4addcd67ec10ac208fce57310884299e223cee5078e8ccf30777dd8d357c01",
+   "lead_silence_s": 0.094,
+   "trail_silence_s": 0.22,
+   "start_frame": 1020,
+   "end_s": 45.657,
+   "wording_changes": "'as you near the horizon' is not spoken (S13 shows the probe at the horizon); 'Watching from far away' is implied by 'distant friend'"
+  },
+  {
+   "id": "L09",
+   "start_s": 46.208333333333336,
+   "text": "For you, time keeps ticking normally.",
+   "shots": [
+    "S14-dive"
+   ],
+   "claims": [
+    "C8"
+   ],
+   "wav": "animatic/L09.wav",
+   "sample_rate": 24000,
+   "duration_s": 2.027,
+   "wav_sha256": "4038a239c7dd9dc98687a20edd620a58d37bdd369657790e74c7fdb05feedd8b",
+   "lead_silence_s": 0.063,
+   "trail_silence_s": 0.296,
+   "start_frame": 1109,
+   "end_s": 48.235,
+   "wording_changes": "unchanged second sentence of C8"
+  },
+  {
+   "id": "L10",
+   "start_s": 49.0,
+   "text": "Inside, every path leads inward to the singularity, and for a black hole as big as Sagittarius A-star, the fall lasts only about half a minute of your own time.",
+   "shots": [
+    "S15-interior",
+    "S16-singularity",
+    "S17-end"
+   ],
+   "claims": [
+    "C9"
+   ],
+   "wav": "animatic/L10.wav",
+   "sample_rate": 24000,
+   "duration_s": 9.387,
+   "wav_sha256": "a673499bf429f2f2ebcdca8bc5f1fee8df282745a2da5342f20efd11361ceb52",
+   "lead_silence_s": 0.034,
+   "trail_silence_s": 0.16,
+   "start_frame": 1176,
+   "end_s": 58.387,
+   "wording_changes": "'Inside the horizon' shortened to 'Inside'; 'the fall lasts only about half a minute of your own time' kept ('12.8 seconds' and 'under a minute' are not used, decisions D1/D2)"
+  }
+ ],
+ "wording_policy": "Every spoken fact is taken from claims.json narration_safe_wording. About 52 s of speech cannot hold all nine full sentences in 60 s (the full safe wording is about 75 s of speech), so sentences are shortened without adding or changing a fact. Details dropped from the voice are listed per line in 'wording_changes' and appear as on-screen text instead. No number outside claims.json is used."
+}

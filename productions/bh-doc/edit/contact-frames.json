@@ -1,0 +1,40 @@
+{
+ "picked_frames": [
+  48,
+  119,
+  174,
+  222,
+  311,
+  428,
+  530,
+  642,
+  723,
+  796,
+  880,
+  975,
+  1070,
+  1145,
+  1222,
+  1302,
+  1424
+ ],
+ "shots": [
+  "S01-hook",
+  "S02-star",
+  "S03-collapse",
+  "S04-supernova",
+  "S05-galaxy",
+  "S06-core",
+  "S07-scale",
+  "S08-anatomy",
+  "S09-edge-on",
+  "S10-flyby",
+  "S11-small-bh",
+  "S12-giant-bh",
+  "S13-watcher",
+  "S14-dive",
+  "S15-interior",
+  "S16-singularity",
+  "S17-end"
+ ]
+}

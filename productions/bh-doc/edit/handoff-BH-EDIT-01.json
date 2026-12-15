@@ -1,0 +1,131 @@
+{
+ "task_id": "BH-EDIT-01",
+ "status": "animatic built; measured checks pass; awaiting independent review (no review decision recorded, edit not locked)",
+ "summary": "17-shot frame-accurate ledger (0..1440, 24 fps, 2.0-5.25 s shots), 10 narration lines from claims.json safe wording timed with real Kokoro am_michael durations (51.67 s of speech, last line ends 58.39 s), scene timeline driven by the ledger, 1440 proxy frames at 480x270, review/animatic.mp4 (voice + burned captions), contact sheet and measured report.",
+ "decisions": [
+  "narration condensed (speed 1.25) because full safe wording is about 75 s of speech; omitted details (C3 'about a fifth', C4 'underside', C5 'moving away dimmer' + 'Doppler beaming', C8 'as you near the horizon') are on screen instead; see narration.json wording_changes",
+  "beat starts drift from the brief's nominal marks (beat 4 at 23.5 s vs 18 s, beat 5 at 34.5 s vs 28 s) because C2+C3 both need narration in beat 3",
+  "hard cuts only, one 0.5 s fade-in from black",
+  "specific figures not in claims.json (v3's '20x the Sun', '10x the Sun', 'millions of degrees') are not used on screen",
+  "dive uses an illustrative linear-in-film-time radius law; HUD speed is the free-fall value at each radius"
+ ],
+ "changed_paths": [
+  "productions/bh-doc/edit/",
+  "productions/bh-doc/scene/",
+  "productions/bh-doc/narration.json",
+  "productions/bh-doc/render.cjs (outside task allowed_paths; required by the user for the render script and by BH-BUILD-01 allowed_paths)",
+  "productions/bh-doc/review/animatic.mp4, animatic-contact.png, animatic.srt",
+  "git-ignored: productions/bh-doc/animatic/*.wav, productions/bh-doc/animatic-frames/"
+ ],
+ "commands_and_actual_results": [
+  "git merge --ff-only claude/wizardly-brahmagupta-74dqw0",
+  "npm install   (worktree root; three 0.170.0 from package-lock)",
+  "/tmp/claude-0/s/864284273143/scratchpad/venv/bin/python productions/bh-doc/edit/tts_placeholder.py",
+  "python3 productions/bh-doc/edit/make_ledger.py   (writes edit/shot-ledger.json)",
+  "(narration.json authored by hand; start_s edited by hand to frame boundaries; tts_placeholder.py wrote durations/hashes back into it)",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 0 --end 480 --width 480 --height 270 --fps 24   (three ranges run in parallel: 0-480, 480-960, 960-1440)",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 480 --end 960 --width 480 --height 270 --fps 24",
+  "node productions/bh-doc/render.cjs --out productions/bh-doc/animatic-frames --start 960 --end 1440 --width 480 --height 270 --fps 24",
+  "python3 productions/bh-doc/edit/build_animatic.py   (captions.ass, animatic.srt, voice-placeholder.wav, animatic.mp4 libx264 crf20 yuv420p + aac 128k 48 kHz, contact sheet)",
+  "ffprobe -count_frames ... review/animatic.mp4 ; ffmpeg -v error -i review/animatic.mp4 -f null -",
+  "python3 productions/bh-doc/edit/measure_animatic.py"
+ ],
+ "evidence_paths_and_hashes": [
+  {
+   "path": "productions/bh-doc/edit/shot-ledger.json",
+   "sha256": "f79f0717354cdea9338616f3808bc94cba8d882d8ae1580b69669e793ac1747a"
+  },
+  {
+   "path": "productions/bh-doc/narration.json",
+   "sha256": "0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9"
+  },
+  {
+   "path": "productions/bh-doc/review/animatic.mp4",
+   "sha256": "126ab132d4fb81151fddeeea9d8cd58df53cd587c05a71acda4fbe71cfe279f2"
+  },
+  {
+   "path": "productions/bh-doc/review/animatic-contact.png",
+   "sha256": "aedca0a29055216212e00cff2ebffd5d163079de55b84748a5d3e7296201982c"
+  },
+  {
+   "path": "productions/bh-doc/review/animatic.srt",
+   "sha256": "e033bf637753f7f79b772057bb9d601263560c9440f499f0de8d984555097972"
+  },
+  {
+   "path": "productions/bh-doc/edit/captions.ass",
+   "sha256": "d25208b7b1f66003aa6025a3c9cac4446a25dbef12ea1d0dd31e0bd38ef03b7c"
+  },
+  {
+   "path": "productions/bh-doc/edit/caption-cues.json",
+   "sha256": "2f6d88140ab2b678c8b434580eb48dfc97ad4993857bb8470648298dc05a9f58"
+  },
+  {
+   "path": "productions/bh-doc/edit/animatic-report.json",
+   "sha256": "0edd6289b9cae61256fc38aa4583682f467c7218cffc5ca20f5cb73438932c6a"
+  },
+  {
+   "path": "productions/bh-doc/scene/doc.js",
+   "sha256": "9715292fa290d42b745b2d169abfead50420409dc8a6314f9beb3e20f3188b2f"
+  },
+  {
+   "path": "productions/bh-doc/scene/camera.js",
+   "sha256": "4456afdab440ee1979901babe5aa047e218cd17c596a1e90c3c70152be8d76be"
+  },
+  {
+   "path": "productions/bh-doc/scene/overlay.js",
+   "sha256": "05f6aab7e81777010667c565259b3eb86b4dd0392798078b48c1c3ec98304349"
+  },
+  {
+   "path": "productions/bh-doc/scene/scene.js",
+   "sha256": "de7c3b4058a7fe8e89cfd4ab9486bdb6e64bc21be0cf8313149c9babdb62f7bf"
+  },
+  {
+   "path": "productions/bh-doc/scene/shaders.js",
+   "sha256": "ae9f3299d6f35773c12883adb521a85526c54f877486f84330df3a25ba901dce"
+  },
+  {
+   "path": "productions/bh-doc/scene/index.html",
+   "sha256": "976ec8ee13fa46e179d88eedced7ee4f47b9e8e5555beb22ce9f11f04f7e212f"
+  },
+  {
+   "path": "productions/bh-doc/render.cjs",
+   "sha256": "c25dee3ecdfa6de123d12f33c5fb5354a0fbffca4f597ab7623e53ebbbdfe30f"
+  },
+  {
+   "path": "productions/bh-doc/edit/make_ledger.py",
+   "sha256": "5d50085e1625f3a16f8fe5e644a55f5d83236155b315ce5b0ae30948e642cd9f"
+  },
+  {
+   "path": "productions/bh-doc/edit/tts_placeholder.py",
+   "sha256": "fb4d35c37741ddf5403b214284582dd6856a19016c9625b638e5a0328a309df6"
+  },
+  {
+   "path": "productions/bh-doc/edit/build_animatic.py",
+   "sha256": "9b5ad17bfe9604d8e39914d350345bd250833701b4821816387940e12f7421f4"
+  },
+  {
+   "path": "productions/bh-doc/edit/measure_animatic.py",
+   "sha256": "995c829ae47f649f6cb7e9cd5205ce9217c1c208414d332e342885d4971a3304"
+  },
+  {
+   "path": "productions/bh-doc/animatic-frames/ (1440 PNG, git-ignored)",
+   "sha256_of_per_frame_sha256": "c3d4dc9828ee6a528742e67f3486e10edee9e8c7861171b47ba5353600a09116"
+  }
+ ],
+ "open_defects": [
+  "horizon crossing (frames 1139-1150): shadow fills the frame and frame-to-frame luma change reaches 28 (median 3.8); looks like a quick fade-to-black rather than a calm crossing; needs construction/lookdev attention",
+  "S07 (frames 474-482) and S17 start (1332-1342) are near-black by design; S01 title duplicates the first caption",
+  "captions are cut from script text with proportional timing, not ASR-checked",
+  "proxy text is hard to read at 480x270 (1080p layout scaled 0.25)",
+  "voice is a placeholder at speed 1.25; final voice timing will move and could overflow lines L05/L08 (0.22-0.34 s margin to shot end)",
+  "no sound design in the animatic, sound cues are planned only",
+  "star, galaxy, supernova, disk look and probe are the v3 shader baseline, not reference-matched (BH-BUILD-01)"
+ ],
+ "lesson_candidates": [
+  "none confirmed; observation: baseline v3 camera law r~(1-u)^(2/3) with beta clamp produces a one-frame wrong view at r=1 when time == crossing time (fixed here by entering the interior branch on the crossing frame)"
+ ],
+ "next_action": "independent review of review/animatic.mp4, contact sheet and edit/animatic-report.json by l2-visualdir-sonnet-01; then lock or correct the ledger before any 1080p render",
+ "effective_model": "Sonnet 5.5 (claude-sonnet-5-5), effort high per task contract",
+ "token_usage": "unknown",
+ "cost": "no paid services; local CPU (SwiftShader) only"
+}
