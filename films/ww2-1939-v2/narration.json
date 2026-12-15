@@ -1,69 +1,85 @@
 {
- "voice": "espeak-ng en-gb (GPL-3.0 synthesizer, formant voice; no recorded-person voice rights involved)",
+ "voice": "espeak-ng en-gb (GPL-3.0 synthesizer, formant voice, placeholder only; no recorded-person voice rights involved). Final narration voice is a later decision.",
  "lines": [
   {
    "shot": "S01_europe",
-   "at": 1.5,
-   "text": "Europe, summer 1939. Twenty years after the First World War, Hitler's Germany has rearmed, and has already absorbed Austria.",
-   "say": "Europe, summer, nineteen thirty-nine. Twenty years after the First World War, Hitler's Germany has rearmed, and has already absorbed Austria.",
-   "wpm": 145,
-   "duration": 11.75
+   "at": 2.0,
+   "text": "Europe, 1939. Under Hitler, Germany had rearmed, and in March 1938 it had annexed Austria.",
+   "say": "Europe, nineteen thirty-nine. Under Hitler, Germany had rearmed, and in March, nineteen thirty-eight, it had annexed Austria.",
+   "wpm": 150,
+   "duration": 10.057
   },
   {
    "shot": "S02_munich",
-   "at": 16.6,
-   "text": "In 1938, at Munich, Britain and France let Germany take the Sudetenland from Czechoslovakia, hoping for peace. Six months later, Hitler seized the rest of the country.",
-   "say": "In nineteen thirty-eight, at Munich, Britain and France let Germany take the Sudetenland from Czechoslovakia, hoping for peace. Six months later, Hitler seized the rest of the country.",
-   "wpm": 170,
-   "duration": 12.475
+   "at": 17.0,
+   "text": "In September 1938, the Munich Agreement let Germany annex the Sudetenland. In March 1939, it seized the rest of Czechoslovakia.",
+   "say": "In September, nineteen thirty-eight, the Munich Agreement let Germany annex the Soodaytenland. In March, nineteen thirty-nine, it seized the rest of Czechoslovakia.",
+   "wpm": 160,
+   "duration": 11.986
   },
   {
    "shot": "S03_pact",
-   "at": 30.6,
-   "text": "On 23 August 1939, Germany and the Soviet Union signed a pact. A secret protocol divided Eastern Europe between them. Poland was next.",
-   "say": "On the twenty-third of August, nineteen thirty-nine, Germany and the Soviet Union signed a pact. A secret protocol divided Eastern Europe between them. Poland was next.",
+   "at": 31.0,
+   "text": "On 23 August 1939, Germany and the Soviet Union signed the Molotov-Ribbentrop Pact. Its secret protocol divided Eastern Europe.",
+   "say": "On the twenty-third of August, nineteen thirty-nine, Germany and the Soviet Union signed the Molotoff Ribbentrop Pact. Its secret protocol divided Eastern Europe.",
    "wpm": 160,
-   "duration": 12.829
+   "duration": 11.849
   },
   {
    "shot": "S04_gleiwitz",
-   "at": 44.6,
-   "text": "On the night of 31 August, SS men staged a fake Polish attack on the German radio station at Gleiwitz, to give Hitler a pretext for war.",
-   "say": "On the night of the thirty-first of August, S S men staged a fake Polish attack on the German radio station at Glyvits, to give Hitler a pretext for war.",
-   "wpm": 145,
-   "duration": 12.565
+   "at": 44.8,
+   "text": "On the night of 31 August, the SS staged a false-flag attack on the Gleiwitz radio station, as a pretext for war.",
+   "say": "On the night of the thirty-first of August, the S S staged a false-flag attack on the Glyvits radio station, as a pretext for war.",
+   "wpm": 160,
+   "duration": 9.649
   },
   {
    "shot": "S05_westerplatte",
    "at": 58.8,
-   "text": "At 4:45 on the morning of 1 September, the old battleship Schleswig-Holstein opened fire on the Polish garrison at Westerplatte, near Danzig.",
-   "say": "At four forty-five on the morning of the first of September, the old battleship Schleswig-Holstein opened fire on the Polish garrison at Vesterplatter, near Danzig.",
-   "wpm": 145,
-   "duration": 12.523
+   "text": "On 25 August, the battleship Schleswig-Holstein arrived at Danzig on a courtesy visit.",
+   "say": "On the twenty-fifth of August, the battleship Shlayzvig Holshtyne arrived at Dantsig on a courtesy visit.",
+   "wpm": 160,
+   "duration": 7.471
+  },
+  {
+   "shot": "S05_westerplatte",
+   "at": 67.3,
+   "text": "At about 4:45 on 1 September, she opened fire on the Polish garrison at Westerplatte.",
+   "say": "At about four forty-five on the first of September, she opened fire on the Polish garrison at Vester-plattuh.",
+   "wpm": 160,
+   "duration": 7.715
   },
   {
    "shot": "S06_wielun",
-   "at": 76.6,
-   "text": "At about the same time, German dive bombers struck the Polish town of Wieluń, killing many of its civilians.",
-   "say": "At about the same time, German dive bombers struck the Polish town of Vyeloon, killing many of its civilians.",
-   "wpm": 145,
-   "duration": 9.088
+   "at": 76.8,
+   "text": "At about the same time, German Ju 87 dive bombers attacked the Polish town of Wieluń.",
+   "say": "At about the same time, German Yoo eighty-seven dive bombers attacked the Polish town of [[v'jElu:n]].",
+   "wpm": 150,
+   "duration": 7.51
+  },
+  {
+   "shot": "S06_wielun",
+   "at": 86.4,
+   "text": "Many civilians were killed.",
+   "say": "Many civilians were killed.",
+   "wpm": 150,
+   "duration": 2.323
   },
   {
    "shot": "S07_border",
-   "at": 90.6,
-   "text": "German armies crossed the border from the north, the west and the south. Polish forces fought hard, but they were outnumbered and outgunned.",
-   "say": "German armies crossed the border from the north, the west, and the south. Polish forces fought hard, but they were outnumbered, and outgunned.",
-   "wpm": 145,
-   "duration": 11.304
+   "at": 91.5,
+   "text": "German forces crossed the border into Poland from the north, the west and the south.",
+   "say": "German forces crossed the border into Poland from the north, the west, and the south.",
+   "wpm": 150,
+   "duration": 6.578
   },
   {
    "shot": "S08_war",
-   "at": 104.6,
-   "text": "Britain and France had promised to defend Poland. On 3 September 1939, they declared war on Germany. The Second World War had begun.",
-   "say": "Britain and France had promised to defend Poland. On the third of September, nineteen thirty-nine, they declared war on Germany. The Second World War had begun.",
-   "wpm": 145,
-   "duration": 13.518
+   "at": 105.0,
+   "text": "On 3 September 1939, a British ultimatum expired at 11:00. Britain and France declared war on Germany.",
+   "say": "On the third of September, nineteen thirty-nine, a British ultimatum expired at eleven o'clock. Britain and France declared war on Germany.",
+   "wpm": 150,
+   "duration": 11.077
   }
  ]
 }
