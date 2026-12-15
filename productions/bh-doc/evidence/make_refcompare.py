@@ -14,7 +14,7 @@ PAIRS = [  # (board name, frame, reference file, what is compared)
     ("red-supergiant", 100, "eso2003a-betelgeuse-large.jpg", "S02 star vs Betelgeuse (VLT/SPHERE): convective mottled surface"),
     ("supernova", 228, "heic0515a-crab-screen.jpg", "S04 supernova vs Crab remnant: filamentary shell"),
     ("galaxy", 300, "PIA10748-milky-way-artist-concept.jpg", "S05 galaxy vs Spitzer-based Milky Way concept: bar, arms, bulge"),
-    ("probe", 1000, "PIA17049-voyager-artist-concept.jpg", "S12 probe glow vs Voyager concept (the probe is an abstract stand-in)"),
+    ("probe", 1000, "PIA17049-voyager-artist-concept.jpg", "S12 probe body vs Voyager concept (the probe is an abstract stand-in: bus, dish and boom, shaded by the disk)"),
 ]
 W, H = 960, 540
 out = []

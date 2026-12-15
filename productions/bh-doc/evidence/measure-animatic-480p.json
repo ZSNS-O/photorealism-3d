@@ -381,11 +381,11 @@
   ],
   "node": "v22.23.5",
   "all_480x270": true,
-  "frames_sha256_of_per_frame_sha256": "9d0c0b06078c77a102a69f62800d27576165040787733d5abdc89e249a2d3597",
+  "frames_sha256_of_per_frame_sha256": "745f20ae43aa1c07fe580a3f26d554de543b5eb460c1b1cf9e7db897f1800c81",
   "all_webgl2": true,
   "shot_id_matches_ledger_every_frame": true,
-  "max_ms_per_frame": 1551,
-  "mean_ms_per_frame": 220.9,
+  "max_ms_per_frame": 2234,
+  "mean_ms_per_frame": 244.3,
   "near_black_frames_mean_luma_lt_1_of_255": [
    [
     0,
@@ -398,23 +398,23 @@
   ],
   "mean_luma_min_max_of_255": [
    0.16,
-   103.92
+   82.92
   ],
   "motion": {
    "mean_abs_luma_diff_at_cuts": {
-    "78": 54.64,
-    "144": 5.61,
-    "192": 36.66,
-    "240": 68.54,
+    "78": 30.49,
+    "144": 3.81,
+    "192": 4.54,
+    "240": 63.41,
     "354": 47.0,
     "474": 30.67,
     "564": 21.7,
     "690": 24.54,
     "744": 27.63,
-    "828": 30.22,
-    "950": 34.06,
-    "1014": 33.54,
-    "1104": 39.07,
+    "828": 28.43,
+    "950": 33.22,
+    "1014": 34.1,
+    "1104": 39.08,
     "1170": 12.03,
     "1254": 8.24,
     "1318": 2.61
@@ -451,7 +451,7 @@
      "diff": 26.76
     }
    ],
-   "median_non_cut_diff": 1.98
+   "median_non_cut_diff": 1.954
   },
   "ring_in_frame": {
    "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
@@ -580,7 +580,7 @@
    "soundfile": "0.14.0",
    "numpy": "2.5.5"
   },
-  "git_head_at_measure": "a3504485d7dd0b494ee4e33193ecd176005d5139",
+  "git_head_at_measure": "385b311d3ce573e44d6eee48a2e378c644611e4f",
   "libass_in_ffmpeg": "subtitles filter present"
  },
  "commands": [

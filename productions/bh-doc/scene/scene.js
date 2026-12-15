@@ -9,6 +9,9 @@ const q = new URLSearchParams(location.search);
 const W = +q.get('width') || 480, H = +q.get('height') || 270;
 const SS = +q.get('ss') || 1; // supersample factor for the trace pass
 const NOGFX = q.get('nogfx') === '1'; // measurement aid only: no overlay graphics (isolates the rendered image)
+const NOGLOW = q.get('noglow') === '1'; // measurement aid only: probe glow halo off, so the shaded body alone can be measured
+const NOSKY = q.get('nosky') === '1'; // measurement aid only: no background sky in S02-S04 (isolates the star halo for the halo sweep)
+const NOSTAR = q.get('nostar') === '1'; // measurement aid only: renders S02-S04 without the star/remnant so the sky background can be subtracted (halo sweep)
 const NOPROBE = q.get('noprobe') === '1'; // measurement aid only: renders the frame without the probe so its contribution can be isolated by subtraction
 
 const canvas = document.createElement('canvas');
@@ -39,8 +42,8 @@ const traceU = {
   uFwd: { value: new THREE.Vector3() }, uRight: { value: new THREE.Vector3() }, uUp: { value: new THREE.Vector3() },
   uTanHalf: { value: 0.5 }, uBeta: { value: 0 }, uTime: { value: 0 }, uInside: { value: 0 }, uMix: { value: 0 }, uExposure: { value: 1 }, uSkyGain: { value: 1 }, uSpin: { value: 14 }, uWin: { value: 3.3 }, uRing: { value: 2.84 },
   uJitter: { value: new THREE.Vector2() },
-  uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 }, uProbeStretch: { value: 1 }, uProbeSize: { value: 1 },
-  uMode: { value: 0 }, uDisk: { value: 1 }, uStarR: { value: 1 }, uStarT: { value: 4000 }, uStarI: { value: 1 }, uFlash: { value: 0 }, uShell: { value: 0 },
+  uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 }, uProbeStretch: { value: 1 }, uProbeSize: { value: 1 }, uProbeBody: { value: 0 }, uProbeGlow: { value: 1 }, uProbeL: { value: new THREE.Vector3(0, 1, 0) }, uProbeLCol: { value: new THREE.Vector3(1, 1, 1) },
+  uMode: { value: 0 }, uDisk: { value: 1 }, uStarR: { value: 1 }, uStarT: { value: 4000 }, uStarI: { value: 1 }, uFlash: { value: 0 }, uShell: { value: 0 }, uNoSky: { value: NOSKY ? 1 : 0 },
 };
 const traceM = mat(traceFrag, traceU);
 const downM = mat(downFrag, { uTex: { value: null }, uTexel: { value: new THREE.Vector2() }, uThresh: { value: 0.8 } });
@@ -61,10 +64,10 @@ function setTrace(c) {
   traceU.uPos.value.set(...c.pos); traceU.uFwd.value.set(...f); traceU.uRight.value.set(...r2); traceU.uUp.value.set(...u2);
   traceU.uTanHalf.value = Math.tan((c.fov * Math.PI / 180) / 2);
   traceU.uBeta.value = c.beta;
-  if (c.probe && !NOPROBE) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; traceU.uProbeStretch.value = c.probe.stretch || 1; traceU.uProbeSize.value = c.probe.size || 1; } else traceU.uProbeI.value = 0;
+  if (c.probe && !NOPROBE) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; traceU.uProbeStretch.value = c.probe.stretch || 1; traceU.uProbeSize.value = c.probe.size || 1; traceU.uProbeBody.value = c.probe.body ?? 0; traceU.uProbeGlow.value = NOGLOW ? 0 : (c.probe.glow ?? 1); if (c.probe.light) traceU.uProbeL.value.set(...c.probe.light); if (c.probe.lightCol) traceU.uProbeLCol.value.set(...c.probe.lightCol); } else traceU.uProbeI.value = 0;
   traceU.uMode.value = c.mode; traceU.uDisk.value = c.disk;
-  if (c.star) { traceU.uStarR.value = c.star.R; traceU.uStarT.value = c.star.T; traceU.uStarI.value = c.star.I; }
-  traceU.uFlash.value = c.flash; traceU.uShell.value = c.shell;
+  if (c.star) { traceU.uStarR.value = c.star.R; traceU.uStarT.value = c.star.T; traceU.uStarI.value = NOSTAR ? 0 : c.star.I; }
+  traceU.uFlash.value = NOSTAR ? 0 : c.flash; traceU.uShell.value = NOSTAR ? 0 : c.shell;
   traceU.uTime.value = c.frame / FPS;
   traceU.uInside.value = c.inside || 0;
   traceU.uMix.value = c.mix || 0;
@@ -110,13 +113,13 @@ window.renderFrame = (frame) => {
     }
     src = lv.a;
   });
-  compM.uniforms.uFade.value = c.fade;
+  compM.uniforms.uFade.value = c.fade; compM.uniforms.uBloom.value = c.bloom ?? 0.16;
   const gfx = updateOverlay(NOGFX ? {} : c.overlay, { pos: c.pos, f, r: r2, u: u2, tan: traceU.uTanHalf.value }, W, H);
   compM.uniforms.uTime.value = t;
   pass(compM, null);
   gl.finish();
   const rv = traceU.uMix.value > 0.5 ? ringVisibility(c.pos, f, r2, u2, traceU.uTanHalf.value, W / H, traceU.uRing.value) : null;   // measurement aid only
-  return { frame, t, shot: c.id, chapter: c.chapter, r: c.r, beta: traceU.uBeta.value, inside: traceU.uInside.value, fov: c.fov, webgl2, hudText: [...document.querySelectorAll('#ov .hud .v')].map((e) => e.textContent), probeScreen: c.probe ? screenOf(c.probe.pos, c.pos, f, r2, u2, traceU.uTanHalf.value, W / H) : null, ring: rv && { angle: traceU.uRing.value, vis: +rv.vis.toFixed(4), axisInCap: rv.axisInCap }, shutter: c.shutter || 1, exposure: c.exposure ?? 1, gfx };
+  return { frame, t, shot: c.id, chapter: c.chapter, r: c.r, beta: traceU.uBeta.value, inside: traceU.uInside.value, fov: c.fov, webgl2, hudText: [...document.querySelectorAll('#ov .hud .v')].map((e) => e.textContent), probeScreen: c.probe ? screenOf(c.probe.pos, c.pos, f, r2, u2, traceU.uTanHalf.value, W / H) : null, ring: rv && { angle: traceU.uRing.value, vis: +rv.vis.toFixed(4), axisInCap: rv.axisInCap }, starScreen: (c.mode === 1 && c.star) ? (() => { const d = Math.hypot(...c.pos), R = c.star.R; return { xy: screenOf([0, 0, 0], c.pos, f, r2, u2, traceU.uTanHalf.value, W / H), R_px: +(R / Math.sqrt(Math.max(d * d - R * R, 1e-6)) / traceU.uTanHalf.value * H / 2).toFixed(2) }; })() : null, shutter: c.shutter || 1, exposure: c.exposure ?? 1, gfx };
 };
 initOverlay(W, H);
 window.ledgerShots = LEDGER.shots.length;

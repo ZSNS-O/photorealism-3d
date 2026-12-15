@@ -34,14 +34,14 @@
    "frame": 100,
    "reference": "references/images/eso2003a-betelgeuse-large.jpg",
    "compares": "S02 star vs Betelgeuse (VLT/SPHERE): convective mottled surface",
-   "sha256": "ac384ba67985749b9ef36cd9f1480b0bc95516344fd4291676a0ae932fba9c0f"
+   "sha256": "45f84aef94e636835f0360038e453bc9258b9544020894f53569f2a87bb80001"
   },
   {
    "board": "evidence/refcompare-supernova.png",
    "frame": 228,
    "reference": "references/images/heic0515a-crab-screen.jpg",
    "compares": "S04 supernova vs Crab remnant: filamentary shell",
-   "sha256": "75d6982898c4e86b25b313b99aa4fb9984b0564082b41d340ba2a998e39882f1"
+   "sha256": "9e8bad4d351da0b32340e785b252bf2011f48340c826e8ac7237dff94c60de90"
   },
   {
    "board": "evidence/refcompare-galaxy.png",
@@ -54,8 +54,8 @@
    "board": "evidence/refcompare-probe.png",
    "frame": 1000,
    "reference": "references/images/PIA17049-voyager-artist-concept.jpg",
-   "compares": "S12 probe glow vs Voyager concept (the probe is an abstract stand-in)",
-   "sha256": "909c5b283ee452a484f13f94eebf5971a3c78e62a0f0e1b908b2fa5a9b770d89"
+   "compares": "S12 probe body vs Voyager concept (the probe is an abstract stand-in: bus, dish and boom, shaded by the disk)",
+   "sha256": "08bd5ec40ba7a0d3044a02662dcf12a3a91ef6cb68a4e62b488cf817cc669a84"
   }
  ]
 }

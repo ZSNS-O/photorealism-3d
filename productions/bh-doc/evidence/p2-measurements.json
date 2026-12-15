@@ -1,0 +1,148 @@
+{
+ "definitions": [
+  "BH-BUILD-01 round 2, P2: the probe is a shaded body, not a glow.  All numbers are computed from 1080p PNGs (rendered with --nogfx) and the render manifests.",
+  "  body mask   pixels where the frame rendered with the probe body but WITHOUT its glow halo (--noglow) differs from the same frame rendered with no probe (--noprobe) by > 6 luma;",
+  "              the connected component nearest the manifest probeScreen point.  (old = the round-1 scene: its glow-only probe, mask threshold 20 % of its peak difference.)",
+  "  extent      oriented extent (px) of the mask along its principal axes (major, minor), plus area; the L2 test needs the 1:1 body at least 20 px across at f1000 and f1090.",
+  "  terminator  lit/dark structure inside the body: p95 and p10 luma of the body pixels (ratio), and the fractions of body pixels above 50 % of p95 (lit) and below 20 % of p95 (dark).",
+  "              A terminator is reported present when both fractions are >= 8 % and the ratio is >= 4.",
+  "  stretch     f930 (S11): major/minor axis ratio, the mask fill fraction (area / major x minor) and the 10-90 % edge width across the minor axis (a smear has wide soft edges, a body does not); the edge width is only reported for f930.",
+  "usage: measure_probe.py NEW_GLOW_OFF_DIR NEW_NOPROBE_DIR OLD_DIR OLD_NOPROBE_DIR NEW_FULL_DIR OUT_JSON"
+ ],
+ "frames": {
+  "f930": {
+   "probe_screen_px": [
+    1032.2,
+    516.9
+   ],
+   "new": {
+    "area_px": 2351,
+    "major_px": 153.9,
+    "minor_px": 21.7,
+    "aspect": 7.1,
+    "fill": 0.705,
+    "bbox_px": [
+     148,
+     50
+    ],
+    "p95_luma": 205.0,
+    "p10_luma": 26.0,
+    "p95_over_p10": 7.9,
+    "lit_fraction": 0.33,
+    "dark_fraction": 0.542,
+    "terminator_present": true,
+    "edge_10_90_px": 1.0
+   },
+   "old_round1": {
+    "area_px": 37021,
+    "major_px": 232.4,
+    "minor_px": 213.8,
+    "aspect": 1.09,
+    "fill": 0.745,
+    "bbox_px": [
+     226,
+     214
+    ],
+    "p95_luma": 236.0,
+    "p10_luma": 60.0,
+    "p95_over_p10": 3.9,
+    "lit_fraction": 0.387,
+    "dark_fraction": 0.0,
+    "terminator_present": false,
+    "edge_10_90_px": 132.5
+   }
+  },
+  "f1000": {
+   "probe_screen_px": [
+    940.8,
+    527.9
+   ],
+   "new": {
+    "area_px": 1271,
+    "major_px": 47.6,
+    "minor_px": 38.2,
+    "aspect": 1.25,
+    "fill": 0.699,
+    "bbox_px": [
+     46,
+     45
+    ],
+    "p95_luma": 163.0,
+    "p10_luma": 21.0,
+    "p95_over_p10": 7.8,
+    "lit_fraction": 0.256,
+    "dark_fraction": 0.548,
+    "terminator_present": true,
+    "edge_10_90_px": null
+   },
+   "old_round1": {
+    "area_px": 8316,
+    "major_px": 104.6,
+    "minor_px": 103.2,
+    "aspect": 1.01,
+    "fill": 0.771,
+    "bbox_px": [
+     104,
+     104
+    ],
+    "p95_luma": 247.0,
+    "p10_luma": 63.0,
+    "p95_over_p10": 3.9,
+    "lit_fraction": 0.634,
+    "dark_fraction": 0.0,
+    "terminator_present": false,
+    "edge_10_90_px": null
+   }
+  },
+  "f1090": {
+   "probe_screen_px": [
+    935.5,
+    551.4
+   ],
+   "new": {
+    "area_px": 1166,
+    "major_px": 43.4,
+    "minor_px": 44.0,
+    "aspect": 0.99,
+    "fill": 0.61,
+    "bbox_px": [
+     41,
+     43
+    ],
+    "p95_luma": 84.0,
+    "p10_luma": 13.0,
+    "p95_over_p10": 6.5,
+    "lit_fraction": 0.464,
+    "dark_fraction": 0.321,
+    "terminator_present": true,
+    "edge_10_90_px": null
+   },
+   "old_round1": {
+    "area_px": 1108,
+    "major_px": 40.3,
+    "minor_px": 36.9,
+    "aspect": 1.09,
+    "fill": 0.745,
+    "bbox_px": [
+     39,
+     41
+    ],
+    "p95_luma": 132.0,
+    "p10_luma": 37.0,
+    "p95_over_p10": 3.6,
+    "lit_fraction": 0.531,
+    "dark_fraction": 0.0,
+    "terminator_present": false,
+    "edge_10_90_px": null
+   }
+  }
+ },
+ "checks": {
+  "f1000_body_ge_20px": true,
+  "f1000_min_extent_ge_20px": true,
+  "f1090_min_extent_ge_20px": true,
+  "f1000_terminator": true,
+  "f1090_terminator": true,
+  "f930_stretched_aspect_ge_3": true
+ }
+}

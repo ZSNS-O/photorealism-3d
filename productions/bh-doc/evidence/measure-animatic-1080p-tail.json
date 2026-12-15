@@ -381,11 +381,11 @@
   ],
   "node": "v22.23.5",
   "all_480x270": true,
-  "frames_sha256_of_per_frame_sha256": "6501920a423e8330e219f54e3427db5ad8ac243a6dfde5ad2797595be1c48eae",
+  "frames_sha256_of_per_frame_sha256": "af2ad144e9c4f815003cdebce86c651f8766cc631d78589015db55962357ef9f",
   "all_webgl2": true,
   "shot_id_matches_ledger_every_frame": true,
-  "max_ms_per_frame": 1551,
-  "mean_ms_per_frame": 220.9,
+  "max_ms_per_frame": 2234,
+  "mean_ms_per_frame": 244.3,
   "near_black_frames_mean_luma_lt_1_of_255": [
    [
     0,
@@ -397,43 +397,43 @@
    ]
   ],
   "mean_luma_min_max_of_255": [
-   0.16,
-   103.92
+   0.08,
+   79.32
   ],
   "motion": {
    "mean_abs_luma_diff_at_cuts": {
-    "78": 54.64,
-    "144": 5.61,
-    "192": 36.66,
-    "240": 68.54,
+    "78": 30.49,
+    "144": 3.81,
+    "192": 4.54,
+    "240": 63.41,
     "354": 47.0,
     "474": 30.67,
     "564": 21.7,
     "690": 24.54,
     "744": 27.63,
-    "828": 30.22,
-    "950": 34.06,
-    "1014": 33.54,
-    "1104": 39.25,
-    "1170": 11.63,
-    "1254": 6.73,
-    "1318": 1.89
+    "828": 28.43,
+    "950": 33.22,
+    "1014": 34.1,
+    "1104": 39.38,
+    "1170": 11.64,
+    "1254": 6.54,
+    "1318": 1.68
    },
    "largest_non_cut_frame_diffs": [
     {
      "frame": 1154,
      "shot": "S14-dive",
-     "diff": 30.48
+     "diff": 30.5
     },
     {
      "frame": 1155,
      "shot": "S14-dive",
-     "diff": 30.26
+     "diff": 30.28
     },
     {
      "frame": 1156,
      "shot": "S14-dive",
-     "diff": 29.54
+     "diff": 29.55
     },
     {
      "frame": 1157,
@@ -443,15 +443,15 @@
     {
      "frame": 1153,
      "shot": "S14-dive",
-     "diff": 27.35
+     "diff": 27.38
     },
     {
      "frame": 1158,
      "shot": "S14-dive",
-     "diff": 27.27
+     "diff": 27.28
     }
    ],
-   "median_non_cut_diff": 1.968
+   "median_non_cut_diff": 1.933
   },
   "ring_in_frame": {
    "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
@@ -469,7 +469,7 @@
    ]
   },
   "max_frame_diff_S15_S16_excluding_cuts": {
-   "value": 16.93,
+   "value": 16.95,
    "frame": 1184,
    "limit": 20
   },
@@ -495,8 +495,8 @@
    "text_found_in_overlay_js": true
   },
   "luma_step_inside_S14_S15": {
-   "max_abs_step_mean_luma_of_255": 5.76,
-   "step_at_S14_S15_cut_1169_to_1170": -1.78,
+   "max_abs_step_mean_luma_of_255": 5.73,
+   "step_at_S14_S15_cut_1169_to_1170": -1.77,
    "limit": 12
   }
  },
@@ -580,7 +580,7 @@
    "soundfile": "0.14.0",
    "numpy": "2.5.5"
   },
-  "git_head_at_measure": "a3504485d7dd0b494ee4e33193ecd176005d5139",
+  "git_head_at_measure": "385b311d3ce573e44d6eee48a2e378c644611e4f",
   "libass_in_ffmpeg": "subtitles filter present"
  },
  "commands": [

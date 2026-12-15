@@ -39,10 +39,15 @@ const base = { shutter: 1, exposure: 1, mode: 0, disk: 1, star: null, flash: 0, 
 const TAG_ILL = 'ILLUSTRATION', TAG_COMP = 'COMPUTED LIGHT PATHS';
 
 // Probe that falls radially along `dir`, freezing (as seen from far away) at the horizon.
-function freezingProbe(dir, tl) {
+// Key light for the probe body: S12/S13 are lit by the disk (point on its bright, approaching side, left of the view); S11 has no disk, so an illustrative distant star lights it.
+const diskLight = (camPos, probePos) => { const f = norm(sub([0, 0, 0], camPos)); const right = norm([f[2], 0, -f[0]]).map((x) => -x); const pd = right.map((x) => -x * 4.5); return norm(sub(pd, probePos)); };
+const S11_LIGHT = norm([-0.55, 0.5, 0.67]);
+function freezingProbe(dir, tl, camPos) {
   const rp = 1 + 11 * Math.exp(-tl / 0.75);   // retimed (was 1.8 s): reaches ~1.07 rs by the end of S13 so the redshift and dimming are visible inside the shot
   const g = Math.sqrt(Math.max(0, 1 - 1 / rp));
-  return { probe: { pos: dir.map((x) => x * rp), intensity: 60 * Math.pow(g, 4), temp: 8000 * g * g + 1800, stretch: 1 }, g, rp };
+  const pos = dir.map((x) => x * rp);
+  // D2 reddening curve unchanged (temp); the glow keeps the g^4 dimming; the shaded body dims as g (reflected disk light, not a bolometric emitter) so its terminator stays readable near the horizon
+  return { probe: { pos, intensity: 60 * Math.pow(g, 4), temp: 8000 * g * g + 1800, stretch: 1, size: 1.7, body: 0.9 * g, glow: 0.035, light: diskLight(camPos, pos), lightCol: [1.0, 0.66, 0.36] }, g, rp };
 }
 const FN = {};
 // ---- Beat 1: hook ----
@@ -54,10 +59,10 @@ FN['S02-star'] = (u, s) => ({ mode: 1, pos: sph(lerp(3.7, 3.0, u), 12, lerp(0, 0
   overlay: { tag: TAG_ILL, chapter: { n: '01', text: 'Origin', a: vis(s.tl, 0.15, s.dur - 0.1) },
              card: { text: 'A red supergiant', a: vis(s.tl, 0.9, s.dur - 0.1) } } });
 FN['S03-collapse'] = (u, s) => ({ mode: 1, pos: sph(lerp(3.1, 4.4, ease(u)), 12, 0.35), target: [0.25 * (1 - u), 0, 0], shake: 0.004 * u,
-  star: { R: lerp(1, 0.02, Math.pow(u, 2.2)), T: lerp(3000, 30000, Math.pow(u, 1.5)), I: lerp(1.25, 6, u * u) },
+  star: { R: lerp(1, 0.02, Math.pow(u, 2.2)), T: lerp(3000, 30000, Math.pow(u, 1.5)), I: lerp(1.25, 3.0, u * u) },
   overlay: { tag: TAG_ILL, card: { text: 'The fuel runs out and the core collapses', a: vis(s.tl, 0.1, s.dur - 0.1) } } });
 FN['S04-supernova'] = (u, s) => ({ mode: 1, pos: sph(lerp(4.6, 5.6, u), 12, 0.4), target: [0, 0, 0], shake: 0.01 * (1 - u),
-  star: { R: 0.02, T: 30000, I: 5 }, flash: Math.exp(-u * 2.2) * 1.4, shell: lerp(0.15, 3.2, Math.pow(u, 0.6)),
+  bloom: 0.06, star: { R: 0.02, T: 30000, I: 5 }, flash: Math.exp(-u * 2.2) * 1.4, shell: lerp(0.15, 3.2, Math.pow(u, 0.6)),
   overlay: { tag: TAG_ILL, card: s.tl < 1.15 ? { text: 'Supernova', a: vis(s.tl, 0.1, 1.15), big: true } : { text: 'Some massive stars leave a black hole behind', a: vis(s.tl, 1.3, null) } } });
 // ---- Beat 3: where and how big ----
 FN['S05-galaxy'] = (u, s) => { const h = lerp(44, 14, ease(u));
@@ -93,7 +98,7 @@ FN['S11-small-bh'] = (u, s) => { const pos = sph(S11_DIST, 10, 0.8);   // L2-D7a
   const rp = lerp(7.5, 1.25, Math.pow(u, 1.7));
   const stretch = Math.min(1 + 160 / Math.pow(rp, 3), 40);
   return { disk: 0, pos, target: dir.map((x) => x * 1.6),
-    probe: { pos: dir.map((x) => x * rp), intensity: 30, temp: 6500, stretch, size: S11_PROBE },
+    probe: { pos: dir.map((x) => x * rp), intensity: 30, temp: 6500, stretch, size: S11_PROBE, body: 0.45, glow: 0.0, light: S11_LIGHT, lightCol: [0.92, 0.96, 1.0] },
     overlay: { tag: 'ILLUSTRATIVE · TIDES SCALE AS 1/r³', chapter: { n: '04', text: 'Size decides your fate', a: vis(s.tl, 0.1, 1.5) },
       marks: [{ p: dir.map((x) => x * rp), text: u > 0.55 ? 'Spaghettification' : 'You (a probe)', a: vis(s.tl, 0.5, null), dx: 1, small: true }] } }; };
 FN['S12-giant-bh'] = (u, s) => { const dirP = norm([0.9, 0.12, 0.42]);
@@ -101,7 +106,7 @@ FN['S12-giant-bh'] = (u, s) => { const dirP = norm([0.9, 0.12, 0.42]);
   const rp = lerp(3.4, 1.2, ease(u));
   // L2-D7b: the camera no longer follows the probe (the target drift used to cancel its screen motion): it now visibly travels across the shadow rim
   return { pos, target: dirP.map((x) => x * 1.8),
-    probe: { pos: dirP.map((x) => x * rp), intensity: 40, temp: 6500, stretch: 1.0 },
+    probe: { pos: dirP.map((x) => x * rp), intensity: 40, temp: 6500, stretch: 1.0, size: 1.0, body: 2.2, glow: 0.05, light: diskLight(pos, dirP.map((x) => x * rp)), lightCol: [1.0, 0.66, 0.36] },
     overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON',
       marks: [{ p: dirP.map((x) => x * rp), text: 'You (a probe)', a: vis(s.tl, 0.8, null), dx: 1, small: true }] } }; };
 // ---- Beat 6: two points of view ----
@@ -109,8 +114,8 @@ FN['S13-watcher'] = (u, s) => { const tl = s.tl;
   const az = 5.2 + 0.05 * u; const pos = sph(40, 9, az);
   const right = [Math.cos(az), 0, -Math.sin(az)];
   const dir = norm([right[0] * 0.9, 0.42, right[2] * 0.9]);
-  const fp = freezingProbe(dir, tl);
-  let seen = 0; for (let k = 0; k < 200; k++) seen += freezingProbe(dir, tl * (k + 0.5) / 200).g * tl / 200;
+  const fp = freezingProbe(dir, tl, pos);
+  let seen = 0; for (let k = 0; k < 200; k++) seen += freezingProbe(dir, tl * (k + 0.5) / 200, pos).g * tl / 200;
   return { pos, target: dir.map((x) => x * lerp(4, 1.3, ease(u))), probe: fp.probe,
     overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON', chapter: { n: '05', text: 'Two points of view', a: vis(tl, 0.1, 1.6) },
       card: { text: 'As you near the horizon', a: vis(tl, 0.9, null) },

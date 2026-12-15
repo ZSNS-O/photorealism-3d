@@ -1,0 +1,141 @@
+{
+ "note": "halo sweep of the frames where the star is small (f174-190) at higher resolution so each 1-degree bin holds enough pixels: f174/f180/f186 at 3840x2160, f190 at 7680x4320; same measure_p1.py, P1_SWEEP env var; --nogfx --nosky renders",
+ "halo_sweep": {
+  "f174": {
+   "old": {
+    "centre": [
+     1864.7,
+     1073.6
+    ],
+    "R_px": 383.5,
+    "ring_radius_px": 441.0,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0239,
+    "at_deg": 181,
+    "p95_step_rel": 0.0069,
+    "max_adjacent_step_rel_centre_corrected": 0.0238,
+    "at_deg_centre_corrected": 181,
+    "first_harmonic_amplitude_rel": 0.0215,
+    "mean_luma": 204.32
+   },
+   "new": {
+    "centre": [
+     1864.7,
+     1073.6
+    ],
+    "R_px": 383.5,
+    "ring_radius_px": 441.0,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0105,
+    "at_deg": 170,
+    "p95_step_rel": 0.006,
+    "max_adjacent_step_rel_centre_corrected": 0.0102,
+    "at_deg_centre_corrected": 170,
+    "first_harmonic_amplitude_rel": 0.0605,
+    "mean_luma": 85.12
+   }
+  },
+  "f180": {
+   "old": {
+    "centre": [
+     1889.9,
+     1075.6
+    ],
+    "R_px": 266.4,
+    "ring_radius_px": 306.4,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.022,
+    "at_deg": 181,
+    "p95_step_rel": 0.0054,
+    "max_adjacent_step_rel_centre_corrected": 0.0219,
+    "at_deg_centre_corrected": 181,
+    "first_harmonic_amplitude_rel": 0.0142,
+    "mean_luma": 214.77
+   },
+   "new": {
+    "centre": [
+     1889.9,
+     1075.6
+    ],
+    "R_px": 266.4,
+    "ring_radius_px": 306.4,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0101,
+    "at_deg": 173,
+    "p95_step_rel": 0.0059,
+    "max_adjacent_step_rel_centre_corrected": 0.0097,
+    "at_deg_centre_corrected": 173,
+    "first_harmonic_amplitude_rel": 0.0615,
+    "mean_luma": 92.3
+   }
+  },
+  "f186": {
+   "old": {
+    "centre": [
+     1908.8,
+     1079.5
+    ],
+    "R_px": 143.9,
+    "ring_radius_px": 165.5,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.017,
+    "at_deg": 180,
+    "p95_step_rel": 0.0036,
+    "max_adjacent_step_rel_centre_corrected": 0.0169,
+    "at_deg_centre_corrected": 180,
+    "first_harmonic_amplitude_rel": 0.0096,
+    "mean_luma": 223.42
+   },
+   "new": {
+    "centre": [
+     1908.8,
+     1079.5
+    ],
+    "R_px": 143.9,
+    "ring_radius_px": 165.5,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0086,
+    "at_deg": 170,
+    "p95_step_rel": 0.0051,
+    "max_adjacent_step_rel_centre_corrected": 0.0083,
+    "at_deg_centre_corrected": 170,
+    "first_harmonic_amplitude_rel": 0.0593,
+    "mean_luma": 103.84
+   }
+  },
+  "f190": {
+   "old": {
+    "centre": [
+     3814.9,
+     2155.9
+    ],
+    "R_px": 113.5,
+    "ring_radius_px": 130.5,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0135,
+    "at_deg": 179,
+    "p95_step_rel": 0.0034,
+    "max_adjacent_step_rel_centre_corrected": 0.0135,
+    "at_deg_centre_corrected": 179,
+    "first_harmonic_amplitude_rel": 0.0082,
+    "mean_luma": 227.39
+   },
+   "new": {
+    "centre": [
+     3814.9,
+     2155.9
+    ],
+    "R_px": 113.5,
+    "ring_radius_px": 130.5,
+    "bins_usable": 360,
+    "max_adjacent_step_rel": 0.0091,
+    "at_deg": 173,
+    "p95_step_rel": 0.0051,
+    "max_adjacent_step_rel_centre_corrected": 0.0088,
+    "at_deg_centre_corrected": 173,
+    "first_harmonic_amplitude_rel": 0.0503,
+    "mean_luma": 111.32
+   }
+  }
+ }
+}

@@ -1,5 +1,6 @@
 {
  "frames": [
+  100,
   980,
   1128,
   1200
@@ -8,11 +9,20 @@
  "height": 1080,
  "runs": [
   {
+   "frame": 100,
+   "sha256": {
+    "run1": "a14811c7fb55e567aaf435e412e59788ad6bba6e404c3e848561fe2785fd0244",
+    "run2": "a14811c7fb55e567aaf435e412e59788ad6bba6e404c3e848561fe2785fd0244",
+    "run3-different-order": "a14811c7fb55e567aaf435e412e59788ad6bba6e404c3e848561fe2785fd0244"
+   },
+   "byte_identical": true
+  },
+  {
    "frame": 980,
    "sha256": {
-    "run1": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a",
-    "run2": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a",
-    "run3-different-order": "a8363fcd83b331ebd99279f85e631bde20a01bed7b9c0790d4fecc63edc6b40a"
+    "run1": "e32e43ef9f00d3c8f61ef33fbd37e206342f6a9bd310001cf31725e4a6504636",
+    "run2": "e32e43ef9f00d3c8f61ef33fbd37e206342f6a9bd310001cf31725e4a6504636",
+    "run3-different-order": "e32e43ef9f00d3c8f61ef33fbd37e206342f6a9bd310001cf31725e4a6504636"
    },
    "byte_identical": true
   },
@@ -37,9 +47,9 @@
  ],
  "all_identical": true,
  "commands": [
-  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run1 --width 1920 --height 1080 --fps 24 --frames 980,1128,1200",
-  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run2 --width 1920 --height 1080 --fps 24 --frames 980,1128,1200",
-  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run3-different-order --width 1920 --height 1080 --fps 24 --frames 1200,5,1128,980"
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run1 --width 1920 --height 1080 --fps 24 --frames 100,980,1128,1200",
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run2 --width 1920 --height 1080 --fps 24 --frames 100,980,1128,1200",
+  "node /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/render.cjs --out /home/user/photorealism-3d/.claude/worktrees/agent-ac070f22cf8ebce16/productions/bh-doc/preview-frames/determinism/run3-different-order --width 1920 --height 1080 --fps 24 --frames 1200,5,1128,980,100"
  ],
  "note": "each run is a fresh chromium process (ANGLE/SwiftShader); run3 renders the frames in a different order and after other frames"
 }

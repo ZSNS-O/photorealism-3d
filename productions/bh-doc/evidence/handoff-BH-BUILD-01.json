@@ -2,8 +2,8 @@
  "task": "BH-BUILD-01",
  "production": "productions/bh-doc",
  "worker": "w-c-sonnet-01 (construction)",
- "base_commit": "a350448 (ff-merge of claude/wizardly-brahmagupta-74dqw0)",
- "status": "ready for independent L2 review; not self-approved",
+ "base_commit": "385b311 (round 2 starts here; round 1 was 258d9f0)",
+ "status": "correction round 2 of max 3 done; ready for independent L2 review; not self-approved",
  "locked_inputs_unchanged": {
   "edit/shot-ledger.json sha256": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
   "expected_lock": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
@@ -20,418 +20,178 @@
  "outputs": [
   {
    "path": "assets.json",
-   "sha256": "4294b8f3e553491a705178b9c957b6a5641d78917e308403f674aeb41bd2e3ee",
-   "bytes": 12150
-  },
-  {
-   "path": "evidence/closeup-disk-f0790.png",
-   "sha256": "5730739f1d717f60b14aabceda75a10ce92b338725c23d27be5b0479a47392ee",
-   "bytes": 603376
+   "sha256": "6c0c30ece0199b77bf03f07aadb03ed8dc74f79057d2522059230f4125b01d42",
+   "bytes": 12147
   },
   {
    "path": "evidence/closeup-disk-f0990.png",
-   "sha256": "8dff3a25881e47fbf53df812f95639bc907b7b215e301a08a5a1b547317a6c8c",
-   "bytes": 418131
-  },
-  {
-   "path": "evidence/closeup-galaxy-f0300.png",
-   "sha256": "7aa5f6dee02b37b76c89aaa2326d75b95ce93b70d203446d8ab8d987334234bb",
-   "bytes": 827973
+   "sha256": "fa940973e7ae3024da87c7cdcc309a48e2116804ec150011641023694c7aef11",
+   "bytes": 306873
   },
   {
    "path": "evidence/closeup-star-f0100.png",
-   "sha256": "8b1264bd788aecb74047935a818dbaea86b79cdf98738e1dd39a2fa89aca91f1",
-   "bytes": 510479
+   "sha256": "c38c9d2907f10ea5bc93a59bca4178b85e97465c195270c7c61530573f2e8006",
+   "bytes": 500942
+  },
+  {
+   "path": "evidence/closeup-supernova-f0228.png",
+   "sha256": "81a2c17648151ea617d112b76364960908cbb9694960f08b027241f96abee2b2",
+   "bytes": 673317
   },
   {
    "path": "evidence/determinism.json",
-   "sha256": "9dda9328771ed3325f877ce463ca784baa7d8a4f92e250bc3c2e798c995f6905",
-   "bytes": 2155
+   "sha256": "d915cd6051baea33bb7b37ede4a47417c3d613100d8cb9a9586d87685116ef0e",
+   "bytes": 2502
   },
   {
-   "path": "evidence/fix-measurements.json",
-   "sha256": "ae204ea95b57c48ce00dca2f01b9b970d74dead8fc21888896d0930d8f321675",
-   "bytes": 13824
-  },
-  {
-   "path": "evidence/hud-before-f1120-after-f1128.png",
-   "sha256": "033ee9bed67264c2720f3358d2eab021903fe723cfa99cb65f36bfd4cf14f763",
-   "bytes": 659414
+   "path": "evidence/hue_util.py",
+   "sha256": "3b730402fa0ac9e69c9e77d82f1ee526016e0df22e4c053e0484ac957a2ccbda",
+   "bytes": 688
   },
   {
    "path": "evidence/make_preview.py",
-   "sha256": "99e1d603fcfdb8e08a0c5bef2a2cfa5427a3351ebed38b06335aa560bfea2fb7",
-   "bytes": 5207
+   "sha256": "a2e18f382ca910a3251a0dd7d1e38d112bf698fa870046db64e4f175f15e1690",
+   "bytes": 5578
   },
   {
    "path": "evidence/make_refcompare.py",
-   "sha256": "75a5dd316f19f08f91db4b994773645bb8fa7020d5e7c0ea4acccb4667059b31",
-   "bytes": 2797
-  },
-  {
-   "path": "evidence/make_scene_before.py",
-   "sha256": "ee0c682630b0149be5a8400b2b9ddf53457d41d7f48f651973286f8715554851",
-   "bytes": 2372
+   "sha256": "b375b2d665abef31d79e541e48770b1701de8728bc409b8b426c93d805fc95f1",
+   "bytes": 2837
   },
   {
    "path": "evidence/measure-animatic-1080p-tail.json",
-   "sha256": "eb515171a6ad8cbf5a6e97ac5450985e180b57e7fcdd80386bfb2efeb805b512",
-   "bytes": 14502
+   "sha256": "32f59096d4235aca33add24a0acf9e985e50e4ff0c51a09c806bc8d763182b59",
+   "bytes": 14498
   },
   {
    "path": "evidence/measure-animatic-480p.json",
-   "sha256": "f79307bdb859b44785fd46198ea93e73dd4d7012896f7c287d8c69ff1657716e",
-   "bytes": 14500
+   "sha256": "d72bdffc43b819abde1f48a561d43a5773429df84fd342cf7b4dbe06abef9950",
+   "bytes": 14498
   },
   {
-   "path": "evidence/measure_fixes.py",
-   "sha256": "f505d78ecaab9f517940e4a3870b6b6cdda335440c03b9c632d731e0d68a5266",
-   "bytes": 16886
+   "path": "evidence/measure_p1.py",
+   "sha256": "8124f6f518f08386d79b10aff25fe4411e5ceaffbff0a9a65c1eb2298ded2ce7",
+   "bytes": 7837
   },
   {
-   "path": "evidence/measure_panel.py",
-   "sha256": "f8ba8b75b83b18c8e496c9e09ec450b07a90a3ba7cb3e713f5956331a143edf1",
-   "bytes": 2186
+   "path": "evidence/measure_probe.py",
+   "sha256": "9fe6f943fb33fdd019dc95cc297c90e209805428034072f5eee06ff88a6bc475",
+   "bytes": 5984
   },
   {
-   "path": "evidence/measure_starfield.py",
-   "sha256": "17a5bc53e5ab3248c54cb00cfed9deacb41692bb7dd0918107df84d10f984e2a",
-   "bytes": 2408
+   "path": "evidence/p1-halo-hires.json",
+   "sha256": "4f58f236722eb1c3d7be6c6afdc140bf35c613a89c612889fccfb11a630576a7",
+   "bytes": 3365
   },
   {
-   "path": "evidence/n2-n3-ring-before-after-480p.png",
-   "sha256": "33505d9913253f1061756eec01995ac70d5352585bd4883c7bdd6e5b74b42c46",
-   "bytes": 2043520
+   "path": "evidence/p1-measurements.json",
+   "sha256": "1ca31fa5849b7ed1754843559e7258f082f8b61e134fc8c8ae0ecfb567dc898e",
+   "bytes": 19433
   },
   {
-   "path": "evidence/panel-legibility.json",
-   "sha256": "2a84bdedba8acd5f16af66de4bfe35247765c7ed3e97b8fdca40f686ce0b01b0",
-   "bytes": 1296
+   "path": "evidence/p2-measurements.json",
+   "sha256": "8e9aa7d91cd5e37a5acd0ccd1523651ca45d2880a2b024d5207993bda72478ef",
+   "bytes": 3897
   },
   {
-   "path": "evidence/refcompare-blackhole-anatomy.png",
-   "sha256": "e5c4c9b3e469076979a6037396d01c7ff76ee08341097709e81c532b315c1807",
-   "bytes": 851854
+   "path": "evidence/probe-before-after-1to1.png",
+   "sha256": "c839ed344e30156fde92af74f2d278af7c176407a5a750c23864e800f9180063",
+   "bytes": 628857
   },
   {
-   "path": "evidence/refcompare-disk-closeup.png",
-   "sha256": "681dea6a54408114a056c3ef863d545891ff697200c265eac74df16ee2281612",
-   "bytes": 835174
+   "path": "evidence/probe-f0930-1to1.png",
+   "sha256": "247c6bb7f74ed68a4b45e4bdeeaa83ad84d32d6b0e55a5c1e0bc554eb7569fa9",
+   "bytes": 85726
   },
   {
-   "path": "evidence/refcompare-galaxy.png",
-   "sha256": "504debd3cd80292bd6b9643fe83598a22bf4a36e871f0d9755e4d12f46ef0b85",
-   "bytes": 1175097
+   "path": "evidence/probe-f1000-1to1.png",
+   "sha256": "4648254f1c7a6c4366b06afbdc2ff4238912db2e5d5c49ebadce1fe8f1083908",
+   "bytes": 45612
+  },
+  {
+   "path": "evidence/probe-f1090-1to1.png",
+   "sha256": "88eae1ba171dd448aae64ace88b0c3772f4df32d94df144e0b4da01b13e661b0",
+   "bytes": 129660
   },
   {
    "path": "evidence/refcompare-index.json",
-   "sha256": "ec08eb0af4dec754e3abf140388e6cc8156fa6c45174280d6f677c4c1fe65ef5",
-   "bytes": 2695
-  },
-  {
-   "path": "evidence/refcompare-plunge.png",
-   "sha256": "7918f1f5728ef15b20926287db42105e7d13d589f5e72b4e3c29b768ddc9c7c6",
-   "bytes": 1175960
+   "sha256": "2a39988befe3dd71b1eceeadd17daec7d7b87b1c3a846f915df778ed8a8ef7ba",
+   "bytes": 2735
   },
   {
    "path": "evidence/refcompare-probe.png",
-   "sha256": "909c5b283ee452a484f13f94eebf5971a3c78e62a0f0e1b908b2fa5a9b770d89",
-   "bytes": 693400
+   "sha256": "08bd5ec40ba7a0d3044a02662dcf12a3a91ef6cb68a4e62b488cf817cc669a84",
+   "bytes": 667720
   },
   {
    "path": "evidence/refcompare-red-supergiant.png",
-   "sha256": "ac384ba67985749b9ef36cd9f1480b0bc95516344fd4291676a0ae932fba9c0f",
-   "bytes": 541524
-  },
-  {
-   "path": "evidence/refcompare-sgra-ring.png",
-   "sha256": "b0ee14369062e69a8e6a8b2edddda7acedc7a95e1b790f8ef537edb0cd5e6c2a",
-   "bytes": 709001
+   "sha256": "45f84aef94e636835f0360038e453bc9258b9544020894f53569f2a87bb80001",
+   "bytes": 544376
   },
   {
    "path": "evidence/refcompare-supernova.png",
-   "sha256": "75d6982898c4e86b25b313b99aa4fb9984b0564082b41d340ba2a998e39882f1",
-   "bytes": 952330
+   "sha256": "9e8bad4d351da0b32340e785b252bf2011f48340c826e8ac7237dff94c60de90",
+   "bytes": 1253865
   },
   {
    "path": "evidence/render-manifests-summary.json",
-   "sha256": "d8214f6a2ce5bc8299887cdd2e163717af98e18d448afa1f46bdce32c2094ced",
-   "bytes": 1781
-  },
-  {
-   "path": "evidence/run_measure_animatic.py",
-   "sha256": "b2631ca9c338a0c3178215b993fcb785602e86b7af0bfbe9260818061f34ffe6",
-   "bytes": 1309
-  },
-  {
-   "path": "evidence/starfield-statistics.json",
-   "sha256": "3d342697814aa25963f36392b064e9f70c8c57ae543ff0749e5b0994f30702e1",
-   "bytes": 1288
-  },
-  {
-   "path": "evidence/summarize_manifests.py",
-   "sha256": "032420222f3840a660730ea941d9bbe79709d39e83317fe38e2547b7c1332f0b",
-   "bytes": 1417
-  },
-  {
-   "path": "evidence/supernova-title-before-top-after-bottom-f200.png",
-   "sha256": "5230b99fda3294315afd58ad5058fce574b8e131cee1e03800b49dfa1ade70c8",
-   "bytes": 1151437
+   "sha256": "54dfc1ade87cd393db784c03d667de2980547c3d399cb5a7fb1939b2103c931a",
+   "bytes": 3918
   },
   {
    "path": "render.cjs",
-   "sha256": "8b32114a798a0e8b3cee6b50814840da0edbc416001ee0169dae6be13e4411af",
-   "bytes": 4260
-  },
-  {
-   "path": "render.sh",
-   "sha256": "b610e96350d03eef7e67618f051f28a04df11fe3c45d7618a058d0967a2bc370",
-   "bytes": 1636
+   "sha256": "73cdf630d8e963be40755978073cccb7c1beff0eea17592edadf7c1c29d23f9e",
+   "bytes": 4357
   },
   {
    "path": "review/preview-motion.mp4",
-   "sha256": "6cc6e4d4eff2eae41c077e163b645bb4cbc7e227c99e45b58bc6a9d5fc9c4d80",
-   "bytes": 9557577
-  },
-  {
-   "path": "review/stills/ch00-hook-f0008.png",
-   "sha256": "0b877814c0596896a1a5568c6e4252cac668e33d135b132b6ee3f9a3974894a4",
-   "bytes": 2428457
-  },
-  {
-   "path": "review/stills/ch00-hook-f0030.png",
-   "sha256": "0856efec4999bd39d04e2cb1fa212c214682c26df9031a1b1e5b2aa98a47a5d4",
-   "bytes": 2633677
-  },
-  {
-   "path": "review/stills/ch00-hook-f0048.png",
-   "sha256": "8e7fe6788d90d426828a006d4872e42d290caf0bb0bb0783b6f808c2cf836b51",
-   "bytes": 2639141
-  },
-  {
-   "path": "review/stills/ch00-hook-f0060.png",
-   "sha256": "89df90d0c5e440855f6285bc25eb05475f8ff45eb1519a472b96ac6130bda5ea",
-   "bytes": 2641267
-  },
-  {
-   "path": "review/stills/ch00-hook-f0070.png",
-   "sha256": "de0e145da73f40d0e09b275bf63d668b5258b651aec6064c80802ba32bef70a9",
-   "bytes": 2644574
-  },
-  {
-   "path": "review/stills/ch00-hook-f0077.png",
-   "sha256": "4c645909cc20d9e015bad562f703cafe87aa18e7ac4e1fb1636ebd0121163781",
-   "bytes": 2649928
+   "sha256": "09a67f242ecef0bd1c78ceca97f6f7cfc0733f68878cbfdf70ef9657f739d75b",
+   "bytes": 9550307
   },
   {
    "path": "review/stills/ch01-origin-f0084.png",
-   "sha256": "0c92a009e10c7ff9b28f9b88d98d679a3cbde9aec4cfc4e48a3e550cdb8ae0ad",
-   "bytes": 2599960
-  },
-  {
-   "path": "review/stills/ch01-origin-f0118.png",
-   "sha256": "41a55db87d3ecf2548ad3f9e7813565b51c7e2f9fec74ac7b1ab0a60af9bb374",
-   "bytes": 2604085
+   "sha256": "a2584200d03178e19bdad9555256dd04f0e4426dfeef3ca3c4337f7298b26f2d",
+   "bytes": 2617101
   },
   {
    "path": "review/stills/ch01-origin-f0150.png",
-   "sha256": "1f3f432ce48f8c24db0286ee2813bb0ede3648a8e11056330142e09cc017f76e",
-   "bytes": 2579669
-  },
-  {
-   "path": "review/stills/ch01-origin-f0184.png",
-   "sha256": "b506f816c67518ebbbc86ba4ae835bfec40c988de34b6c9b5c825e6784e7d953",
-   "bytes": 2389138
+   "sha256": "c579315554a6630636c9a68e693ffe39b405827a015880b9a68f356078610946",
+   "bytes": 2624096
   },
   {
    "path": "review/stills/ch01-origin-f0204.png",
-   "sha256": "c42c473b99a110edf3a6d1a1dc6ef4aac3bce418c6fedfce77d60903388c4239",
-   "bytes": 2427163
-  },
-  {
-   "path": "review/stills/ch01-origin-f0230.png",
-   "sha256": "dd5f20be99163247cf3a5c9782ad935db9b16f014e37c94e416be5bdbeb46c11",
-   "bytes": 2523860
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0260.png",
-   "sha256": "d7038120bf32c6cdfcebbcf2d2aafc69cf9b05f7891dadcb8689ba47ef819a94",
-   "bytes": 3309441
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0330.png",
-   "sha256": "6279cdac2f1dacc705025f6b38a58f54ac9346f9da9eb1259359c3c2322dbbd6",
-   "bytes": 3603822
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0400.png",
-   "sha256": "29dee8a881db40bf4ea3d36b2b780808171942239a16ad150643b6e6219eb42b",
-   "bytes": 2771762
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0460.png",
-   "sha256": "a4b49624e14e567c57604f17e5686377f827aef256ad3e7bc973278935d40c18",
-   "bytes": 3019486
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0500.png",
-   "sha256": "9eac5d2cffb1cc8636b33edf9d06a33181cf9d78c04f7dd9bffe4870359ea6d8",
-   "bytes": 1656370
-  },
-  {
-   "path": "review/stills/ch02-where-how-big-f0548.png",
-   "sha256": "ac67a0f32cc0a7c67e9f063f604168987020bbce026a9a84d52645fb47743415",
-   "bytes": 1597837
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0580.png",
-   "sha256": "e9515d3ff170c8cd84b2d6262972b913ea25fa916971079fb73290d71cf7cc45",
-   "bytes": 2960367
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0640.png",
-   "sha256": "7b40f316521e29dbc283aeb6c0fefbd8945150fce16ded02e85d3a2766392a8f",
-   "bytes": 3010889
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0700.png",
-   "sha256": "3bc3d197f787967297c8a2680704b932bdb720679b82c0fd28195bdda919cbdf",
-   "bytes": 2815353
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0735.png",
-   "sha256": "6fe8cb5651220fa39c5bc4a28a38a909d052b5b0f088fe8384f7e99d0abacbca",
-   "bytes": 2744236
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0770.png",
-   "sha256": "33559e443366ca34c56b6edfc1cc0d583cf85ca1cd1481dd7ef3abae057b49c4",
-   "bytes": 3020947
-  },
-  {
-   "path": "review/stills/ch03-anatomy-f0815.png",
-   "sha256": "5d8e364533f04e16fe87193f38a2f2478e22271d0e7351e8b3f8233c2a1efa85",
-   "bytes": 2843077
-  },
-  {
-   "path": "review/stills/ch04-size-fate-f0840.png",
-   "sha256": "4ddd95b44e8f90c8c80b4eee7fe26352c1463ddcb353cfce0759ef7b4c705b8d",
-   "bytes": 2572023
+   "sha256": "c34cc81ca64cfcf0ccb1b9a14d8f7f37c6226370d118fde4e2f87d03287ce44f",
+   "bytes": 2724972
   },
   {
    "path": "review/stills/ch04-size-fate-f0880.png",
-   "sha256": "f98aad1c156c34b2d19b6a08e75a45cd166a254ea2c63ce4bb900491afce4893",
-   "bytes": 2574523
-  },
-  {
-   "path": "review/stills/ch04-size-fate-f0930.png",
-   "sha256": "e26493360a02deee27e53aa9b5dec32c4faa4ad78eb7466ba9ba1719ddc05c92",
-   "bytes": 2591947
-  },
-  {
-   "path": "review/stills/ch04-size-fate-f0960.png",
-   "sha256": "5d3f78d4da261301aac22c0b26c861d1ef609409ec2e03e13cec477cb4f0ca6b",
-   "bytes": 3040492
+   "sha256": "e34ee3c4e048f3d70a48a238b00fac79bf4920e7a2fa5d7c64edc59e0860f682",
+   "bytes": 2543082
   },
   {
    "path": "review/stills/ch04-size-fate-f0985.png",
-   "sha256": "86e7705ee35bb050e06fbdc50875d039cd334173280252c472463ad02a0ed76a",
-   "bytes": 2947234
-  },
-  {
-   "path": "review/stills/ch04-size-fate-f1008.png",
-   "sha256": "7ff988c80e711b6c4b56e450e1b1ccee1b45b457232d1a3563e7653cd822179d",
-   "bytes": 2996832
-  },
-  {
-   "path": "review/stills/ch05-two-views-f1020.png",
-   "sha256": "a460042a27e7e0e24e93dd16697035c3b5cae890340742f1c7e992082e82c856",
-   "bytes": 2822245
-  },
-  {
-   "path": "review/stills/ch05-two-views-f1040.png",
-   "sha256": "b4d3a5d9bfc0db65ebc2401bbd97a1b7a6a90d2b0008aad1b198d4812b859e82",
-   "bytes": 2897589
-  },
-  {
-   "path": "review/stills/ch05-two-views-f1060.png",
-   "sha256": "b7071a5f15c8cd16cbe49ce37e154a05c0f5f7664afbe20c5fe4dc0cb7d285e5",
-   "bytes": 3037062
-  },
-  {
-   "path": "review/stills/ch05-two-views-f1076.png",
-   "sha256": "06bbf01e1afd3b3755f0f82ae0eedbde19720b3aca9efc927c00aae9771ab0f2",
-   "bytes": 3190300
+   "sha256": "19941409dd0815ad43f3190487e883b4caa3e4272b3396ccbba9e7d3cec15de1",
+   "bytes": 2866313
   },
   {
    "path": "review/stills/ch05-two-views-f1090.png",
-   "sha256": "1e29821801e259d0f9832f5f10d3174ff929bcdc87d2106feca9a6bcde4cadd1",
-   "bytes": 3303567
-  },
-  {
-   "path": "review/stills/ch05-two-views-f1100.png",
-   "sha256": "2f386b59b2320eaf77ae313fde5f44db7b8ce5b35617064e1e987167c0e701cf",
-   "bytes": 3352107
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1112.png",
-   "sha256": "d52a4bd28f66ba951a92bc7b707521bd3b84b9bd14dd93d87273f1604d6b1f7e",
-   "bytes": 3074113
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1140.png",
-   "sha256": "148fbfe9af8e33165c7d993650e2b767b27191d91784609d167ee08f6f039a47",
-   "bytes": 2575490
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1152.png",
-   "sha256": "6c46d1dbfdc81960f9de932fc9cb6a4f78f47878702b97f8be7c65943f42d69f",
-   "bytes": 2915559
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1190.png",
-   "sha256": "b0b6aa8280ca88e19cf8de8b644e77ead58c694118db611964bd41f329e2eccd",
-   "bytes": 2100721
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1260.png",
-   "sha256": "11f1b08b56e8468d64f203b846d6b473a3e128d7bf17d36bebd43b16a1057df8",
-   "bytes": 1440205
-  },
-  {
-   "path": "review/stills/ch06-the-fall-f1380.png",
-   "sha256": "27384b93c3404045a518b357d8bcc498ebe6403d00707bb2aa9b27511e361b9c",
-   "bytes": 1107033
-  },
-  {
-   "path": "scene/camera.js",
-   "sha256": "c4233a27dbb9a11f9cac42100790f7bb9e3f61c1b3b0b9231cff91c5d038faea",
-   "bytes": 5353
+   "sha256": "216ce2379d850e1d13954b5f55201006ec7f71e167e8ea05c256b3f84c3b8902",
+   "bytes": 3305299
   },
   {
    "path": "scene/doc.js",
-   "sha256": "79bbbd3be7a4bed0bd3e4c9ee569a511491ad88a28a11b2544e04c095d6c60dc",
-   "bytes": 13816
-  },
-  {
-   "path": "scene/measure.js",
-   "sha256": "0df69c3e0c53ea8aba697fc86d51573a7b00925f90bc1c67acc1d5c8f3de2d7e",
-   "bytes": 1887
-  },
-  {
-   "path": "scene/overlay.js",
-   "sha256": "66cfb6753f60dd4ef52756b52e2565143ffd414c07bdef58ab47457b4afe3994",
-   "bytes": 12183
+   "sha256": "fdb6e780a7c91496cc858ba98102625cba862d4ce4ee24b1b2d682c273f8505c",
+   "bytes": 14775
   },
   {
    "path": "scene/scene.js",
-   "sha256": "1eb3e25f175e8d3c8c9ff4e48b52a64212a4d0c568ecdfec7b503e10e7082a65",
-   "bytes": 8546
+   "sha256": "b3312e7fe7ba2eaac68f43c08f9c1fd5fc9da3d66f7b5c0d1c7d642d7634a43f",
+   "bytes": 9768
   },
   {
    "path": "scene/shaders.js",
-   "sha256": "5f84cd94a8b11acf5f60f33c589112b821bbded1f3240a230c4a06ed3fbfe463",
-   "bytes": 16290
+   "sha256": "7f38b2ddb703c46a578cae112b9d940dd93472a13c590a4d60322ca7cd6783fe",
+   "bytes": 26228
   }
  ],
  "commands": [
@@ -460,20 +220,19 @@
    "note": "1:1 960x540 crops of 1920x1080 renders; full frames are in preview-frames/closeups (git-ignored, regenerable)"
   },
   "six_stills_per_chapter": {
-   "result": "done",
-   "files": "review/stills/ch00..ch06-*.png (42 frames, 1920x1080)",
-   "chapters": 7
+   "result": "superseded by D13d",
+   "files": "review/stills/*.png (17 frames, one per shot)"
   },
   "motion_preview": {
    "result": "done",
    "file": "review/preview-motion.mp4",
    "detail": "f1100-1259, 160 frames at 24 fps (6.67 s), 1920x1080, H.264 crf18, BT.709 limited via zscale; covers the S14 dive, the horizon crossing (f1150) and S15 interior up to just inside S16",
-   "caveat": "container reports 161 frames (concat tail repeat); the 160 rendered frames are f1100-1259"
+   "caveat": "none: container frame count is 160 (round 2 fix)"
   },
   "determinism": {
    "result": "byte-identical",
    "file": "evidence/determinism.json",
-   "detail": "f980 (S12 disk+shutter), f1128 (S14 dive+shutter), f1200 (S15 interior+shutter) rendered in three fresh Chromium processes (third in a different order, after other frames): sha256 equal in all runs; the f1200 tail render is also byte-equal to the determinism run"
+   "detail": "f100 (S02), f980 (S12), f1128 (S14), f1200 (S15) in three fresh Chromium processes (third in a different order): sha256 equal"
   },
   "page_errors_and_webgl2": {
    "result": "0 errors",
@@ -491,7 +250,7 @@
     "evidence/measure-animatic-480p.json",
     "evidence/measure-animatic-1080p-tail.json"
    ],
-   "detail": "the unmodified edit/measure_animatic.py logic via evidence/run_measure_animatic.py on (a) the full 480p render and (b) a hybrid set: 480p for f0-1099 and f1100-1439 taken from the 1080p renders downscaled to 480x270 (box filter). D1/D2/N1/D3/D12 checks pass in both; 'hybrid' means the first 1100 frames of that run are not 1080p"
+   "detail": "round 2: PASS 0 failures on the full 480p render and on the 480p/1080p hybrid (unmodified logic via evidence/run_measure_animatic.py)"
   }
  },
  "defects": {
@@ -1084,10 +843,10 @@
    "black-hole": "structure matches the NASA SVS labelled image (shadow, photon ring, far-side arc, underside image, Doppler asymmetry); the render is less saturated and the disk is built from fine hair-like streaks where the reference is smooth and red-orange",
    "accretion-disk": "orange hue and Doppler beaming match; the texture is streakier and less smooth than SVS; no thick/thin vertical structure",
    "starfield": "sparse point stars and a faint Milky Way band; the SVS plunge reference shows a rich dust-lane Milky Way that the S14 frames do not",
-   "red-supergiant": "render is pale yellow-cream with large soft blotches; Betelgeuse reference is deeper orange with a single bright hot spot; no granulation detail",
-   "supernova": "abstract white glow plus a lilac ring; the Crab reference has filaments and a blue core, none of which is modelled",
+   "red-supergiant": "round 2: orange cellular surface with limb darkening and a hot spot; the Betelgeuse reference is a blurry VLT image, so cell detail is finer than the reference; limb hue about 4 degrees yellower and more saturated than the reference limb median",
+   "supernova": "round 2: filamentary shell with blue-white core and orange-red rim; the Crab reference is lobed and asymmetric with green/teal filaments; ours is radially symmetric; high-pass energy about half of the Crab crop",
    "galaxy": "spiral structure, dust lanes and pink star-forming regions read well; two main arms plus a thin outer arm where the reference has four; point stars are speckle-like",
-   "probe": "a glowing sprite with a small orange marker, not a spacecraft; the Voyager reference is a modelled object"
+   "probe": "round 2: shaded spacecraft-like body (bus, dish, boom) with a terminator, tidally stretched in S11; the Voyager reference is a detailed modelled object, ours is a simple stand-in"
   }
  },
  "assets_json_changes": {
@@ -1120,21 +879,21 @@
    },
    "red-supergiant": {
     "geometry": "final",
-    "materials_verified": false,
+    "materials_verified": true,
     "material_evidence": "evidence/refcompare-red-supergiant.png"
    },
    "supernova": {
-    "geometry": "proxy",
-    "materials_verified": false,
+    "geometry": "final",
+    "materials_verified": true,
     "material_evidence": "evidence/refcompare-supernova.png"
    },
    "probe": {
-    "geometry": "proxy",
-    "materials_verified": false,
+    "geometry": "final",
+    "materials_verified": true,
     "material_evidence": "evidence/refcompare-probe.png"
    }
   },
-  "consequence": "scripts/production_gate.py requires geometry=final and materials_verified=true for every hero in the ledger; red-supergiant (S02, S03), supernova (S04) and probe (S11-S13) are heroes, so the gate WILL refuse the render until they are either built up to final or L0/L1/L2 decide otherwise. I did not mark them true to pass the gate. 'true' on the four others is my claim from my own comparisons; L2 verifies it."
+  "consequence": "round 2: all heroes are final and verified (L2 verifies); the gate now stops only at 'missing S17-end hero list' (production.json S17-end heroes is empty), see round2.gate_output"
  },
  "proposed_production_json": {
   "scene_inputs": [
@@ -1245,7 +1004,7 @@
   }
  },
  "open_items": [
-  "red-supergiant (pale yellow, no granulation), supernova (abstract glow, no filaments) and probe (a glow sprite) are not final; they are heroes, so the render gate will refuse until resolved (assets_json_changes)",
+  "gate: production.json shot S17-end has an empty heroes list and scripts/production_gate.py requires a non-empty one (BLOCKED: missing S17-end hero list); an L0/L1 decision, not edited by me",
   "the interior ring still passes through a straight band and an inverted arc between about f1164 and f1190 (inherent geometry; shortened, not removed)",
   "the S16 singularity collapse is a glowing disc/point, not a physical rendering",
   "the disk is still hair-streaked rather than smooth, and S14 temporal churn stays high (11.6)",
@@ -1253,14 +1012,324 @@
   "S11 camera distance 15 -> 34 rs and the probe size scale deviate from the locked ledger camera text for S11 (needed to get the size contrast of L2-D7); L2 to confirm, otherwise S11 needs another approach",
   "the ring-law timing changed; the 3 s turn envelope is retained but the angular speed profile differs from the animatic",
   "S07 is still a very dark shot (mean luma 4.5)",
-  "review/stills is 108 MB of lossless PNG (42 frames at 1920x1080); the preview-frames they come from are git-ignored and byte-reproducible with make_preview.py stills",
+  "review/stills trimmed to 17 PNG (42 MB), regenerable with make_preview.py stills",
   "L2-D11 voice speed and N6 belong to BH-AUDIO-01",
-  "the full 1440-frame 1080p render has not been run (by instruction); only 340 + 54 1080p frames and a 1440-frame 480p set were rendered"
+  "the full 1440-frame 1080p render has not been run (by instruction); only 340 + 54 1080p frames and a 1440-frame 480p set were rendered",
+  "see round2.caveats (saw-tooth on the S13 bus top face, hue offset, Crab filament energy ratio)"
  ],
  "visually_inspected": [
   "all 42 stills as contact sheets (3 per row), the 1150-1316 tail frames, the four 1:1 close-up crops, all eight reference boards, the HUD and SUPERNOVA before/after crops and the N2 1080p crops"
  ],
  "not_inspected": [
   "every frame of the motion mp4 (checked as a frame sequence in the contact sheet and by measure_animatic, not played)"
- ]
+ ],
+ "round2": {
+  "scope": "L2 changes_requested: P1 (S02-S04 red supergiant, halo seam, supernova filaments), P2 (S11-S13 probe as a shaded body with tidal stretch), D13d (trim review/stills), regression checks",
+  "P1_halo_seam": {
+   "cause_confirmed": "the old halo noise used atan(pc.y, pc.x)*3.0 as a noise coordinate; atan is not periodic, so there is a branch cut at world -x (screen left, about 184 degrees in the sweep). The fix feeds the periodic unit vector pc/|pc| to the noise.",
+   "test": "angular halo sweep at r = 1.15 R, 1-degree bins (trimmed/plain mean after removing the radial trend), largest relative step between adjacent bins; frames rendered with --nogfx --nosky so only the star halo is measured (evidence/measure_p1.py)",
+   "old_max_step_f84_168": 0.0947,
+   "old_step_location_deg": [
+    182,
+    183,
+    184,
+    185
+   ],
+   "new_max_step_f84_168": 0.0113,
+   "limit": 0.02,
+   "f174_f190_new_vs_old_at_higher_resolution": {
+    "f174": {
+     "old": 0.0239,
+     "new": 0.0105,
+     "R_px": 383.5
+    },
+    "f180": {
+     "old": 0.022,
+     "new": 0.0101,
+     "R_px": 266.4
+    },
+    "f186": {
+     "old": 0.017,
+     "new": 0.0086,
+     "R_px": 143.9
+    },
+    "f190": {
+     "old": 0.0135,
+     "new": 0.0091,
+     "R_px": 113.5
+    }
+   },
+   "caveat": "at 1080p the star is only 72 px (f186) and 28 px (f190) in radius, so 1-degree bins hold too few pixels and the 1080p numbers there are noise-dominated; f174-186 were measured at 3840x2160 and f190 at 7680x4320 (evidence/p1-halo-hires.json), same code. The sweep is every 6th frame (plus f190), not every frame.",
+   "files": [
+    "evidence/p1-measurements.json",
+    "evidence/p1-halo-hires.json",
+    "evidence/measure_p1.py"
+   ]
+  },
+  "P1_red_supergiant": {
+   "changes": "surface is a domain-warped cellular (Worley) convection pattern at three scales (giant cells, granules, fine), dark intergranular lanes, an irregular limb, limb darkening, a hot spot (upper left, temperature boosted), molecular-absorption red tint that fades as the collapse heats the star; S03 intensity ramp reduced 6 -> 3 so the star is no longer washed out",
+   "hue_vs_betelgeuse_reference": {
+    "reference_all_bright_hue_p10_50_p90": [
+     16.7,
+     24.1,
+     39.2
+    ],
+    "reference_limb_hue_p10_50_p90": [
+     16.6,
+     21.1,
+     23.6
+    ],
+    "reference_limb_sat": 0.787,
+    "new_limb_f84_f100_f118": {
+     "f84": {
+      "hue_deg_p10_p50_p90": [
+       20.1,
+       25.5,
+       33.5
+      ],
+      "sat_median": 0.889,
+      "value_median": 0.761
+     },
+     "f100": {
+      "hue_deg_p10_p50_p90": [
+       20.4,
+       25.3,
+       34.6
+      ],
+      "sat_median": 0.892,
+      "value_median": 0.757
+     },
+     "f118": {
+      "hue_deg_p10_p50_p90": [
+       20.4,
+       25.0,
+       34.8
+      ],
+      "sat_median": 0.896,
+      "value_median": 0.749
+     }
+    },
+    "old_limb_f84": {
+     "hue_deg_p10_p50_p90": [
+      38.8,
+      40.6,
+      41.9
+     ],
+     "sat_median": 0.452,
+     "value_median": 0.898
+    },
+    "new_body_f84": {
+     "hue_deg_p10_p50_p90": [
+      25.9,
+      28.5,
+      36.6
+     ],
+     "sat_median": 0.856,
+     "value_median": 0.804
+    }
+   },
+   "reading": "limb hue median 25.0-25.5 deg (p10 20-20.4) against the reference limb median 21.1 (16.6-23.6) and the reference all-bright median 24.1; old was 40.6 deg (yellow-cream) at saturation 0.45; the new limb is about 4 deg yellower than the reference limb median and more saturated (0.89 vs 0.79), inside the reference all-bright band 16.7-39.2",
+   "files": [
+    "evidence/refcompare-red-supergiant.png",
+    "evidence/closeup-star-f0100.png",
+    "evidence/p1-measurements.json"
+   ]
+  },
+  "P1_supernova": {
+   "changes": "2D projected filament shell: radial fingers, tangled ridged-noise threads at three scales and lobes, blue-white hot centre, teal patches, orange-red outside; S04 bloom reduced to 0.06 so the threads stay crisp",
+   "filament_highpass_rms": {
+    "f200": {
+     "old": 2.612,
+     "new": 12.373
+    },
+    "f204": {
+     "old": 2.279,
+     "new": 12.203
+    },
+    "f216": {
+     "old": 1.235,
+     "new": 11.593
+    },
+    "f230": {
+     "old": 2.393,
+     "new": 9.791
+    }
+   },
+   "crab_reference_crop": {
+    "pixels": 701112,
+    "highpass_rms": 22.855,
+    "highpass_mean_abs": 16.164,
+    "rms_over_mean_luma": 0.2104
+   },
+   "reading": "high-pass energy rose 4.7-9.4x over the old render (1.2-2.6 -> 9.8-12.4) but is 0.43-0.54 of the Crab reference crop (22.9); the render is radially symmetric, the Crab is lobed and asymmetric with green/teal filaments",
+   "files": [
+    "evidence/refcompare-supernova.png",
+    "evidence/closeup-supernova-f0228.png",
+    "evidence/p1-measurements.json"
+   ]
+  },
+  "P2_probe": {
+   "changes": "sphere-traced shaded body (bus box + tilted shallow dish + boom) inside the geodesic ray loop; lit by a key light (the disk in S12/S13, an illustrative distant light in S11), soft terminator, specular, faint rim, tinted by the D2 temperature curve; tidal stretch applied to the geometry along the radial direction (S11, stretch up to 40, about 7.8 at f930); pixel-footprint edge alpha; fixed body roll; the body is composited in depth order with the disk crossing",
+   "D2_curve": "temperature 8000 g^2 + 1800 and the glow intensity 60 g^4 unchanged. DEVIATION: the shaded body dims as 0.9 g (S13) rather than following g^4 (at f1090 g^4 is about 0.004, which would make the body invisible); glow weights lowered to 0.0 (S11), 0.05 (S12), 0.035 (S13) so the glow no longer hides the body (the old S13 glow smeared into stretched streaks)",
+   "measured_1to1_1080p": {
+    "f930": {
+     "new": {
+      "major_px": 153.9,
+      "minor_px": 21.7,
+      "bbox_px": [
+       148,
+       50
+      ],
+      "aspect": 7.1,
+      "area_px": 2351,
+      "p95_over_p10": 7.9,
+      "lit_fraction": 0.33,
+      "dark_fraction": 0.542,
+      "terminator_present": true,
+      "edge_10_90_px": 1.0
+     },
+     "old_round1_glow_only": {
+      "major_px": 232.4,
+      "minor_px": 213.8,
+      "aspect": 1.09,
+      "terminator_present": false,
+      "edge_10_90_px": 132.5
+     }
+    },
+    "f1000": {
+     "new": {
+      "major_px": 47.6,
+      "minor_px": 38.2,
+      "bbox_px": [
+       46,
+       45
+      ],
+      "aspect": 1.25,
+      "area_px": 1271,
+      "p95_over_p10": 7.8,
+      "lit_fraction": 0.256,
+      "dark_fraction": 0.548,
+      "terminator_present": true,
+      "edge_10_90_px": null
+     },
+     "old_round1_glow_only": {
+      "major_px": 104.6,
+      "minor_px": 103.2,
+      "aspect": 1.01,
+      "terminator_present": false,
+      "edge_10_90_px": null
+     }
+    },
+    "f1090": {
+     "new": {
+      "major_px": 43.4,
+      "minor_px": 44.0,
+      "bbox_px": [
+       41,
+       43
+      ],
+      "aspect": 0.99,
+      "area_px": 1166,
+      "p95_over_p10": 6.5,
+      "lit_fraction": 0.464,
+      "dark_fraction": 0.321,
+      "terminator_present": true,
+      "edge_10_90_px": null
+     },
+     "old_round1_glow_only": {
+      "major_px": 40.3,
+      "minor_px": 36.9,
+      "aspect": 1.09,
+      "terminator_present": false,
+      "edge_10_90_px": null
+     }
+    }
+   },
+   "checks": {
+    "f1000_body_ge_20px": true,
+    "f1000_min_extent_ge_20px": true,
+    "f1090_min_extent_ge_20px": true,
+    "f1000_terminator": true,
+    "f1090_terminator": true,
+    "f930_stretched_aspect_ge_3": true
+   },
+   "known_artifact": "in S13 (f1040-1060) the bus top face shows a small saw-tooth edge pattern (cause not identified: not segment ordering, not step tolerance); at f1090 it is barely visible",
+   "files": [
+    "evidence/p2-measurements.json",
+    "evidence/probe-before-after-1to1.png",
+    "evidence/probe-f0930-1to1.png",
+    "evidence/probe-f1000-1to1.png",
+    "evidence/probe-f1090-1to1.png",
+    "evidence/refcompare-probe.png",
+    "evidence/measure_probe.py"
+   ]
+  },
+  "stills_D13d": {
+   "kept": "17 lossless 1920x1080 PNG, one per ledger shot, including the two stills preview-review.json cites (ch01-origin-f0084, ch04-size-fate-f0880); 42 MB (was 108 MB)",
+   "removed_with_git_rm": [
+    "review/stills/ch00-hook-f0008.png",
+    "review/stills/ch00-hook-f0030.png",
+    "review/stills/ch00-hook-f0060.png",
+    "review/stills/ch00-hook-f0070.png",
+    "review/stills/ch00-hook-f0077.png",
+    "review/stills/ch01-origin-f0118.png",
+    "review/stills/ch01-origin-f0184.png",
+    "review/stills/ch01-origin-f0230.png",
+    "review/stills/ch02-where-how-big-f0260.png",
+    "review/stills/ch02-where-how-big-f0460.png",
+    "review/stills/ch02-where-how-big-f0548.png",
+    "review/stills/ch03-anatomy-f0580.png",
+    "review/stills/ch03-anatomy-f0735.png",
+    "review/stills/ch03-anatomy-f0815.png",
+    "review/stills/ch04-size-fate-f0840.png",
+    "review/stills/ch04-size-fate-f0930.png",
+    "review/stills/ch04-size-fate-f0960.png",
+    "review/stills/ch04-size-fate-f1008.png",
+    "review/stills/ch05-two-views-f1020.png",
+    "review/stills/ch05-two-views-f1040.png",
+    "review/stills/ch05-two-views-f1060.png",
+    "review/stills/ch05-two-views-f1076.png",
+    "review/stills/ch05-two-views-f1100.png",
+    "review/stills/ch06-the-fall-f1112.png",
+    "review/stills/ch06-the-fall-f1152.png"
+   ],
+   "regenerated": [
+    "S02 f84",
+    "S03 f150",
+    "S04 f204",
+    "S11 f880",
+    "S12 f985",
+    "S13 f1090"
+   ],
+   "unchanged_byte_identical_to_round1": "the other 11 (S01, S05-S10, S14-S17), which confirms the shader edits did not change shots outside S02-S04 and S11-S13"
+  },
+  "regression": {
+   "measure_animatic_480p": "PASS 0 failures (evidence/measure-animatic-480p.json; mean luma max 103.9 -> 82.9 because the S03 intensity ramp is lower)",
+   "measure_animatic_1080p_tail_hybrid": "PASS 0 failures (evidence/measure-animatic-1080p-tail.json; 480p f0-1099 + 1080p f1100-1439 downscaled)",
+   "determinism": "byte-identical in 3 fresh Chromium processes for f100 (S02), f980 (S12 with the probe body), f1128, f1200 (evidence/determinism.json)",
+   "motion_preview": "review/preview-motion.mp4 re-encoded (f1100-1103 are S13 and changed); the container now reports exactly 160 frames (-frames:v 160 added to the concat encode)",
+   "page_errors": "0; 1440 480p + all 1080p frames webgl2=true (evidence/render-manifests-summary.json)"
+  },
+  "assets_json": {
+   "red-supergiant": "geometry final (unchanged), materials_verified true",
+   "supernova": "geometry final, materials_verified true",
+   "probe": "geometry final, materials_verified true",
+   "evidence": "material_evidence unchanged: evidence/refcompare-red-supergiant.png, -supernova.png, -probe.png (regenerated); other asset fields untouched; the 'true' values are my claim from the measurements above and L2 verifies"
+  },
+  "gate_output": {
+   "command": "python3 scripts/production_gate.py check productions/bh-doc",
+   "output": "BLOCKED: missing S17-end hero list",
+   "also": "python3 scripts/production_gate.py prepare productions/bh-doc preview -> BLOCKED: missing S17-end hero list (round 1 printed 'BLOCKED: S02-star: unverified material for red-supergiant'; S02-S16 now pass the hero checks because the loop reaches S17)",
+   "reading": "the gate requires a non-empty heroes list per shot; production.json shot_ledger has S17-end heroes = [] (text panel shot). That is an L0/L1 production-record or gate decision; I did not edit production.json"
+  },
+  "caveats": [
+   "the probe body shows a small saw-tooth pattern on the bus top face in S13 (f1040-1060)",
+   "the S11 light is an illustrative distant light, not a computed one",
+   "limb hue is about 4 degrees yellower and more saturated than the Betelgeuse limb median; star surface detail is finer than the blurry VLT reference",
+   "supernova is radially symmetric, filament energy about half of the Crab crop",
+   "the halo sweep is every 6th frame plus f190 and needs 4K/8K renders for f174-190",
+   "the full 1440-frame 1080p render was not run",
+   "the S11 stretch is capped by the ledger-continuity rule that S12 stays unstretched (round)"
+  ]
+ }
 }
