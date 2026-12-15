@@ -10,8 +10,11 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 - Lighting progression: S04 night (moonlit) -> S05 pre-dawn -> S06 pre-dawn (same state) -> S07 early dawn (same or slightly brighter): the film never gets darker or colder from S06 to S07 and never shows morning sun. Solar elevations: S05 Danzig 04:45 CET -1.6 deg; S06 Wielun 04:45 CET -2.6 deg; S07 about -2.5 to -1.5 deg (approximate calculation, `runs/ww2-1939-v2/animatic/solar_check.log`). S04's moon is nearly full (age about 16.5 d), not a half moon.
 - At most two on-screen text cards at once; the final card is one short line held 4 s; credits and disclosures are in `CREDITS.md`.
 - Reconstruction cards (frames given per shot) label every 3D shot as a rebuild from references, not footage. Map shots carry a schematic-map card (modern coastlines, no borders).
+- Free-source rule (user, 2026-12-15): only procedural, CC0 or public-domain assets appear. The downloaded third-party models are dropped: the dive bomber is `procedural:ju87` and the light tank is `procedural:panzer1` (Panzer I Ausf. B), both reference-based; the Panzer II background model is not used.
+- Vehicle distance floors from the vehicle review: Ju 87 never closer than 60 m (hero from 120 m; planned 840-1,110 m); Panzer I 15-25 m from camera, nothing under 8 m; battleship never closer than 150 m (planned 260 -> 250 m). No close-ups of any vehicle.
+- Map shots (S01, S03, S08): flat paper cut-out land, no relief; the assembler calls `setLabelYaw` with the camera bearing (see each map shot).
 - Staged/propaganda photographs (the Danzig border re-enactment) and photographs with identifiable people are study references only: they never appear on screen and are not imitated.
-- Narration is a placeholder voice (espeak-ng en-gb). Each line ends at least 0.4 s before its shot's cut (measured in `runs/ww2-1939-v2/animatic/vo/vo-timing.json`).
+- Narration voice: Kokoro-82M (Apache-2.0), voice bf_emma, synthesized locally (orchestrator decision 2026-12-15; the earlier espeak-ng placeholder is superseded). Narration text and onsets are unchanged. Each line ends at least 0.4 s before its shot's cut (measured in `runs/ww2-1939-v2/animatic/vo/vo-timing.json`).
 - Cuts: hard cuts where the action/subject changes, dissolves where light or an object carries over (S01-S02 and S07-S08), one dip to black for the change from day to night (S03-S04), and the closing fade. No other transitions or effects.
 
 ## Cut map
@@ -45,7 +48,7 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Beat.** Europe, summer 1939; Germany rearmed, Austria absorbed.  **Emotional beat.** Quiet, factual unease: a large calm picture of Europe with the first two lights coming on.
 
-**Action.** Tabletop relief map of Europe (modern coastlines, no political borders) lit by one warm hanging lamp. Capitals are labelled; Berlin lights at the narrated 'Germany', Vienna at 'Austria'. Camera cranes down and pushes in from the Atlantic toward Central Europe.
+**Action.** Flat paper cut-out map of Europe on a dark wooden table (modern coastlines, no political borders, no relief) lit by one warm hanging lamp. Capitals are labelled; Berlin lights at the narrated 'Germany', Vienna at 'Austria'. Camera cranes down and pushes in from the Atlantic toward Central Europe.
 
 **Camera.** 35 mm equiv, 9.0 -> 4.2 (model-world metres: proxy map table is about 22 x 13 m, 1 degree latitude = 0.32 m). Slow crane-down plus push-in over 16 s with ease-in/ease-out (no constant-speed move); starts SW of Britain looking ENE, ends 4.6 m from the table over Berlin/Vienna. No shake (it is a locked-off model camera). Framing: Wide establishing (Western/Central Europe plus Britain and Scandinavia) resolving to a medium on Germany/Central Europe; Berlin at the lower-right third, Vienna just below it.
 
@@ -69,13 +72,15 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Continuity.** Opening shot: establishes the warm lamp-lit map-table world reused in S03 and S08. Pin colours: Berlin red, Vienna orange, other capitals unlit neutral. Same lamp direction as S03/S08. West on screen-left. Final state (Berlin and Vienna pins warm, camera over Central Europe) is the hand-off to S02's warm lamp pool.
 
+**Map label rule.** The scene assembler calls the map api `setLabelYaw(bearingDeg)` with the camera's look bearing (and again every frame while the bearing changes) so labels read upright and do not overlap; the map is built with `buildMapTable({worldScale: LEDGER_WORLD_SCALE = 2.963})`, so the camera heights above apply unchanged. The land is a flat paper cut-out (no relief).
+
 **Proxy vs plan.** Proxy (film.js) camera: 32 deg vertical FOV = 35.3 mm equiv, path [-2,9,9] -> [0.8,4.2,4.6] looking at Berlin: matches the plan closely. Proxy also bakes a 0.5 s dip-to-black into every shot start/end, which the plan does not use here (dissolve).
 
 ## S02_munich  (frames 384-719, 14.00 s)
 
 **Beat.** Munich Agreement, Sudetenland, then the rest of Czechoslovakia.  **Emotional beat.** Intimate and slightly hollow: a promise on paper, then the light going out of it.
 
-**Action.** A typewritten agreement-style document (illegible greeked text, no signatures, no insignia) lies on a worn wooden desk under a warm desk-lamp pool; an inkwell/stationery set and an unlit oil lamp sit at the edge of frame. Camera creeps in on the sheet. At the narrated 'In March 1939' the lamp slowly sags and the room cools, and the camera eases back so the sheet is left at the edge of the light.
+**Action.** A typewritten agreement-style document showing the real, legible published text of the Munich Agreement (public-domain treaty text) with abstract signature scribbles (not reproductions of any real signature; no insignia) lies on a worn wooden desk under a warm desk-lamp pool; an inkwell/stationery set and an unlit oil lamp sit at the edge of frame. Camera creeps in on the sheet. At the narrated 'In March 1939' the lamp slowly sags and the room cools, and the camera eases back so the sheet is left at the edge of the light.
 
 **Camera.** 70 mm equiv, 0.55 -> 0.32 above the desk top surface, then easing back to 0.45 (heights are relative to the desk top; WoodenTable_01 is 0.549 m high per the catalog bbox Y, 0.657 m deep). Slow dolly-in on a low slider for 8.5 s (ease-out), then a slower dolly-out/pull-back of about 0.15 m while the lamp dims; shallow depth of field (about f/2.8 equivalent), focus on the sheet's upper third, no handheld shake. Framing: Close tabletop: the document fills the lower two thirds, desk lamp and stationery soft in the upper-left; camera 3/4 to the sheet at about 35 deg down.
 
@@ -91,12 +96,14 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 **Key frames.**
 
 - first (f384): Sheet in the lamp pool, lamp and stationery soft upper left; camera 0.55 m high.
-- middle (f552): Camera closest (0.32 m); sheet text greeked and sharp, lamp bright.
+- middle (f552): Camera closest (0.32 m); sheet text legible and sharp, abstract signatures visible, lamp bright.
 - last (f719): Lamp dimmed, cool rim light on desk edge, sheet at lower frame edge, room near black.
 
 **Cut logic.** Out of S02_munich: hard cut (0 frames). Graphic match: the pale sheet rectangle in the lower frame (S02 last frame) cuts to the pale map sheet filling the lower frame of S03. Hard cut: interior still life to schematic map is a change of subject, not of action. Audio: clock hush crossfades to map-room tone over 12 frames.
 
-**Continuity.** Same warm tungsten colour as S01's lamp so the dissolve reads as the same light. The key lamp is upper-left of frame throughout (framing, lighting and continuity agree); the pale rectangle of the sheet is the graphic anchor handed to S03's map sheet. No figures or hands in frame. Text on the sheet stays unreadable (greeked) to avoid fabricating a document.
+**Continuity.** Same warm tungsten colour as S01's lamp so the dissolve reads as the same light. The key lamp is upper-left of frame throughout (framing, lighting and continuity agree); the pale rectangle of the sheet is the graphic anchor handed to S03's map sheet. No figures or hands in frame. The sheet carries the real, legible published agreement text (orchestrator decision 2026-12-15: accurate text, not greeked) with abstract, seeded signature scribbles; it is a labelled reconstruction prop and is never presented as the signed original.
+
+**Asset note.** `procedural:munich_document` carries the real published agreement text (legible, public-domain treaty text) and abstract seeded signatures; it is labelled a reconstruction, never the signed original.
 
 **Proxy vs plan.** Proxy desk camera is 30 deg vertical FOV = 37.8 mm equiv (plan is 70 mm): the proxy reads wider and shows more desk than planned; its pen animation, green lamp shade and AGREEMENT text card are not part of the plan.
 
@@ -127,6 +134,8 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 **Cut logic.** Out of S03_pact: dip to black (12 frames). Day/diplomacy to night/operation: a 12-frame dip (6 out, 6 in) marks the change of time and place; wind ambience of S04 fades in over the dip. The map's red pin dims to black as the last picture element.
 
 **Continuity.** Same lamp, same wood and paper, same screen direction (west left, east right) as S01. Pin states: Berlin red (lit from S01), Moscow orange lit by frame ~744, Warsaw white lit at the end. S01 labels remain neutral.
+
+**Map label rule.** The scene assembler calls the map api `setLabelYaw(bearingDeg)` with the camera's look bearing (and again every frame while the bearing changes) so labels read upright and do not overlap; the map is built with `buildMapTable({worldScale: LEDGER_WORLD_SCALE = 2.963})`, so the camera heights above apply unchanged. The land is a flat paper cut-out (no relief).
 
 **Proxy vs plan.** Proxy map camera is 32 deg vertical = 35.3 mm (plan 40 mm), path [B+1,6,6] -> [Warsaw-0.4,3.2,Warsaw+3.2]: close to plan. Proxy pact-line timing (local 1.5-5 s) and split (local 7-10.5 s) start before the planned VO onsets; construction must retime the split to frame 931.
 
@@ -166,7 +175,7 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Action.** Pre-dawn harbour mouth at Danzig, sun still below the horizon. The battleship (procedural, built from the two Westerplatte references) lies calm with funnel haze, bow pointing screen-right toward the Westerplatte peninsula in the far distance. The picture stays still through the two narrated sentences; on the words 'opened fire' (frame 1716) the forward turret fires the first salvo; the aft turret follows 44 frames later; far shell impacts and smoke rise on the peninsula.
 
-**Camera.** 50 mm equiv, 4.0 (quay level), about 260 m from the ship's beam, creeping to about 250 m. Locked tripod on the quay for frames 1392-1715 (13.5 s hold, only the ocean moves); at the first salvo a slow dolly creep of about 10 m over the remaining 4.5 s with ease-in (no push before it, so the flash lands on a still frame); 2-frame recoil nudge at each salvo, no other shake. Framing: Medium-wide on the ship, hull length filling ~70% of the frame width (127.6 m at 260 m ~ 28 deg of 39.6 deg hFOV); bow toward screen-right, peninsula in the right third at far distance; horizon on the lower third.
+**Camera.** 50 mm equiv, 4.0 (quay level), about 260 m from the ship's beam, creeping to about 250 m. Locked tripod on the quay for frames 1392-1715 (13.5 s hold, only the ocean moves); at the first salvo a slow dolly creep of about 10 m over the remaining 4.5 s with ease-in (no push before it, so the flash lands on a still frame); 2-frame recoil nudge at each salvo, no other shake. Framing: Medium-wide on the ship, hull length filling ~70% of the frame width (127.6 m at 260 m ~ 28 deg of 39.6 deg hFOV); bow toward screen-right, peninsula in the right third at far distance; horizon on the lower third. Distance floor 150 m (vehicle review): planned distances 260 -> 250 m are within it.
 
 **Narration.** "On 25 August, the battleship Schleswig-Holstein arrived at Danzig on a courtesy visit." (starts 58.80 s = frame 1411) / "At about 4:45 on 1 September, she opened fire on the Polish garrison at Westerplatte." (starts 67.30 s = frame 1615)
 
@@ -190,6 +199,8 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Continuity.** Screen direction: guns and fire go screen-right (rule). The peninsula is always at screen-right; same waterline and tidal haze throughout. Smoke from the salvos drifts screen-right, so the last frame carries smoke across the frame left to right into S06. Light: S05 is the 04:45 civil-twilight reference that S06 and S07 continue (see global lighting_progression). No ensign, flag emblem, turret marking or other national insignia on the ship.
 
+**Asset and distance constraints.** Ship: `procedural:schleswig_holstein` (reference-based, no third-party mesh). Distance floor 150 m: every planned S05 distance (about 260 m, creeping to about 250 m) is within it, and at 150 m a 50 mm lens no longer frames the whole hull.
+
 **Proxy vs plan.** Proxy S05 camera is 36 deg vertical = 31.2 mm equiv from [70,3.5,60] (looking toward -x/-z): planned 50 mm from the quay gives a tighter, more dignified ship. Proxy ship has two funnels and a flat grey hull (proxy geometry: not the reference build) and its salvo times (local 4.0/4.6/9.2/9.8/14.0 s) differ from the plan (first salvo local 13.5 s, the words 'opened fire').
 
 ## S06_wielun  (frames 1824-2159, 14.00 s)
@@ -198,7 +209,7 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Action.** Pre-dawn over a small town (procedural masonry houses, hipped roofs, a baroque twin-tower church silhouette) seen from 800-1,100 m. Three Ju 87 dive bombers enter frame top-left already in their dive and fly screen-left to screen-right, release, and pull out. The bombs burst between the houses after the narration of the raid; smoke columns rise across the skyline; the aircraft leave frame top-right as the camera tilts down to the roofline.
 
-**Camera.** 135 mm equiv, 1.7 (tripod at the south edge of the town), aircraft kept 840-1,110 m from camera (never closer than 60 m). Fluid-head tele follow of the lead aircraft, pre-aimed at bearing -20 deg / elevation +64 deg (empty sky at frame 1824): follow in bearing -20 -> +7 deg (max 6.5 deg/s) and elevation +64 -> +20 deg (max 9 deg/s) from frame 1843 to 1987, then leave the aircraft and tilt down to the roofline (+20 -> +4 deg, 7.5 deg/s) over frames 1987-2038 so the bursts are in frame while the aircraft pull out and exit the top of frame; focal length fixed (no zoom); eased starts/stops, no shake. Framing: Sky-led tele frame (135 mm: 15.2 x 8.5 deg): the lead Ju 87 is 4.7-6.2% of frame width (60-80 px at 1280); wingmen about 60 m to its left, 1.3 s behind; after the tilt down the skyline and church silhouette sit in the lower third with the bursts.
+**Camera.** 135 mm equiv, 1.7 (tripod at the south edge of the town), aircraft kept 840-1,110 m from camera (hero from 120 m; hard floor 60 m, never closer). Fluid-head tele follow of the lead aircraft, pre-aimed at bearing -20 deg / elevation +64 deg (empty sky at frame 1824): follow in bearing -20 -> +7 deg (max 6.5 deg/s) and elevation +64 -> +20 deg (max 9 deg/s) from frame 1843 to 1987, then leave the aircraft and tilt down to the roofline (+20 -> +4 deg, 7.5 deg/s) over frames 1987-2038 so the bursts are in frame while the aircraft pull out and exit the top of frame; focal length fixed (no zoom); eased starts/stops, no shake. Framing: Sky-led tele frame (135 mm: 15.2 x 8.5 deg): the lead Ju 87 is 4.7-6.2% of frame width (60-80 px at 1280); wingmen about 60 m to its left, 1.3 s behind; after the tilt down the skyline and church silhouette sit in the lower third with the bursts.
 
 **Narration.** "At about the same time, German Ju 87 dive bombers attacked the Polish town of Wieluń." (starts 76.80 s = frame 1843) / "Many civilians were killed." (starts 86.40 s = frame 2074)
 
@@ -232,15 +243,17 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 
 **Continuity.** Screen direction: aircraft travel screen-left to screen-right (rule), toward the glow in the east at screen-right. Same 04:45 twilight state as S05 (sun below the horizon, no shadows); S07 continues it at the same or slightly later light. No smoke before frame 2038. No dead or wounded figures: 'many civilians were killed' is carried by sound and smoke only. No national insignia (swastika, Balkenkreuz) on the aircraft; the omission is disclosed in the credits. The last frame carries smoke columns on the skyline; a vertical match to S07's barrier post is a goal to check in the preview, not an acceptance criterion.
 
+**Asset and distance constraints.** Aircraft: `procedural:ju87` (reference-based Ju 87 B, no third-party mesh, no crew figure, no insignia). Hero from 120 m, never closer than 60 m to camera (planned 840-1,110 m); no cockpit or gear close-up. Light is civil twilight (sun about -2.6 deg at 04:45 CET, no direct sun), as in the lighting progression above.
+
 **Proxy vs plan.** Proxy S06 camera is 42 deg vertical = 26.4 mm equiv looking up from [0,2,40]; the proxy aircraft fly from +x to -x (screen-right to screen-left, opposite to the plan's rule), are small and high, and the proxy town is a flat cluster of cubes with a conical spire lit by warm low sun (the plan is twilight: no direct sun). Plan lens is 135 mm with a follow-tilt; proxy bombs burst at local 6.2/7.0/8.1/10.5/11.3 s versus plan 8.9/9.2/9.6 s (frames 2038/2046/2056).
 
 ## S07_border  (frames 2160-2495, 14.00 s)
 
 **Beat.** German forces cross the border from three directions.  **Emotional beat.** Inevitable, mechanical advance: something enormous moving through ordinary landscape.
 
-**Action.** Dawn on a dirt road, mist in the fields. A raised striped border barrier and a boarded customs hut stand beside the road. A column of light tanks (Panzer I leads; Panzer II only far behind in the column) rolls screen-left to screen-right past the barrier; dust and engine noise build. At the narrated 'north / west / south' a small schematic inset map in the upper right (clear sky/mist area, away from the tank and its dust) draws three arrows converging on Poland; the inset then grows into the S08 map.
+**Action.** Dawn on a dirt road, mist in the fields. A raised striped border barrier and a boarded customs hut stand beside the road. A column of light tanks (the procedural Panzer I leads; any tanks behind it are further instances of the same model, no Panzer II) rolls screen-left to screen-right past the barrier; dust and engine noise build. At the narrated 'north / west / south' a small schematic inset map in the upper right (clear sky/mist area, away from the tank and its dust) draws three arrows converging on Poland; the inset then grows into the S08 map.
 
-**Camera.** 50 mm equiv, 1.2 (low roadside tripod), about 25 m from the road centreline. Locked-off for 4 s, then a slow follow-pan screen-right (about 25 deg over 8 s, ease-in/out) tracking the lead Panzer I, never a robotic constant speed; final 1.5 s locks off as the column leaves. Framing: Medium-wide: the Panzer I fills ~22% of frame width (4.02 m at 25 m, 50 mm), barrier post at left third, customs hut at right third, tree line and mist at the horizon; Panzer II 60-120 m behind as a soft background object.
+**Camera.** 50 mm equiv, 1.2 (low roadside tripod), about 25 m from the road centreline. Locked-off for 4 s, then a slow follow-pan screen-right (about 25 deg over 8 s, ease-in/out) tracking the lead Panzer I, never a robotic constant speed; final 1.5 s locks off as the column leaves. Framing: Medium-wide: the Panzer I (Ausf. B, 4.42 m long) fills about 25% of frame width (4.42 m at 25 m, 50 mm: 18.0 m of frame width at 25 m), barrier post at left third, customs hut at right third, tree line and mist at the horizon. Tank distance from camera 15-25 m (planned 25 m), never under 8 m.
 
 **Narration.** "German forces crossed the border into Poland from the north, the west and the south." (starts 91.50 s = frame 2196)
 
@@ -249,7 +262,7 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 - f2160-2196: Cut to the vertical barrier post at x=0.38, mist; reconstruction card 2172-2256; the empty road to the left.
 - f2196-2285: Lead tank appears at the left edge (just after 'German forces crossed the border'); the column enters at 8-10 km/h.
 - f2285-2354: Inset map appears upper right and draws N, W, S arrows in time with the words; the lead tank passes the barrier; tracks and dust.
-- f2354-2430: VO ends; engine and clatter peak; follow-pan after the lead tank; hut and Panzer II soft behind.
+- f2354-2430: VO ends; engine and clatter peak; follow-pan after the lead tank; hut soft behind.
 - f2430-2496: Column leaves; lock-off on settling dust; the inset map grows to full frame (last 24 frames) as the dissolve begins.
 
 **Key frames.**
@@ -261,6 +274,8 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 **Cut logic.** Out of S07_border: cross-dissolve (12 frames). Match dissolve: the inset map of S07 (three arrows N/W/S) grows to full frame as it dissolves into S08's full-screen map in the same arrow state; engine rumble crossfades to the map-room tone.
 
 **Continuity.** Screen direction: column moves screen-left to screen-right (rule); the first frame shows the barrier post as a vertical near x = 0.38 (a graphic-match goal from S06, to be checked in the preview, not an acceptance criterion). The inset map matches S08's map state exactly (arrows N, W, S drawn); the camera does not show people: tank hatches are closed, the hut is empty, the barrier is already raised (no staged barrier-breaking). Dust and mist carry the shot's depth, not any soldier. No national insignia on any vehicle (swastika, Balkenkreuz, tactical numbers omitted; disclosed in the credits).
+
+**Asset and distance constraints.** Tank: `procedural:panzer1` (reference-based Panzer I Ausf. B, 4.42 x 2.06 x 1.72 m; hatches closed, no crew, no insignia), about 25% of frame width at 25 m and 50 mm. Camera-to-tank distance 15-25 m, never under 8 m. Panzer II is not used (its model is dropped; no replacement); any tanks behind the lead are further instances of the same Panzer I model.
 
 **Proxy vs plan.** Proxy S07 camera is 38 deg vertical = 29.4 mm equiv from [9,1.4,14] looking along the road toward -z with the road running toward the camera and the tanks as small boxes at the far end: it does not match the planned 25 m roadside L->R track; the proxy has one raised striped pole on a post but no customs hut and no inset map, and its four box-tank proxies drive along the road toward the camera (+z) instead of crossing frame left to right. The proxy dips to black at the cut; the plan dissolves.
 
@@ -291,5 +306,7 @@ Status: author draft by the W-C editorial worker. Not approved. All frame number
 **Cut logic.** Out of S08_war: fade to black (24 frames). End of film: the end card is held for 4 s, then the lamp and picture fade over the last 24 frames; audio fades to silence over 2 s.
 
 **Continuity.** Bookend with S01: same lamp and table, reversed camera move (push-in to pull-back). Screen direction: red arrows L->R into Poland (already drawn), blue arrows also L->R from London/Paris toward Germany. First frame equals S07's last frame (inset arrow map) at the dissolve. Last frame is black.
+
+**Map label rule.** The scene assembler calls the map api `setLabelYaw(bearingDeg)` with the camera's look bearing (and again every frame while the bearing changes) so labels read upright and do not overlap; the map is built with `buildMapTable({worldScale: LEDGER_WORLD_SCALE = 2.963})`, so the camera heights above apply unchanged. The land is a flat paper cut-out (no relief).
 
 **Proxy vs plan.** Proxy S08 camera is 32 deg vertical = 35.3 mm: matches the plan; its Warsaw-start crane to [(P+Wa)/2, 11, 10] is the same move; proxy has fixed pin timings (London 4-5.5 s, Paris 5-6.5 s local) which precede the planned VO word 'declared' (local 9.7 s) and must be retimed.
