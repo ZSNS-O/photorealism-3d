@@ -35,7 +35,7 @@ const TAG_ILL = 'ILLUSTRATION', TAG_COMP = 'COMPUTED LIGHT PATHS';
 
 // Probe that falls radially along `dir`, freezing (as seen from far away) at the horizon.
 function freezingProbe(dir, tl) {
-  const rp = 1 + 11 * Math.exp(-tl / 1.8);
+  const rp = 1 + 11 * Math.exp(-tl / 0.75);   // retimed (was 1.8 s): reaches ~1.07 rs by the end of S13 so the redshift and dimming are visible inside the shot
   const g = Math.sqrt(Math.max(0, 1 - 1 / rp));
   return { probe: { pos: dir.map((x) => x * rp), intensity: 60 * Math.pow(g, 4), temp: 8000 * g * g + 1800, stretch: 1 }, g, rp };
 }
@@ -117,25 +117,29 @@ function ego(t, s, fov) {
   const f = norm(c.fwd.map((x, i) => x + shakeV(t, amp)[i]));
   return { pos: c.pos, fwd: f, roll: c.roll, r: c.r, beta: betaAt(c.r) };
 }
-const insideP = (t) => (t >= T_CROSS ? Math.max(1e-3, clamp01((t - T_CROSS) / (T_SING - T_CROSS))) : 0);   // inside branch from the crossing frame itself (avoids a one-frame outside view at r = 1)
+const MIX_A = 0.30;   // s: interior view fades in from MIX_A before to MIX_A after the crossing frame
+const insideP = (t) => (t >= T_CROSS - MIX_A ? Math.max(1e-3, clamp01((t - T_CROSS) / (T_SING - T_CROSS))) : 0);
+const mixP = (t) => smooth(T_CROSS - MIX_A, T_CROSS + MIX_A, t);   // 0 exterior ray trace .. 1 interior window view
+const bannerA = (t) => smooth(T_CROSS, T_CROSS + 0.35, t) * (1 - smooth(T_CROSS + 1.2, T_CROSS + 1.8, t));
 const left = (t) => Math.max(0, 26.3 * (1 - insideP(t)));
 FN['S14-dive'] = (u, s, t) => { const c = ego(t, s);
+  const hudA = 1 - smooth(T_CROSS - 0.1, T_CROSS + 0.7, t);   // HUD and card fade over 0.8 s around the crossing instead of vanishing
   const o = { tag: TAG_COMP, chapter: { n: '06', text: 'The fall', a: vis(s.tl, 0.1, 1.5) } };
-  if (t < T_CROSS) { o.hud = { a: vis(s.tl, 0.3, null), dist: c.r, speed: Math.sqrt(1 / c.r), bar: clamp01((R_BAR - c.r) / (R_BAR - 1)) };
-    o.card = { text: 'Your clock keeps ticking normally', a: vis(s.tl, 0.7, T_CROSS - T_DIVE + 0.2) }; }
-  o.banner = { text: 'Event horizon crossed', a: vis(t - T_CROSS + 0.05, 0.0, 1.35) };
-  return { ...c, inside: insideP(t), overlay: o }; };
+  o.hud = { a: vis(s.tl, 0.3, null) * hudA, dist: c.r, speed: Math.sqrt(1 / Math.max(c.r, 1)), bar: clamp01((R_BAR - c.r) / (R_BAR - 1)) };
+  o.card = { text: 'Your clock keeps ticking normally', a: vis(s.tl, 0.7, null) * hudA };
+  o.banner = { text: 'Event horizon crossed', a: bannerA(t) };
+  return { ...c, inside: insideP(t), mix: mixP(t), overlay: o }; };
 const R_BAR = 12.4;
 FN['S15-interior'] = (u, s, t) => { const c = ego(t, s);
-  return { ...c, inside: insideP(t), overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
-    banner: { text: 'Event horizon crossed', a: vis(t - T_CROSS + 0.05, 0.0, 1.35) },
+  return { ...c, inside: insideP(t), mix: 1, overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
+    banner: { text: 'Event horizon crossed', a: bannerA(t) },
     card: { text: 'Inside, every path leads inward', a: vis(s.tl, 0.5, null) },
     countdown: { a: vis(s.tl, 0.4, null), left: left(t) } } }; };
 FN['S16-singularity'] = (u, s, t) => { const c = ego(t, s);
-  return { ...c, inside: insideP(t), overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
+  return { ...c, inside: insideP(t), mix: 1, overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
     card: { text: 'For Sagittarius A*: about half a minute of your own time', a: vis(s.tl, 0.3, s.dur - 0.1) },
     countdown: { a: 1, left: left(t) } } }; };
-FN['S17-end'] = (u, s, t) => ({ pos: [0.001, 0.0004, 0.001], fwd: [-0.7, -0.3, -0.65], roll: 0, r: 0.0015, beta: 0, inside: 1,
+FN['S17-end'] = (u, s, t) => ({ pos: [0.001, 0.0004, 0.001], fwd: [-0.7, -0.3, -0.65], roll: 0, r: 0.0015, beta: 0, inside: 1, mix: 1,
   overlay: { end: { a: vis(s.tl, 0.2, null, 0.5), disc: vis(s.tl, 1.0, null, 0.5) } } });
 
 for (const s of SH) if (!FN[s.id]) throw new Error('ledger shot without scene function: ' + s.id);

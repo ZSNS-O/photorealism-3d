@@ -34,7 +34,7 @@ const server = http.createServer((req, res) => {
   page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !m.text().includes('GL Driver Message')) errors.push(m.text()); });
   page.on('requestfailed', (r) => errors.push('request failed: ' + r.url()));
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
-  await page.goto(`http://127.0.0.1:${server.address().port}/${path.relative(ROOT, __dirname).split(path.sep).join('/')}/scene/index.html?width=${W}&height=${H}&ss=${ss}`);
+  await page.goto(`http://127.0.0.1:${server.address().port}/${path.relative(ROOT, __dirname).split(path.sep).join('/')}/scene/index.html?width=${W}&height=${H}&ss=${ss}${args.noprobe ? '&noprobe=1' : ''}`);
   await page.waitForFunction('window.sceneReady === true', null, { timeout: 120000 }).catch((e) => { throw new Error('scene did not become ready: ' + e.message + '\n' + errors.join('\n')); });
   const glInfo = await page.evaluate(() => window.glInfo);
   if (!glInfo.webgl2) throw new Error('WebGL2 context not available');

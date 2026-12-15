@@ -1,6 +1,6 @@
 {
  "task_id": "BH-EDIT-01",
- "status": "animatic built; measured checks pass; awaiting independent review (no review decision recorded, edit not locked)",
+ "status": "correction round 1 applied (D1 crossing, D2 probe); awaiting independent re-review; D3/D4 pending round 2",
  "summary": "17-shot frame-accurate ledger (0..1440, 24 fps, 2.0-5.25 s shots), 10 narration lines from claims.json safe wording timed with real Kokoro am_michael durations (51.67 s of speech, last line ends 58.39 s), scene timeline driven by the ledger, 1440 proxy frames at 480x270, review/animatic.mp4 (voice + burned captions), contact sheet and measured report.",
  "decisions": [
   "narration condensed (speed 1.25) because full safe wording is about 75 s of speech; omitted details (C3 'about a fifth', C4 'underside', C5 'moving away dimmer' + 'Doppler beaming', C8 'as you near the horizon') are on screen instead; see narration.json wording_changes",
@@ -33,7 +33,7 @@
  "evidence_paths_and_hashes": [
   {
    "path": "productions/bh-doc/edit/shot-ledger.json",
-   "sha256": "f79f0717354cdea9338616f3808bc94cba8d882d8ae1580b69669e793ac1747a"
+   "sha256": "1e4da173315354c97ffe85795dfc8e8d1dae1ab634fb97e48a572d4a1097d8a5"
   },
   {
    "path": "productions/bh-doc/narration.json",
@@ -41,11 +41,11 @@
   },
   {
    "path": "productions/bh-doc/review/animatic.mp4",
-   "sha256": "126ab132d4fb81151fddeeea9d8cd58df53cd587c05a71acda4fbe71cfe279f2"
+   "sha256": "1ffccd43fc9432ea855c984236e7ac0e6791b959acc4f96394cf8725d7ec81b3"
   },
   {
    "path": "productions/bh-doc/review/animatic-contact.png",
-   "sha256": "aedca0a29055216212e00cff2ebffd5d163079de55b84748a5d3e7296201982c"
+   "sha256": "38cce8def89ea5fecd7bfa895278a3cb89f817b6ecb469cf2da6eea8a67ea4ff"
   },
   {
    "path": "productions/bh-doc/review/animatic.srt",
@@ -61,27 +61,35 @@
   },
   {
    "path": "productions/bh-doc/edit/animatic-report.json",
-   "sha256": "0edd6289b9cae61256fc38aa4583682f467c7218cffc5ca20f5cb73438932c6a"
+   "sha256": "ec10dcc59522cf2fa81ede1744bd3f293334f2360ae79a89010b9c51b9ebbe9e"
+  },
+  {
+   "path": "productions/bh-doc/edit/round1-fix-report.json",
+   "sha256": "def8bdc515cf9c1175c83af5537c319d0efb2d8d2456166931583eeea057e369"
+  },
+  {
+   "path": "productions/bh-doc/edit/round1-before.json",
+   "sha256": "2f55804023073c7332f3b17a271765d99189c512eabf2c5c5b8c27a1ee2b2f85"
   },
   {
    "path": "productions/bh-doc/scene/doc.js",
-   "sha256": "9715292fa290d42b745b2d169abfead50420409dc8a6314f9beb3e20f3188b2f"
+   "sha256": "60653cc17e098be4671bd151d3df497fad48df042250f0a107eb194ef132a37d"
   },
   {
    "path": "productions/bh-doc/scene/camera.js",
-   "sha256": "4456afdab440ee1979901babe5aa047e218cd17c596a1e90c3c70152be8d76be"
+   "sha256": "0359f8d105b2f6051d3b471cf6abb9a3ea03cc0bef9ad249712f0a59a23e181d"
   },
   {
    "path": "productions/bh-doc/scene/overlay.js",
-   "sha256": "05f6aab7e81777010667c565259b3eb86b4dd0392798078b48c1c3ec98304349"
+   "sha256": "050740a51e6ac1e28f055d6cf8277aee38e98212b2efd3b288bf91c48f9ccb69"
   },
   {
    "path": "productions/bh-doc/scene/scene.js",
-   "sha256": "de7c3b4058a7fe8e89cfd4ab9486bdb6e64bc21be0cf8313149c9babdb62f7bf"
+   "sha256": "a57169dc85707b9b8dfc28ad8736e1a2701f61b666a6721c92280da4f67429d5"
   },
   {
    "path": "productions/bh-doc/scene/shaders.js",
-   "sha256": "ae9f3299d6f35773c12883adb521a85526c54f877486f84330df3a25ba901dce"
+   "sha256": "3f104f417fc89a67237ff9a311b2c9cc3dd2a610bc0d2b529e99fe28c7bf7c81"
   },
   {
    "path": "productions/bh-doc/scene/index.html",
@@ -89,11 +97,11 @@
   },
   {
    "path": "productions/bh-doc/render.cjs",
-   "sha256": "c25dee3ecdfa6de123d12f33c5fb5354a0fbffca4f597ab7623e53ebbbdfe30f"
+   "sha256": "3e91a1ee7fb447b237530376387fac2b9b3a858ebe10e5832aa0be81371ef522"
   },
   {
    "path": "productions/bh-doc/edit/make_ledger.py",
-   "sha256": "5d50085e1625f3a16f8fe5e644a55f5d83236155b315ce5b0ae30948e642cd9f"
+   "sha256": "94ca76f4bdf7eaee9c10bb823eb65765deccfa1ed83f864f2b7c0351f1eade9e"
   },
   {
    "path": "productions/bh-doc/edit/tts_placeholder.py",
@@ -105,21 +113,26 @@
   },
   {
    "path": "productions/bh-doc/edit/measure_animatic.py",
-   "sha256": "995c829ae47f649f6cb7e9cd5205ce9217c1c208414d332e342885d4971a3304"
+   "sha256": "8dcade9e305b2c1ebc1e105e1fec0e316a2d1efe92f1064daf7e3cf0429ede39"
+  },
+  {
+   "path": "productions/bh-doc/edit/round1_fix_report.py",
+   "sha256": "6d8ce275f2c761d7e8a081f2e3b10b2029b7850e97faa828f60d92cb335a081f"
   },
   {
    "path": "productions/bh-doc/animatic-frames/ (1440 PNG, git-ignored)",
-   "sha256_of_per_frame_sha256": "c3d4dc9828ee6a528742e67f3486e10edee9e8c7861171b47ba5353600a09116"
+   "sha256_of_per_frame_sha256": "fe7b1e180f7b8c20f843ca18bdd716214ab0c0c1d98216c31aeaaa4e7deb4b86"
   }
  ],
  "open_defects": [
-  "horizon crossing (frames 1139-1150): shadow fills the frame and frame-to-frame luma change reaches 28 (median 3.8); looks like a quick fade-to-black rather than a calm crossing; needs construction/lookdev attention",
   "S07 (frames 474-482) and S17 start (1332-1342) are near-black by design; S01 title duplicates the first caption",
   "captions are cut from script text with proportional timing, not ASR-checked",
   "proxy text is hard to read at 480x270 (1080p layout scaled 0.25)",
   "voice is a placeholder at speed 1.25; final voice timing will move and could overflow lines L05/L08 (0.22-0.34 s margin to shot end)",
   "no sound design in the animatic, sound cues are planned only",
-  "star, galaxy, supernova, disk look and probe are the v3 shader baseline, not reference-matched (BH-BUILD-01)"
+  "star, galaxy, supernova, disk look and probe are the v3 shader baseline, not reference-matched (BH-BUILD-01)",
+  "round 1: banner and fading HUD overlap for frames 1152-1164 (HUD already faint); interior 'disk remnant' ring is a thick blurred white ring (lookdev, BH-BUILD-01)",
+  "D3 (S11/S12 cut vs narration) and D4 (disclosure hold) not yet addressed (rounds 2)"
  ],
  "lesson_candidates": [
   "none confirmed; observation: baseline v3 camera law r~(1-u)^(2/3) with beta clamp produces a one-frame wrong view at r=1 when time == crossing time (fixed here by entering the interior branch on the crossing frame)"

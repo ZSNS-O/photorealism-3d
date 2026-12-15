@@ -1,0 +1,687 @@
+{
+ "task_id": "BH-EDIT-01",
+ "round": 1,
+ "fixes": [
+  "D1 horizon crossing",
+  "D2 S13 probe reddening/dimming"
+ ],
+ "shot_boundaries_changed": false,
+ "d1": {
+  "change": [
+   "shaders.js: new uMix uniform; exterior ray trace and interior window are blended (mix 0->1 over crossing frame -0.3 s .. +0.3 s) instead of switching branch on one frame",
+   "shaders.js: interior window starts wider than the whole sphere (W 3.3 rad, was 2.25) so the outside universe is visible behind/around the camera from the first interior frame",
+   "camera.js: pre-crossing radius law r = 12.4^(1-u') with eased u' (was linear); shadow grows smoothly, no disk-sweep luma spike",
+   "doc.js: HUD and card fade over 0.8 s around the crossing (were removed on the crossing frame); banner is smaller (1.7 em, top 30 %) and fades in 0.35 s / out 0.6 s over a visible image",
+   "ledger: S15 lens [74,100] (was [95,100]) so the S14 -> S15 cut continues the same lens move; shot boundaries unchanged"
+  ],
+  "mean_luma_before": {
+   "1130": 92.03,
+   "1131": 92.93,
+   "1132": 93.37,
+   "1133": 94.01,
+   "1134": 94.99,
+   "1135": 94.58,
+   "1136": 92.45,
+   "1137": 88.39,
+   "1138": 81.87,
+   "1139": 68.6,
+   "1140": 53.07,
+   "1141": 44.18,
+   "1142": 40.47,
+   "1143": 38.28,
+   "1144": 35.08,
+   "1145": 32.62,
+   "1146": 30.28,
+   "1147": 28.09,
+   "1148": 27.86,
+   "1149": 27.39,
+   "1150": 10.27,
+   "1151": 7.52,
+   "1152": 5.54,
+   "1153": 4.55,
+   "1154": 3.99,
+   "1155": 3.39,
+   "1156": 3.05,
+   "1157": 2.88,
+   "1158": 2.79,
+   "1159": 2.76,
+   "1160": 2.75,
+   "1161": 2.75,
+   "1162": 2.74,
+   "1163": 2.74,
+   "1164": 2.74,
+   "1165": 2.74,
+   "1166": 2.74,
+   "1167": 2.74,
+   "1168": 2.74,
+   "1169": 2.74,
+   "1170": 3.46,
+   "1171": 3.53,
+   "1172": 3.66,
+   "1173": 3.91,
+   "1174": 4.25,
+   "1175": 4.71
+  },
+  "mean_luma_after": {
+   "1130": 42.98,
+   "1131": 41.52,
+   "1132": 40.58,
+   "1133": 39.74,
+   "1134": 38.68,
+   "1135": 37.7,
+   "1136": 36.45,
+   "1137": 34.98,
+   "1138": 34.04,
+   "1139": 33.06,
+   "1140": 31.74,
+   "1141": 30.48,
+   "1142": 29.62,
+   "1143": 28.37,
+   "1144": 29.08,
+   "1145": 30.76,
+   "1146": 32.51,
+   "1147": 34.17,
+   "1148": 33.41,
+   "1149": 33.9,
+   "1150": 35.22,
+   "1151": 37.06,
+   "1152": 38.81,
+   "1153": 40.39,
+   "1154": 42.53,
+   "1155": 44.87,
+   "1156": 47.33,
+   "1157": 49.87,
+   "1158": 52.15,
+   "1159": 53.69,
+   "1160": 54.56,
+   "1161": 54.44,
+   "1162": 54.2,
+   "1163": 54.59,
+   "1164": 55.53,
+   "1165": 56.67,
+   "1166": 58.06,
+   "1167": 59.54,
+   "1168": 60.51,
+   "1169": 60.02,
+   "1170": 58.09,
+   "1171": 55.36,
+   "1172": 51.33,
+   "1173": 47.09,
+   "1174": 43.75,
+   "1175": 41.31
+  },
+  "max_abs_luma_step_1130_1175_before": 17.12,
+  "max_abs_luma_step_1130_1175_after": 4.24,
+  "step_1149_to_1150_before": -17.12,
+  "step_1149_to_1150_after": 1.32,
+  "step_1169_to_1170_cut_after": -1.93
+ },
+ "d2": {
+  "change": "doc.js freezingProbe: rp = 1 + 11 exp(-tl/0.75) (was /1.8): probe reaches ~1.07 rs at the end of S13; intensity 60 g^4 and temperature 8000 g^2+1800 K unchanged formulas",
+  "method": "peak-pixel RGB of the probe (max of probe-only contribution, frame minus same frame rendered with --noprobe 1)",
+  "probe_before": [
+   {
+    "frame": 1014,
+    "detected": true,
+    "centroid_px": [
+     339.2,
+     87.1
+    ],
+    "peak_pixel_rgb_in_frame": [
+     255.0,
+     255.0,
+     255.0
+    ],
+    "peak_delta_luma": 759,
+    "contribution_rgb_weighted_mean": [
+     53.8,
+     55.4,
+     58.7
+    ],
+    "contribution_total": 74304,
+    "n_px": 5303
+   },
+   {
+    "frame": 1020,
+    "detected": true,
+    "centroid_px": [
+     324.8,
+     93.6
+    ],
+    "peak_pixel_rgb_in_frame": [
+     253.0,
+     254.0,
+     254.0
+    ],
+    "peak_delta_luma": 758,
+    "contribution_rgb_weighted_mean": [
+     72.6,
+     74.5,
+     78.4
+    ],
+    "contribution_total": 53523,
+    "n_px": 3563
+   },
+   {
+    "frame": 1026,
+    "detected": true,
+    "centroid_px": [
+     317.2,
+     96.4
+    ],
+    "peak_pixel_rgb_in_frame": [
+     254.0,
+     255.0,
+     255.0
+    ],
+    "peak_delta_luma": 756,
+    "contribution_rgb_weighted_mean": [
+     48.9,
+     50.3,
+     53.3
+    ],
+    "contribution_total": 84847,
+    "n_px": 5936
+   },
+   {
+    "frame": 1032,
+    "detected": true,
+    "centroid_px": [
+     310.4,
+     98.4
+    ],
+    "peak_pixel_rgb_in_frame": [
+     254.0,
+     255.0,
+     255.0
+    ],
+    "peak_delta_luma": 757,
+    "contribution_rgb_weighted_mean": [
+     50.2,
+     51.8,
+     54.9
+    ],
+    "contribution_total": 87692,
+    "n_px": 5953
+   },
+   {
+    "frame": 1038,
+    "detected": true,
+    "centroid_px": [
+     304.2,
+     101.2
+    ],
+    "peak_pixel_rgb_in_frame": [
+     254.0,
+     255.0,
+     255.0
+    ],
+    "peak_delta_luma": 753,
+    "contribution_rgb_weighted_mean": [
+     61.3,
+     63.1,
+     66.8
+    ],
+    "contribution_total": 73280,
+    "n_px": 4707
+   },
+   {
+    "frame": 1044,
+    "detected": true,
+    "centroid_px": [
+     294.7,
+     107.1
+    ],
+    "peak_pixel_rgb_in_frame": [
+     254.0,
+     254.0,
+     255.0
+    ],
+    "peak_delta_luma": 733,
+    "contribution_rgb_weighted_mean": [
+     97.0,
+     103.5,
+     111.5
+    ],
+    "contribution_total": 44046,
+    "n_px": 2151
+   },
+   {
+    "frame": 1050,
+    "detected": true,
+    "centroid_px": [
+     293.3,
+     106.9
+    ],
+    "peak_pixel_rgb_in_frame": [
+     251.0,
+     252.0,
+     254.0
+    ],
+    "peak_delta_luma": 652,
+    "contribution_rgb_weighted_mean": [
+     65.8,
+     83.3,
+     98.8
+    ],
+    "contribution_total": 43385,
+    "n_px": 2431
+   },
+   {
+    "frame": 1056,
+    "detected": true,
+    "centroid_px": [
+     286.6,
+     110.7
+    ],
+    "peak_pixel_rgb_in_frame": [
+     249.0,
+     250.0,
+     252.0
+    ],
+    "peak_delta_luma": 644,
+    "contribution_rgb_weighted_mean": [
+     73.4,
+     91.8,
+     108.5
+    ],
+    "contribution_total": 42040,
+    "n_px": 2216
+   },
+   {
+    "frame": 1062,
+    "detected": true,
+    "centroid_px": [
+     276.4,
+     117.4
+    ],
+    "peak_pixel_rgb_in_frame": [
+     253.0,
+     254.0,
+     255.0
+    ],
+    "peak_delta_luma": 586,
+    "contribution_rgb_weighted_mean": [
+     84.0,
+     112.4,
+     139.0
+    ],
+    "contribution_total": 30403,
+    "n_px": 831
+   },
+   {
+    "frame": 1068,
+    "detected": true,
+    "centroid_px": [
+     270.9,
+     119.7
+    ],
+    "peak_pixel_rgb_in_frame": [
+     251.0,
+     252.0,
+     253.0
+    ],
+    "peak_delta_luma": 634,
+    "contribution_rgb_weighted_mean": [
+     72.9,
+     93.8,
+     113.4
+    ],
+    "contribution_total": 40936,
+    "n_px": 1737
+   },
+   {
+    "frame": 1074,
+    "detected": true,
+    "centroid_px": [
+     269.1,
+     120.6
+    ],
+    "peak_pixel_rgb_in_frame": [
+     226.0,
+     228.0,
+     233.0
+    ],
+    "peak_delta_luma": 681,
+    "contribution_rgb_weighted_mean": [
+     70.8,
+     90.0,
+     107.9
+    ],
+    "contribution_total": 51242,
+    "n_px": 2182
+   },
+   {
+    "frame": 1080,
+    "detected": true,
+    "centroid_px": [
+     268.5,
+     120.7
+    ],
+    "peak_pixel_rgb_in_frame": [
+     252.0,
+     252.0,
+     254.0
+    ],
+    "peak_delta_luma": 592,
+    "contribution_rgb_weighted_mean": [
+     58.9,
+     78.8,
+     97.3
+    ],
+    "contribution_total": 59891,
+    "n_px": 2665
+   },
+   {
+    "frame": 1086,
+    "detected": true,
+    "centroid_px": [
+     269.2,
+     120.2
+    ],
+    "peak_pixel_rgb_in_frame": [
+     250.0,
+     250.0,
+     251.0
+    ],
+    "peak_delta_luma": 696,
+    "contribution_rgb_weighted_mean": [
+     87.9,
+     98.7,
+     109.0
+    ],
+    "contribution_total": 79489,
+    "n_px": 3059
+   },
+   {
+    "frame": 1092,
+    "detected": true,
+    "centroid_px": [
+     268.9,
+     120.1
+    ],
+    "peak_pixel_rgb_in_frame": [
+     249.0,
+     249.0,
+     250.0
+    ],
+    "peak_delta_luma": 727,
+    "contribution_rgb_weighted_mean": [
+     104.2,
+     104.7,
+     107.0
+    ],
+    "contribution_total": 94543,
+    "n_px": 3414
+   },
+   {
+    "frame": 1098,
+    "detected": true,
+    "centroid_px": [
+     267.7,
+     120.4
+    ],
+    "peak_pixel_rgb_in_frame": [
+     249.0,
+     248.0,
+     249.0
+    ],
+    "peak_delta_luma": 733,
+    "contribution_rgb_weighted_mean": [
+     106.9,
+     106.4,
+     107.6
+    ],
+    "contribution_total": 105791,
+    "n_px": 3674
+   }
+  ],
+  "probe_after": [
+   {
+    "frame": 1014,
+    "t_s": 42.25,
+    "peak_pixel_rgb": [
+     255,
+     255,
+     255
+    ],
+    "peak_pixel_luma": 255.0,
+    "probe_pixels_over_threshold": 5303,
+    "centroid_px": [
+     339.2,
+     87.1
+    ]
+   },
+   {
+    "frame": 1020,
+    "t_s": 42.5,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     254
+    ],
+    "peak_pixel_luma": 253.8,
+    "probe_pixels_over_threshold": 4884,
+    "centroid_px": [
+     309.4,
+     100.5
+    ]
+   },
+   {
+    "frame": 1026,
+    "t_s": 42.75,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     255
+    ],
+    "peak_pixel_luma": 253.9,
+    "probe_pixels_over_threshold": 1496,
+    "centroid_px": [
+     283.5,
+     112.4
+    ]
+   },
+   {
+    "frame": 1032,
+    "t_s": 43.0,
+    "peak_pixel_rgb": [
+     249,
+     250,
+     252
+    ],
+    "peak_pixel_luma": 249.9,
+    "probe_pixels_over_threshold": 703,
+    "centroid_px": [
+     262.1,
+     122.8
+    ]
+   },
+   {
+    "frame": 1038,
+    "t_s": 43.25,
+    "peak_pixel_rgb": [
+     252,
+     252,
+     253
+    ],
+    "peak_pixel_luma": 252.1,
+    "probe_pixels_over_threshold": 579,
+    "centroid_px": [
+     245.9,
+     131.3
+    ]
+   },
+   {
+    "frame": 1044,
+    "t_s": 43.5,
+    "peak_pixel_rgb": [
+     251,
+     251,
+     252
+    ],
+    "peak_pixel_luma": 251.1,
+    "probe_pixels_over_threshold": 927,
+    "centroid_px": [
+     237.8,
+     135.0
+    ]
+   },
+   {
+    "frame": 1050,
+    "t_s": 43.75,
+    "peak_pixel_rgb": [
+     247,
+     247,
+     247
+    ],
+    "peak_pixel_luma": 247.0,
+    "probe_pixels_over_threshold": 866,
+    "centroid_px": [
+     235.2,
+     136.4
+    ]
+   },
+   {
+    "frame": 1056,
+    "t_s": 44.0,
+    "peak_pixel_rgb": [
+     248,
+     247,
+     246
+    ],
+    "peak_pixel_luma": 247.1,
+    "probe_pixels_over_threshold": 691,
+    "centroid_px": [
+     233.8,
+     137.1
+    ]
+   },
+   {
+    "frame": 1062,
+    "t_s": 44.25,
+    "peak_pixel_rgb": [
+     247,
+     244,
+     241
+    ],
+    "peak_pixel_luma": 244.4,
+    "probe_pixels_over_threshold": 155,
+    "centroid_px": [
+     234.0,
+     137.1
+    ]
+   },
+   {
+    "frame": 1068,
+    "t_s": 44.5,
+    "peak_pixel_rgb": [
+     240,
+     232,
+     223
+    ],
+    "peak_pixel_luma": 233.1,
+    "probe_pixels_over_threshold": 152,
+    "centroid_px": [
+     234.0,
+     137.1
+    ]
+   },
+   {
+    "frame": 1074,
+    "t_s": 44.75,
+    "peak_pixel_rgb": [
+     226,
+     208,
+     184
+    ],
+    "peak_pixel_luma": 210.1,
+    "probe_pixels_over_threshold": 150,
+    "centroid_px": [
+     235.6,
+     136.3
+    ]
+   },
+   {
+    "frame": 1080,
+    "t_s": 45.0,
+    "peak_pixel_rgb": [
+     213,
+     182,
+     136
+    ],
+    "peak_pixel_luma": 185.3,
+    "probe_pixels_over_threshold": 159,
+    "centroid_px": [
+     237.8,
+     135.4
+    ]
+   },
+   {
+    "frame": 1086,
+    "t_s": 45.25,
+    "peak_pixel_rgb": [
+     180,
+     129,
+     71
+    ],
+    "peak_pixel_luma": 135.7,
+    "probe_pixels_over_threshold": 161,
+    "centroid_px": [
+     240.3,
+     134.2
+    ]
+   },
+   {
+    "frame": 1092,
+    "t_s": 45.5,
+    "peak_pixel_rgb": [
+     140,
+     82,
+     33
+    ],
+    "peak_pixel_luma": 90.8,
+    "probe_pixels_over_threshold": 146,
+    "centroid_px": [
+     241.6,
+     133.5
+    ]
+   },
+   {
+    "frame": 1098,
+    "t_s": 45.75,
+    "peak_pixel_rgb": [
+     101,
+     51,
+     17
+    ],
+    "peak_pixel_luma": 59.2,
+    "probe_pixels_over_threshold": 121,
+    "centroid_px": [
+     243.0,
+     132.9
+    ]
+   }
+  ]
+ },
+ "frames_inspected": [
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001136.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001142.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001146.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001148.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001150.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001152.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001154.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001158.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001162.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001166.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001170.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001176.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001014.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001038.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001062.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001086.png",
+  "/home/user/photorealism-3d/.claude/worktrees/agent-ad052d7f473993966/productions/bh-doc/animatic-frames/001098.png",
+  "review/animatic-contact.png (decoded from the new MP4)"
+ ]
+}

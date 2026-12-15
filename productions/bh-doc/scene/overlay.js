@@ -30,7 +30,7 @@ const css = `
 #ov .hud .s{font-family:Inter;font-size:.75em;color:#d9cfc2}
 #ov .hud .bar{width:14em;height:.35em;background:rgba(255,255,255,.15);margin-left:auto;margin-top:.4em}
 #ov .hud .bar div{height:100%;background:#e0a96d}
-#ov .banner{position:absolute;left:0;right:0;top:45%;text-align:center;font-family:'Inter Display';font-weight:300;font-size:3.0em;letter-spacing:.35em;text-transform:uppercase;text-shadow:0 0 1em rgba(255,140,60,.8)}
+#ov .banner{position:absolute;left:0;right:0;top:30%;text-align:center;font-family:'Inter Display';font-weight:400;font-size:1.7em;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 0 .6em #000,0 0 .2em #000}
 #ov .end{position:absolute;left:0;right:0;top:9%;text-align:center}
 #ov .end .a{font-family:'Inter Display';font-weight:200;font-size:4.6em;letter-spacing:.35em;padding-left:.35em}
 #ov .end .b{font-size:1.4em;font-weight:300;margin-top:.5em;color:#d9cfc2}

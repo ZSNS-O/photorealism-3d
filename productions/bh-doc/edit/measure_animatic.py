@@ -108,6 +108,10 @@ R["motion"] = {"mean_abs_luma_diff_at_cuts": {str(c): round(dif[c], 2) for c in 
                "largest_non_cut_frame_diffs": [{"frame": i, "shot": by_f[i], "diff": round(d, 2)} for d, i in nc],
                "median_non_cut_diff": round(float(np.median([dif[i] for i in range(1, len(dif)) if i not in cuts])), 3)}
 del Y
+steps = lambda a, b: [round(lum[f] - lum[f - 1], 2) for f in range(a, b)]
+st = steps(1105, 1170) + steps(1171, 1254)
+R["luma_step_inside_S14_S15"] = {"max_abs_step_mean_luma_of_255": round(max(abs(x) for x in st), 2), "step_at_S14_S15_cut_1169_to_1170": round(lum[1170] - lum[1169], 2), "limit": 12}
+if max(abs(x) for x in st) > 12: fails.append("mean-luma step > 12 inside S14/S15")
 
 # ---------- 4. encoded file ----------
 mp4 = HERE / "review/animatic.mp4"

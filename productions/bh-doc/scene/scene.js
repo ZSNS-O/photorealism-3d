@@ -7,6 +7,7 @@ import { initOverlay, updateOverlay } from './overlay.js';
 const q = new URLSearchParams(location.search);
 const W = +q.get('width') || 480, H = +q.get('height') || 270;
 const SS = +q.get('ss') || 1; // supersample factor for the trace pass
+const NOPROBE = q.get('noprobe') === '1'; // measurement aid only: renders the frame without the probe so its contribution can be isolated by subtraction
 
 const canvas = document.createElement('canvas');
 document.body.appendChild(canvas);
@@ -33,7 +34,7 @@ const mat = (frag, uniforms) => new THREE.ShaderMaterial({ glslVersion: THREE.GL
 const traceU = {
   uRes: { value: new THREE.Vector2(sceneRT.width, sceneRT.height) }, uPos: { value: new THREE.Vector3() },
   uFwd: { value: new THREE.Vector3() }, uRight: { value: new THREE.Vector3() }, uUp: { value: new THREE.Vector3() },
-  uTanHalf: { value: 0.5 }, uBeta: { value: 0 }, uTime: { value: 0 }, uInside: { value: 0 }, uExposure: { value: 1 },
+  uTanHalf: { value: 0.5 }, uBeta: { value: 0 }, uTime: { value: 0 }, uInside: { value: 0 }, uMix: { value: 0 }, uExposure: { value: 1 },
   uJitter: { value: new THREE.Vector2() },
   uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 }, uProbeStretch: { value: 1 },
   uMode: { value: 0 }, uDisk: { value: 1 }, uStarR: { value: 1 }, uStarT: { value: 4000 }, uStarI: { value: 1 }, uFlash: { value: 0 }, uShell: { value: 0 },
@@ -59,12 +60,13 @@ window.renderFrame = (frame) => {
   traceU.uPos.value.set(...c.pos); traceU.uFwd.value.set(...f); traceU.uRight.value.set(...r2); traceU.uUp.value.set(...u2);
   traceU.uTanHalf.value = Math.tan((c.fov * Math.PI / 180) / 2);
   traceU.uBeta.value = c.beta;
-  if (c.probe) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; traceU.uProbeStretch.value = c.probe.stretch || 1; } else traceU.uProbeI.value = 0;
+  if (c.probe && !NOPROBE) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; traceU.uProbeStretch.value = c.probe.stretch || 1; } else traceU.uProbeI.value = 0;
   traceU.uMode.value = c.mode; traceU.uDisk.value = c.disk;
   if (c.star) { traceU.uStarR.value = c.star.R; traceU.uStarT.value = c.star.T; traceU.uStarI.value = c.star.I; }
   traceU.uFlash.value = c.flash; traceU.uShell.value = c.shell;
   traceU.uTime.value = t;
   traceU.uInside.value = c.inside || 0;
+  traceU.uMix.value = c.mix || 0;
   traceU.uExposure.value = 1.0;
   pass(traceM, sceneRT);
   let src = sceneRT;

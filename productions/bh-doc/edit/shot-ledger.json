@@ -611,7 +611,7 @@
    "action": "Your point of view: first-person dive toward the horizon with a HUD, then the horizon is crossed without any wall or flash.",
    "camera": {
     "position": "12.4 rs falling to 1 rs (horizon) at frame 1150, elevation 8 to 10 deg",
-    "move": "dive at a constant rate in film time (r falls linearly 12.4 to 1 rs; illustrative time law, the HUD speed is the free-fall value at each radius), shake rising to 0.012; after the crossing the camera starts a slow 3 s turn to look back along the infall path (turn runs from horizon_cross_frame+7 to +79 frames, finishing inside S15)",
+    "move": "dive with a geometric radius law (r = 12.4^(1-u'), u' an eased time; illustrative time law, the HUD speed is the free-fall value at each radius), shake rising to 0.012; after the crossing the camera starts a slow 3 s turn to look back along the infall path (turn runs from horizon_cross_frame+7 to +79 frames, finishing inside S15)",
     "fov_deg": [
      60,
      72
@@ -661,12 +661,12 @@
     "position": "inside the horizon, radius 0.92 to 0.57 rs (falling), looking back along the infall path",
     "move": "continuation of the dive path, ultra-wide lens",
     "fov_deg": [
-     95,
+     74,
      100
     ],
     "fov_note": "vertical FOV, interpolated with smoothstep across the shot",
     "focal_length_mm_full_frame_equiv": [
-     11.0,
+     15.9,
      10.1
     ]
    },
@@ -688,7 +688,7 @@
    "claims": [
     "C9"
    ],
-   "continuity": "Direct continuation of the S14 camera path; lens widens to 95 deg so the window reads clearly.",
+   "continuity": "Direct continuation of the S14 camera path; lens starts at 74 deg (S14 ends at 72) and widens to 100 deg so the cut is a continuation of the same move.",
    "acceptance": "Window visibly shrinks and reddens; countdown labelled as film-time compressed."
   },
   {

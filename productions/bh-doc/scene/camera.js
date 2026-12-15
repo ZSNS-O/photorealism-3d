@@ -12,7 +12,8 @@ const scale = (a, s) => a.map((x) => x * s);
 
 // d = { t0: dive start, tc: horizon crossing, ts: singularity } in film seconds.
 export function radiusAt(t, d) {
-  if (t <= d.tc) { const u = clamp01((t - d.t0) / (d.tc - d.t0)); return 1 + (R_START - 1) * (1 - u); }
+  if (t <= d.tc) { const u = clamp01((t - d.t0) / (d.tc - d.t0)); const uu = u + 0.6 * Math.sin(2 * Math.PI * u) / (2 * Math.PI);   // eases the zoom rate (x0.4 at mid-dive) so the disk leaves the frame gradually
+    return Math.pow(R_START, 1 - uu); }   // geometric approach: smooth zoom, the shadow grows smoothly into the crossing
   const w = clamp01((t - d.tc) / (d.ts - d.tc));
   return Math.max(0, Math.pow(1 - w, 2 / 3));
 }

@@ -15,7 +15,8 @@ uniform vec3 uFwd, uRight, uUp;
 uniform float uTanHalf;  // tan(fov/2)
 uniform float uBeta;     // infall speed vs. static observers
 uniform float uTime;     // film seconds
-uniform float uInside;   // 0 outside, 0..1 progress from horizon to singularity
+uniform float uInside;   // 0..1 progress from horizon to singularity (interior view)
+uniform float uMix;      // 0 = exterior ray trace only, 1 = interior view only; blended over the crossing
 uniform float uExposure;
 uniform vec2 uJitter;
 uniform vec3 uProbe; uniform float uProbeI, uProbeT;  // small glowing probe
@@ -228,40 +229,44 @@ void main(){
     col = starScene(uPos, d);
   } else if (uMode == 2) {
     col = galaxyScene(uPos, d);
-  } else if (uInside <= 0.0) {
-    float dop;
-    // Rays leave the camera along d; the infall boost is along nIn.
-    vec3 ds = aberrate(d, nIn, uBeta, dop);
-    vec3 ro = uPos * max(1.0, 1.035/r);
-    float shadow;
-    col = trace(ro, ds, shadow);
-    // Doppler + gravitational blueshift shift brightness modestly (kept bounded for display).
-    float g = clamp(dop / sqrt(max(1.0 - 1.0/max(r,1.04), 0.05)), 0.3, 3.0);
-    col *= pow(g, 1.5);
-    col = mix(col, col*vec3(1.0,0.92,0.85), clamp(1.0-g,0.0,1.0)) ;
   } else {
-    // Inside the horizon (illustrative): the outside universe is squeezed into a
-    // shrinking, reddening window behind the infalling observer.
-    vec3 nOut = -nIn;
-    float W = mix(2.25, 0.0, pow(uInside, 0.75));
-    float a = acos(clamp(dot(d, nOut), -1.0, 1.0));
-    col = vec3(0);
-    if (a < W) {
-      float q = a / max(W, 1e-3);
-      vec3 perp = normalize(d - dot(d,nOut)*nOut + 1e-6);
-      float a2 = q * 2.6;
-      vec3 sd = normalize(cos(a2)*nOut + sin(a2)*perp);
-      vec3 s = sky(sd) * 2.0;
-      // remnant of the disk as a thin ring near the window edge
-      float ring = exp(-pow((a - 0.86*W)/(0.005 + 0.014*W), 2.0));
-      float swirl = 0.6 + 0.4*fbm(vec3(atan(perp.y, perp.x)*3.0, uTime*0.6, q*6.0));
-      s += blackbody(6000.0 - 3500.0*uInside) * ring * swirl * 1.1;
-      float red = uInside;
-      s *= mix(vec3(1.0), vec3(1.25, 0.55, 0.3), red) * (1.0 - 0.75*red);
-      col = s;
+    vec3 colO = vec3(0), colI = vec3(0);
+    if (uMix < 1.0) {
+      float dop;
+      // Rays leave the camera along d; the infall boost is along nIn.
+      vec3 ds = aberrate(d, nIn, uBeta, dop);
+      vec3 ro = uPos * max(1.0, 1.035/r);
+      float shadow;
+      colO = trace(ro, ds, shadow);
+      // Doppler + gravitational blueshift shift brightness modestly (kept bounded for display).
+      float g = clamp(dop / sqrt(max(1.0 - 1.0/max(r,1.04), 0.05)), 0.3, 3.0);
+      colO *= pow(g, 1.5);
+      colO = mix(colO, colO*vec3(1.0,0.92,0.85), clamp(1.0-g,0.0,1.0)) ;
     }
-    float glow = exp(-pow((a - W)*16.0, 2.0)) * (1.0 - uInside);
-    col += vec3(1.0,0.55,0.3) * glow * 0.10;
+    if (uMix > 0.0) {
+      // Inside the horizon (illustrative): the outside universe is squeezed into a
+      // shrinking, reddening window behind the infalling observer. The window starts wider than the
+      // whole sphere (W > pi) so the outside is visible from the first interior frame.
+      vec3 nOut = -nIn;
+      float W = mix(3.3, 0.0, pow(uInside, 0.75));
+      float a = acos(clamp(dot(d, nOut), -1.0, 1.0));
+      if (a < W) {
+        float q = a / max(W, 1e-3);
+        vec3 perp = normalize(d - dot(d,nOut)*nOut + 1e-6);
+        float a2 = q * 2.6;
+        vec3 sd = normalize(cos(a2)*nOut + sin(a2)*perp);
+        vec3 s = sky(sd) * 2.0;
+        // remnant of the disk as a thin ring near the window edge
+        float ring = exp(-pow((a - 0.86*W)/(0.005 + 0.014*W), 2.0));
+        float swirl = 0.6 + 0.4*fbm(vec3(atan(perp.y, perp.x)*3.0, uTime*0.6, q*6.0));
+        s += blackbody(6000.0 - 3500.0*uInside) * ring * swirl * 1.1;
+        float red = uInside;
+        s *= mix(vec3(1.0), vec3(1.25, 0.55, 0.3), red) * (1.0 - 0.75*red);
+        colI = s;
+      }
+      colI += vec3(1.0,0.55,0.3) * exp(-pow((a - W)*16.0, 2.0)) * (1.0 - uInside) * 0.10;
+    }
+    col = mix(colO, colI, uMix);
   }
   fragColor = vec4(col * uExposure, 1.0);
 }`;

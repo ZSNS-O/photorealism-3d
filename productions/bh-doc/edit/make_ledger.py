@@ -98,17 +98,17 @@ shot(id="S13-watcher",start=1014,end=1104,chapter="05 Two points of view",beat="
  acc="Probe visibly reddens and dims; on-screen text says slow/red/fade, never 'stops forever' (C8 do_not_say).")
 shot(id="S14-dive",start=1104,end=1170,chapter="06 The fall",beat="7 Crossing",size="first-person POV, wide",
  action="Your point of view: first-person dive toward the horizon with a HUD, then the horizon is crossed without any wall or flash.",
- pos="12.4 rs falling to 1 rs (horizon) at frame 1150, elevation 8 to 10 deg",move="dive at a constant rate in film time (r falls linearly 12.4 to 1 rs; illustrative time law, the HUD speed is the free-fall value at each radius), shake rising to 0.012; after the crossing the camera starts a slow 3 s turn to look back along the infall path (turn runs from horizon_cross_frame+7 to +79 frames, finishing inside S15)",fov=[60,72],
+ pos="12.4 rs falling to 1 rs (horizon) at frame 1150, elevation 8 to 10 deg",move="dive with a geometric radius law (r = 12.4^(1-u'), u' an eased time; illustrative time law, the HUD speed is the free-fall value at each radius), shake rising to 0.012; after the crossing the camera starts a slow 3 s turn to look back along the infall path (turn runs from horizon_cross_frame+7 to +79 frames, finishing inside S15)",fov=[60,72],
  heroes=["black-hole","accretion-disk","starfield"],gfx=["chapter card 06 The fall","HUD: distance (rs), speed vs local static observer, horizon bar","card 'Your clock keeps ticking normally'","banner 'Event horizon crossed' at frame 1150","tag COMPUTED LIGHT PATHS"],
  sound=["heartbeat-like pulse speeding up","at the crossing: the sound drops out for 0.5 s, no sting"],lines=["L09"],claims=["C8"],
  cont="Hard cut from S13: the viewpoint switches from the friend to you. Camera path continues unbroken into S15 (only the lens changes).",
  acc="HUD readable; crossing frame matches events.horizon_cross_frame; no flash or visible wall at the crossing.")
 shot(id="S15-interior",start=1170,end=1254,chapter="06 The fall",beat="8 Inside and the end",size="wide, looking back",
  action="Inside the horizon (illustration): the whole outside universe is a shrinking, reddening circle behind you.",
- pos="inside the horizon, radius 0.92 to 0.57 rs (falling), looking back along the infall path",move="continuation of the dive path, ultra-wide lens",fov=[95,100],
+ pos="inside the horizon, radius 0.92 to 0.57 rs (falling), looking back along the infall path",move="continuation of the dive path, ultra-wide lens",fov=[74,100],
  heroes=["starfield","black-hole"],gfx=["card 'Inside, every path leads inward'","countdown 'TIME TO SINGULARITY, YOUR CLOCK' from about 0:26 (film time compressed)","tag ILLUSTRATION - VIEW INSIDE THE HORIZON"],
  sound=["muffled low drone; the outside sounds shrink to a thin high tone"],lines=["L10"],claims=["C9"],
- cont="Direct continuation of the S14 camera path; lens widens to 95 deg so the window reads clearly.",
+ cont="Direct continuation of the S14 camera path; lens starts at 74 deg (S14 ends at 72) and widens to 100 deg so the cut is a continuation of the same move.",
  acc="Window visibly shrinks and reddens; countdown labelled as film-time compressed.")
 shot(id="S16-singularity",start=1254,end=1332,chapter="06 The fall",beat="8 Inside and the end",size="tight, looking back",
  action="Closer on the shrinking window: the universe collapses to a point as the singularity is reached.",
