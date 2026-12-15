@@ -2,9 +2,9 @@
   "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; not the author w-c-sonnet-01; construction files not edited)",
   "reviewed_commit": "6fc2cae (branch HEAD da23b3a only adds decisions D6-D9; no animatic, ledger, narration or scene file differs between the two)",
   "task": "BH-EDIT-01 editorial lock review (480x270 timed animatic)",
-  "round": 3,
-  "decision": "changes_requested",
-  "decision_reason": "4 major defects block editorial lock (horizon-crossing pop to black; S13 probe never reddens/fades; S11->S12 cut contradicts the narration for 1.3 s; fact/illustration disclosure cannot be read in its 3.0 s hold). No critical defects. Structure, shot variety, camera variety, screen-direction continuity and facts are sound; the fixes are local. Correct the two highest-impact picture defects (D1, D2) in round 1, the two edit/graphics defects (D3, D4) in round 2, minors in round 3 if budget remains; no major may be waived.",
+  "round": 4,
+  "decision": "approved",
+  "decision_reason": "Round 4: D12 resolved on the panel pixels; no critical or major defect remains. Editorial lock granted for the 17-shot ledger, 1440 frames, 24 fps, 60.0 s; remaining minors are carried to BH-BUILD-01 / BH-AUDIO-01.",
   "evidence_inspected": {
     "media": "review/animatic.mp4 sha256 126ab132... equals the author's recorded hash. ffprobe: h264 480x270 yuv420p, r_frame_rate 24/1, nb_read_frames (counted) 1440, duration 60.000000 s; aac 48 kHz mono 60.000000 s; full decode (ffmpeg -f null) exit 0, no stderr.",
     "frames": "101 frames extracted from the mp4 with ffmpeg: first, +12, middle, -13, last of every shot, the frame before every cut, every 4th frame 1120-1180, and every frame 1144-1153. Per-shot contact sheets and enlarged 2x crops opened with Read. Also opened review/animatic-contact.png.",
@@ -85,7 +85,8 @@
       "round_to_fix": 2,
       "status_after_round1": "open, unchanged",
       "status_after_round2": "open, unchanged (major)",
-      "status_after_round3": "readability/hold resolved (5.0 s, 19 body words); content regression raised as D12 (major)"
+      "status_after_round3": "readability/hold resolved (5.0 s, 19 body words); content regression raised as D12 (major)",
+      "status_after_round4": "resolved (5.0 s hold, 19 body words, boundary content restored by D12 fix)"
     },
     {
       "id": "D5",
@@ -366,7 +367,8 @@
       "suspected_cause": "hypothesis: the 22-word budget (5.0 s at 240 wpm) was spent on production notes instead of boundary items.",
       "owner": "w-c-sonnet-01 (scene/overlay.js, doc.js S17 text, ledger graphics)",
       "proposed_fix": "Text-only change inside the same 5.0 s / about 20-word budget and the same layout, for example: 'Computed: light paths around the black hole. Illustrative: star, supernova, galaxy, disk detail, the view inside the horizon, the probe.' (about 20 words). Move 'voice and sound: placeholders' and 'sources' to the credits/description, or keep sources as a small line outside the count. No other frame, boundary or audio changes; re-measure f1320-1439 hold and the caption-band clearance; I need to re-read the panel frame only.",
-      "round_to_fix": "4 (needs L0 authorisation beyond the default three rounds), or L0 may amend the brief requirement by recorded decision"
+      "round_to_fix": "4 (needs L0 authorisation beyond the default three rounds), or L0 may amend the brief requirement by recorded decision",
+      "status_after_round4": "resolved"
     },
     "checks": {
       "N4": {
@@ -432,6 +434,71 @@
       "numpy gray decode of all 1440 frames: luma step 1130-1175, ring bright-fraction 1150-1317, within-shot frame diffs, cut diffs, panel pixel strength 1316-1439",
       "ffmpeg select PNGs: S17 f1300-1439, interior every 12 frames, card frames, S11 850-899; probe peak RGB in S13; audio RMS segmentation of the mp4",
       "python ledger comparison vs 7e0e080; git diff of narration.json, caption-cues.json, animatic.srt, scene/doc.js, scene/overlay.js; sha256sum"
+    ]
+  },
+  "decision_history": [
+    {
+      "round": "0 (initial)",
+      "decision": "changes_requested",
+      "majors": "D1, D2, D3, D4"
+    },
+    {
+      "round": "1 re-review (298acd0)",
+      "decision": "changes_requested",
+      "majors": "D3, D4, N1 (D1, D2 resolved)"
+    },
+    {
+      "round": "2 re-review (4a70b15)",
+      "decision": "changes_requested",
+      "majors": "D4 (N1, D3 resolved)"
+    },
+    {
+      "round": "3 final (034d847)",
+      "decision": "changes_requested",
+      "majors": "D12 (D4 readability resolved; panel content regressed)"
+    },
+    {
+      "round": "4 (135e76b, user-authorized, decisions.md D11)",
+      "decision": "approved",
+      "majors": "none"
+    }
+  ],
+  "round4": {
+    "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; did not author the work)",
+    "reviewed_commit": "135e76b (round 4 at 135e76b; 3fdd10a records user authorisation D11)",
+    "reviewed_mp4_sha256": "5d7b7f110c9b16516a1f67f3d3285202b569eb7b9d0f4b266b18d3c6a2a851b4",
+    "decision": "approved",
+    "scope": "user-authorised round 4 (decisions.md D11), D12 only plus handoff hygiene; no other scope",
+    "technical": "ffprobe: 480x270, 24/1, nb_read_frames 1440, duration 60.000000 s; full decode clean (rc 0). narration.json sha256 0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9 unchanged; caption-cues.json, captions.ass and animatic.srt unchanged since 4d47b60; shot-ledger sha256 da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08.",
+    "only_panel_frames_changed": {
+      "result": "pass",
+      "evidence": "Decoded the new mp4 and git show 4d47b60:productions/bh-doc/review/animatic.mp4 (sha256 582c50fb...), frame by frame: frames 0-1317 median mean-abs-difference 0.00, max 0.17 (encode noise, at f1316); frames 1319-1439 differ (mean 1.7) and are exactly the panel region; the audio track md5 is identical (8ea14436fe22db20104cb72f33a68169 for both). Ledger boundaries versus the reviewed 7e0e080: only S11/S12 (912->950) and S16/S17 (1332->1318), unchanged since round 3."
+    },
+    "D12": {
+      "result": "resolved",
+      "evidence": "Panel read at 270p (f1320, f1380, f1439 identical) and at 4x zoom: 'ABOUT THIS FILM / Computed: light paths around the black hole. / Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe.' 3 lines, left-aligned, 19 body words (22 with the heading), as claimed. Against brief.md lines 21-24: the Illustrative list names all seven brief items (star surface, supernova, galaxy, disk turbulence and brightness, the view inside the horizon, time compression, the probe); the Computed side names the first of the four brief items (light paths) and omits gravitational/Doppler shift, aberration and tidal scaling. That omission does not misdisclose: nothing listed as illustrative is computed, nothing computed is claimed as illustrative, and the per-shot tags still say COMPUTED LIGHT PATHS / ILLUSTRATIVE. The boundary the brief requires (what is computed vs what is illustrative) is now stated at the end. Both production-note lines are gone, so nothing in the panel becomes false at final audio. 'GLSL' jargon removed. Panel strength 100% from f1320 to f1439 = 5.0 s (f1318 cut frame, f1319 at 50%); reading need 4.75 s at 240 wpm for 19 body words; panel bottom at about 0.60 of frame height, clear of the caption band (caption text from about 0.91); title and panel appear together at the cut. Legibility: same size and layout as round 3; at 270p the body is readable at 480 px; at 1080p about 20 px cap height (about 2.6% of frame height), acceptable, keep at least this size in the final render.",
+      "residual": "The computed side is a deliberate subset (budget): if the final render has room (for example if L10 ends earlier at the final voice, see N6), add 'Doppler shift' or 'tidal scaling' to the computed line; not required for lock."
+    },
+    "handoff_check": {
+      "result": "pass",
+      "evidence": "edit/handoff-BH-EDIT-01.json: status is 'correction round 4 ... awaiting independent re-read'; open_defects refreshed: N5 (S11 label clipped f850-885) and N6 (voice over the first 3.5 s of the panel) are added, the stale D3/D4 and S01-duplicate entries are gone, S17 start window updated to 1318-1319; carried_over_to_BH-BUILD-01_lookdev lists D6, D7, D8, D9, D10, D11, N2, N3, N5. Note: the ids D10 and D11 in that list are my review defects (D10 disk texture churn in S10/S12/S14, D11 placeholder voice speed and narration density) and clash in name with L0's decisions D10 and D11 in decisions.md; prefix them 'L2-D10', 'L2-D11' when copying into BH-BUILD-01/BH-AUDIO-01 tasks. D11 (voice speed) belongs to BH-AUDIO-01, N6 as well."
+    },
+    "lock": {
+      "status": "approved for editorial lock",
+      "locked": "shot ids, frame boundaries (17 shots, 0..1440, ledger sha256 da5a3e49...), 24 fps, 60.0 s, 16:9, camera moves and graphics plan as in the ledger, singularity_frame 1318, horizon_cross_frame 1150, caption/graphics placement rules.",
+      "conditions_not_blocking_lock": [
+        "BH-AUDIO-01: final voice must be re-timed against the ledger per sentence (L2-D11, N6); any boundary change after that needs a new editorial review.",
+        "BH-BUILD-01 / lookdev: carry L2-D6 (S07 dark open), L2-D7 (S11 size contrast, S12 probe barely moves), L2-D8 (exposure jumps 59-74 at cuts 828/950/1014), L2-D9, L2-D10 (disk texture churn), N2, N3, N5. Re-judge motion at real time on the 1080p preview.",
+        "Panel text is the proxy layout: re-check legibility and the 5.0 s hold on the 1080p render; the lock covers the wording and the timing, not 1080p type size."
+      ],
+      "not_covered": "This is the editorial lock only. It is not the independent preview decision on rendered 1080p frames (required by production_gate.py before any render) and not the final playback review. Real-time playback and voice quality by ear were not evaluated by me."
+    },
+    "commands": [
+      "git merge --ff-only claude/wizardly-brahmagupta-74dqw0 (already up to date at 135e76b)",
+      "ffprobe -count_frames; ffmpeg -v error -i review/animatic.mp4 -f null -",
+      "git show 4d47b60:productions/bh-doc/review/animatic.mp4 (sha256 582c50fb...) then numpy gray decode of both mp4s and per-frame mean abs difference; ffmpeg -map 0:a -f md5 on both",
+      "ffmpeg select PNGs f1320/1380/1439, 4x crop of the panel; panel pixel strength 1316-1439",
+      "python ledger comparison vs 7e0e080; git diff --quiet on narration, caption cues, srt, ass; handoff JSON read; sha256sum"
     ]
   }
 }
