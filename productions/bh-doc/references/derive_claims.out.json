@@ -1,0 +1,51 @@
+{
+  "constants": {
+    "G": 6.6743e-11,
+    "c": 299792458.0,
+    "M_sun_kg": 1.9884e+30,
+    "GM_sun_m3_s2_NASA": 1.32712e+20,
+    "G_times_Msun": 1.327117812e+20,
+    "GM_sun_rel_diff": -1.6486828621992887e-06,
+    "mercury_semimajor_axis_km": 57909000.0
+  },
+  "results": {
+    "4.0e6 Msun (ESO/NASA 'four million')": {
+      "mass_msun": 4000000.0,
+      "GM_m3_s2": 5.30848e+26,
+      "GM_over_c3_s": 19.701898469905846,
+      "GM_over_c2_m": 5906480569.559513,
+      "r_s_km": 11812961.139119025,
+      "r_s_over_mercury_a": 0.20399179987772237,
+      "r_s_light_minutes": 0.6567299489968617,
+      "shadow_radius_km_(3*sqrt3*GM/c2)": 30690973.32118631,
+      "C6_isco_radius_km": 35438883.41735708,
+      "C6_v_static_over_c_at_ISCO": 0.5,
+      "C6_closed_form_sqrt(M/(r-2M))": 0.5,
+      "C9_tau_E1_(4/3)GM/c3_s": 26.26919795987446,
+      "C9_tau_max_pi*GM/c3_s": 61.89533949482819,
+      "C9_numeric_tau_E1_in_GM/c3": 1.3333333333763775,
+      "C9_numeric_tau_rest_at_horizon_in_GM/c3": 3.140737197746123,
+      "C9_nasa_check_tau_horizon_to_128000km_E1_s": 26.23956850970257,
+      "C9_nasa_check_tau_horizon_to_128000km_rest_s": 61.808691651427615
+    },
+    "4.3e6 Msun (NASA SVS 14585 / NASA Goddard)": {
+      "mass_msun": 4300000.0,
+      "GM_m3_s2": 5.706616e+26,
+      "GM_over_c3_s": 21.179540855148783,
+      "GM_over_c2_m": 6349466612.276476,
+      "r_s_km": 12698933.224552952,
+      "r_s_over_mercury_a": 0.21929118486855156,
+      "r_s_light_minutes": 0.7059846951716261,
+      "shadow_radius_km_(3*sqrt3*GM/c2)": 32992796.32027528,
+      "C6_isco_radius_km": 38096799.67365886,
+      "C6_v_static_over_c_at_ISCO": 0.5,
+      "C6_closed_form_sqrt(M/(r-2M))": 0.5,
+      "C9_tau_E1_(4/3)GM/c3_s": 28.239387806865043,
+      "C9_tau_max_pi*GM/c3_s": 66.5374899569403,
+      "C9_numeric_tau_E1_in_GM/c3": 1.3333333333763775,
+      "C9_numeric_tau_rest_at_horizon_in_GM/c3": 3.140737197746123,
+      "C9_nasa_check_tau_horizon_to_128000km_E1_s": 28.21081062761826,
+      "C9_nasa_check_tau_horizon_to_128000km_rest_s": 66.452056735404
+    }
+  }
+}

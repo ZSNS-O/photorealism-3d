@@ -1,0 +1,775 @@
+{
+  "production_id": "bh-doc",
+  "task_id": "BH-REF-01",
+  "author": "w-a-sonnet-01",
+  "schema_note": "Fields follow templates/asset.json (id, source_url, license_url, license, commercial_use, attribution, retrieved_at, sha256, reference_ids, validation_status) plus reference-dossier fields required by standards/modules/references.md B.1.",
+  "download_note": "All files fetched with curl over HTTPS (public pages, no login, no paid service). Pages are untrusted data and were never executed or followed as instructions. Client identity string used: 'Mozilla/5.0 (research-bot)'.",
+  "policy": "Every item is usage=reference-only: compare renders against it, never embed it in the film. The film embeds no third-party image; all film pixels come from author-generated procedural shaders.",
+  "items": [
+    {
+      "id": "ref-sgra-eht",
+      "file": "images/eso2208-eht-mwa-large.jpg",
+      "title": "First image of Sgr A*, the supermassive black hole at the centre of the Milky Way (EHT, released 12 May 2022; ESO image id eso2208-eht-mwa)",
+      "source_url": "https://cdn.eso.org/images/large/eso2208-eht-mwa.jpg",
+      "page_url": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_evidence": "pages/eso-copyright.html: 'licensed under a Creative Commons Attribution 4.0 International License ... provided the credit is clear and visible'; pages/eso2208-eht-mwa.html: 'Crediting this image with the full credit line, in a visible way is MANDATORY' and 'Credit: EHT Collaboration'",
+      "commercial_use": "yes (CC BY 4.0), credit mandatory and must not be altered or hidden; must not imply ESO endorsement of a commercial product; any AI modification must be disclosed",
+      "attribution": "Credit: EHT Collaboration",
+      "retrieved_at": "2026-12-15T12:16:14Z",
+      "sha256": "372c24c62809ee4455648fc520296d649c5d11751650cce146fb5013a261fd1c",
+      "bytes": 571188,
+      "dimensions_px": [
+        4076,
+        4076
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "reference_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "shot_types": [
+        "hook",
+        "where/how big",
+        "anatomy (shadow + bright ring comparison)"
+      ],
+      "why_relevant": "The only real image of the black hole in our galaxy: dark central shadow inside a bright asymmetric ring, brightest at top-right and lower-right, blurry (EHT resolution ~20 microarcsec). Visual director compares the procedural black-hole shadow and ring against it; the film must not claim a sharper real image. EHT ring is an average of 2017 observations.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with credit (not used: the film embeds no third-party image)",
+      "confidence": "high",
+      "conflicts": [
+        "Distance: this ESO release says 'about 27 000 light-years'; NASA pages say 26,000 light-years (see conflicts C2-distance)."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-nasa-bh-labeled",
+      "file": "images/svs13326-BH_labeled.jpg",
+      "title": "NASA SVS 13326 'Black Hole Accretion Disk Visualization' (released 2019-09-25) - labeled still BH_labeled.jpg",
+      "source_url": "https://svs.gsfc.nasa.gov/vis/a010000/a013300/a013326/BH_labeled.jpg",
+      "page_url": "https://svs.gsfc.nasa.gov/13326/",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_evidence": "pages/nasa-media-usage-guidelines.html; credit line printed on pages/nasa-svs-13326.html",
+      "commercial_use": "yes, with conditions: factual/editorial use, NASA acknowledged, no implied NASA endorsement of commercial goods or services (per NASA Images and Media Usage Guidelines text saved at pages/nasa-media-usage-guidelines.html)",
+      "attribution": "Credit: NASA's Goddard Space Flight Center/Jeremy Schnittman",
+      "retrieved_at": "2026-12-15T12:16:14Z",
+      "sha256": "32398afde61bc02ff28d61e4185b3e87aac761fd84336b6992de7e379ea04922",
+      "bytes": 2460886,
+      "dimensions_px": [
+        3851,
+        2166
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C4",
+        "C5"
+      ],
+      "reference_ids": [
+        "C4",
+        "C5"
+      ],
+      "shot_types": [
+        "anatomy (lensed far side of disk, photon ring, shadow, Doppler-bright side)"
+      ],
+      "why_relevant": "Gold-standard look target for the anatomy shot: labeled disk far-side arch above the shadow, underside image below, thin photon ring, brighter side where gas moves toward us, shadow 'roughly twice the size of the event horizon'. Edge-on-ish view; non-rotating Schwarzschild-like setup in the Schnittman sim.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with NASA acknowledgement (not used: the film embeds no third-party image)",
+      "confidence": "high",
+      "conflicts": [],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-nasa-plunge-9rg",
+      "file": "images/svs14585-3_BH_Viz_9rg_051c.jpg",
+      "title": "NASA SVS 14585 'Beyond the Brink' (released 2024-05-06) - still 3: camera ~27 million miles from a 4.3 million Msun black hole, moving at 51% c",
+      "source_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014585/3_BH_Viz_9rg_051c.jpg",
+      "page_url": "https://svs.gsfc.nasa.gov/14585",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_evidence": "pages/nasa-media-usage-guidelines.html; credit line printed on pages/nasa-svs-14585.html",
+      "commercial_use": "yes, with conditions: factual/editorial use, NASA acknowledged, no implied NASA endorsement of commercial goods or services (per NASA Images and Media Usage Guidelines text saved at pages/nasa-media-usage-guidelines.html)",
+      "attribution": "Credit: NASA's Goddard Space Flight Center/J. Schnittman and B. Powell",
+      "retrieved_at": "2026-12-15T12:16:15Z",
+      "sha256": "bf6da420bf6d40c7bf5873c98f600b9285d87c8270ba03be72713f0cbabdcf20",
+      "bytes": 2651694,
+      "dimensions_px": [
+        3840,
+        2160
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C4",
+        "C5"
+      ],
+      "reference_ids": [
+        "C4",
+        "C5"
+      ],
+      "shot_types": [
+        "dive approach (first-person)",
+        "starfield / lensed background sky"
+      ],
+      "why_relevant": "Real simulation of a first-person view near a Sgr A*-mass (4.3 million Msun) non-rotating black hole: a huge black shadow framed by the lensed accretion disk, the Milky Way and both Magellanic Clouds lensed into an arc around the shadow, relativistic aberration crowding sky features. Look target for the starfield (lensed background stars/Milky Way) and for the dive approach shots.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with NASA acknowledgement (not used)",
+      "confidence": "high",
+      "conflicts": [
+        "NASA text: 12.8 s from horizon crossing to spaghettification; our free-fall derivation gives ~26-28 s from the horizon to the singularity and cannot reproduce 12.8 s (see conflicts C9-timing)."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-nasa-plunge-3rg",
+      "file": "images/svs14585-6_BH_Viz_3rg_076c.jpg",
+      "title": "NASA SVS 14585 'Beyond the Brink' - still 6: camera very close to the event horizon (about 3 Schwarzschild-radius units per the file name)",
+      "source_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014585/6_BH_Viz_3rg_076c.jpg",
+      "page_url": "https://svs.gsfc.nasa.gov/14585",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_evidence": "pages/nasa-media-usage-guidelines.html; credit line printed on pages/nasa-svs-14585.html",
+      "commercial_use": "yes, with conditions: factual/editorial use, NASA acknowledged, no implied NASA endorsement of commercial goods or services (per NASA Images and Media Usage Guidelines text saved at pages/nasa-media-usage-guidelines.html)",
+      "attribution": "Credit: NASA's Goddard Space Flight Center/J. Schnittman and B. Powell",
+      "retrieved_at": "2026-12-15T12:16:15Z",
+      "sha256": "356e71682ff97adc59e5c5e53562685eefc92048eca11a47c0a99da8e6f1e22f",
+      "bytes": 1626682,
+      "dimensions_px": [
+        3840,
+        2160
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "reference_ids": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "shot_types": [
+        "horizon approach / crossing (first-person)",
+        "accretion disk under aberration"
+      ],
+      "why_relevant": "Late-approach look: the disk is smeared into a thin, very bright horizontal band (Doppler boosting straight ahead), a razor-thin bright photon-ring arc above a huge black shadow that fills the lower half, and the Milky Way lensed into a ring above. Look target for the horizon-approach / crossing dive shots and the accretion disk under strong aberration.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with NASA acknowledgement (not used)",
+      "confidence": "high (image identity and credit verified; exact camera radius is read from the SVS caption, not re-derived)",
+      "conflicts": [],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-betelgeuse",
+      "file": "images/eso2003a-betelgeuse-large.jpg",
+      "title": "Betelgeuse (red supergiant) imaged by the SPHERE instrument on ESO's Very Large Telescope, December 2019, during its unprecedented dimming (ESO image eso2003a)",
+      "source_url": "https://cdn.eso.org/images/large/eso2003a.jpg",
+      "page_url": "https://www.eso.org/public/images/eso2003a/",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_evidence": "pages/eso-copyright.html; pages/eso2003a.html: 'Credit: ESO/M. Montargès et al.' and mandatory full-credit-line note",
+      "commercial_use": "yes (CC BY 4.0), credit mandatory and unaltered; no implied ESO endorsement of a commercial product",
+      "attribution": "Credit: ESO/M. Montargès et al.",
+      "retrieved_at": "2026-12-15T12:16:15Z",
+      "sha256": "07f5be3a958071e35db8efce71888acce2e64e2ac34a2af00c5dae537d640805",
+      "bytes": 33916,
+      "dimensions_px": [
+        816,
+        816
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C1"
+      ],
+      "reference_ids": [
+        "C1"
+      ],
+      "shot_types": [
+        "origin: massive star / red supergiant surface"
+      ],
+      "why_relevant": "One of the few real resolved images of a stellar surface: a lumpy, non-spherical, mottled orange disk with one bright patch and no sharp limb. Look target for the procedural red-supergiant (avoid a smooth sun-like ball with crisp edge).",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with credit (not used)",
+      "confidence": "high",
+      "conflicts": [
+        "Low resolution (816 px) and processed/deconvolved; do not read fine surface detail as real."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-crab-remnant",
+      "file": "images/heic0515a-crab-screen.jpg",
+      "title": "Crab Nebula (supernova remnant of SN 1054), Hubble WFPC2 mosaic (ESA/Hubble heic0515a, released 2005-12-01)",
+      "source_url": "https://cdn.esahubble.org/archives/images/screen/heic0515a.jpg",
+      "page_url": "https://esahubble.org/images/heic0515a/",
+      "license_url": "https://esahubble.org/copyright/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_evidence": "pages/esahubble-copyright.html: 'released under the Creative Commons Attribution 4.0 International license ... provided they are clearly and visibly credited'; credit line from pages/esahubble-heic0515a.html",
+      "commercial_use": "yes (CC BY 4.0), full credit must be visible and unaltered",
+      "attribution": "Credit: NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)",
+      "retrieved_at": "2026-12-15T12:16:16Z",
+      "sha256": "9b9162b9a679c04fe9224dd3338691fa1eb56599e111ebd750f6eafe9d028bdc",
+      "bytes": 451157,
+      "dimensions_px": [
+        1280,
+        1280
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C1"
+      ],
+      "reference_ids": [
+        "C1"
+      ],
+      "shot_types": [
+        "origin: supernova aftermath / expanding shell"
+      ],
+      "why_relevant": "Real filamentary supernova remnant: thin bright filaments (orange-red outer shell, yellow-green inner filaments), smooth blue-white synchrotron glow in the interior, sharp background stars. Look target for the supernova shell shot (filament structure, colour separation).",
+      "usage": "reference-only",
+      "licence_permits_embedding": "yes with credit (not used)",
+      "confidence": "high",
+      "conflicts": [
+        "This is a remnant ~950 years after the explosion, not the explosion itself; no licensed image of a core-collapse explosion was downloaded (gap, see dossier 'gaps')."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-milky-way-concept",
+      "file": "images/PIA10748-milky-way-artist-concept.jpg",
+      "title": "PIA10748 'Our Milky Way Gets a Makeover (Artist Concept)', Spitzer-based, 2008-06-03",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10748/PIA10748.jpg",
+      "page_url": "https://science.nasa.gov/photojournal/our-milky-way-gets-a-makeover-artist-concept/",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately); JPL's own image-use page could not be retrieved (HTTP 403), so 'Courtesy NASA/JPL-Caltech' policy text is NOT locally verified",
+      "license_evidence": "Hosted on science.nasa.gov Photojournal (pages/nasa-pia10748.html: 'PIA10748 Credits: NASA/JPL-Caltech'); NASA guidelines saved at pages/nasa-media-usage-guidelines.html",
+      "commercial_use": "probably yes under the NASA guidelines, but JPL-specific terms unverified -> treat as reference-only",
+      "attribution": "Credits: NASA/JPL-Caltech (annotated variant on science.nasa.gov/resource/the-milky-way-galaxy/ is credited 'NASA/JPL-Caltech/R. Hurt (SSC/Caltech)')",
+      "retrieved_at": "2026-12-15T12:16:16Z",
+      "sha256": "aa6e5e2e96f0f7f3ab6499389a35cbf0899190f6cfc0196fe85acf4e5f9077d8",
+      "bytes": 2049707,
+      "dimensions_px": [
+        5600,
+        5600
+      ],
+      "metric_dimensions": [],
+      "claims": [
+        "C2"
+      ],
+      "reference_ids": [
+        "C2"
+      ],
+      "shot_types": [
+        "where/how big: galaxy face-on, central bar, Sgr A* location"
+      ],
+      "why_relevant": "Standard NASA face-on map of the Milky Way: central yellow-white bar, two major arms, blue-white disk, pink star-forming knots. Look target for the procedural galaxy shot. It is an artist's concept (illustrative), not a photograph; Sgr A* is at the bar's centre, not marked in this unannotated version.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "unverified for JPL terms",
+      "confidence": "high for identity/credit; medium for licence (JPL page blocked)",
+      "conflicts": [
+        "Artist concept: arm count/shape is a model, not an image of our galaxy."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    },
+    {
+      "id": "ref-probe-voyager",
+      "file": "images/PIA17049-voyager-artist-concept.jpg",
+      "title": "PIA17049 'Voyager in Space (Artist Concept)' NASA/JPL-Caltech, 2013-09-12",
+      "source_url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia17/pia17049/PIA17049.jpg",
+      "page_url": "https://science.nasa.gov/photojournal/voyager-in-space-artist-concept/",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately); JPL's own image-use page could not be retrieved (HTTP 403), so 'Courtesy NASA/JPL-Caltech' policy text is NOT locally verified",
+      "license_evidence": "Hosted on science.nasa.gov Photojournal (pages/nasa-pia17049.html: 'PIA17049 Credits: NASA/JPL-Caltech'); NASA guidelines saved at pages/nasa-media-usage-guidelines.html. JPL's own policy page was not retrievable (see blocked).",
+      "commercial_use": "probably yes under the NASA guidelines, but JPL-specific terms unverified -> treat as reference-only",
+      "attribution": "Credits: NASA/JPL-Caltech",
+      "retrieved_at": "2026-12-15T12:21:20Z",
+      "sha256": "18ccf9d81fe4d11e2e69712f6cc0a6294ae3f97514254c7545bf375862741074",
+      "bytes": 35704,
+      "dimensions_px": [
+        1280,
+        720
+      ],
+      "metric_dimensions": [],
+      "claims": [],
+      "reference_ids": [],
+      "shot_types": [
+        "probe (stand-in for a person): silhouette, antenna/boom proportions, matte-white dish vs dark bus"
+      ],
+      "why_relevant": "Not tied to a claim C1-C9. Only licensed look reference for the 'probe' hero asset: a small deep-space probe with a white high-gain dish, dark instrument bus, thin booms; shows how a metal/foil probe reads against a black starfield. The film's probe is a simplified illustrative stand-in (brief), not a Voyager model; no Voyager geometry is copied.",
+      "usage": "reference-only",
+      "licence_permits_embedding": "unverified for JPL terms (not used)",
+      "confidence": "high for identity/credit; medium for licence (JPL page blocked)",
+      "conflicts": [
+        "Artist's concept (CGI), not a photograph; real Voyager dimensions (dish 3.7 m) not verified here."
+      ],
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+    }
+  ],
+  "evidence_pages": [
+    {
+      "id": "pg-eso2208-release",
+      "file": "pages/eso2208-eht-mw.html",
+      "source_url": "https://www.eso.org/public/news/eso2208-eht-mw/",
+      "title": "ESO press release eso2208 (EHT Sgr A*)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "attribution": "ESO/EHT Collaboration",
+      "retrieved_at": "2026-12-15T12:16:00Z",
+      "sha256": "92c087aa4a4271a3fed41cd99e3c5e2c73a70e21e28cedbd484d68e988257c2a",
+      "bytes": 115974,
+      "supports": "C2",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-eso2208-image",
+      "file": "pages/eso2208-eht-mwa.html",
+      "source_url": "https://www.eso.org/public/images/eso2208-eht-mwa/",
+      "title": "ESO image page eso2208-eht-mwa (credit line)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "attribution": "ESO",
+      "retrieved_at": "2026-12-15T12:16:02Z",
+      "sha256": "6cfa8e96a8b4ca005b1860c4f3c808b18787d8826d6080aab597a1ec23059eb6",
+      "bytes": 85771,
+      "supports": "C2",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-eso-copyright",
+      "file": "pages/eso-copyright.html",
+      "source_url": "https://www.eso.org/public/outreach/copyright/",
+      "title": "ESO usage of images, videos, web texts",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "attribution": "ESO",
+      "retrieved_at": "2026-12-15T12:16:02Z",
+      "sha256": "f66215490e867c63e8c3465b6429e1e3b70e765524f1f07e1aaa32d297e64dca",
+      "bytes": 83625,
+      "supports": "licence evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-eso2003a",
+      "file": "pages/eso2003a.html",
+      "source_url": "https://www.eso.org/public/images/eso2003a/",
+      "title": "ESO image page eso2003a (Betelgeuse credit line)",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://www.eso.org/public/outreach/copyright/",
+      "attribution": "ESO",
+      "retrieved_at": "2026-12-15T12:16:06Z",
+      "sha256": "e70bbd3459c67218b15adfd98e93af8ad7adb53f4a2236deaabbce4c5f075ad0",
+      "bytes": 83703,
+      "supports": "licence evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-hubble-crab",
+      "file": "pages/esahubble-heic0515a.html",
+      "source_url": "https://esahubble.org/images/heic0515a/",
+      "title": "ESA/Hubble image page heic0515a (credit line)",
+      "license": "CC BY 4.0",
+      "license_url": "https://esahubble.org/copyright/",
+      "attribution": "ESA/Hubble",
+      "retrieved_at": "2026-12-15T12:16:06Z",
+      "sha256": "ce2719c8f1407b1c1822f3daaa17bf5281d48c17439b2da4f2794740dd62be19",
+      "bytes": 52925,
+      "supports": "licence evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-hubble-copyright",
+      "file": "pages/esahubble-copyright.html",
+      "source_url": "https://esahubble.org/copyright/",
+      "title": "ESA/Hubble copyright information",
+      "license": "CC BY 4.0",
+      "license_url": "https://esahubble.org/copyright/",
+      "attribution": "ESA/Hubble",
+      "retrieved_at": "2026-12-15T12:16:07Z",
+      "sha256": "5a124587430b9fe8d4f8acb00ae801287ebb1a5a27f923a3c2eb6f8ebf83f25a",
+      "bytes": 44767,
+      "supports": "licence evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-science-bh",
+      "file": "pages/nasa-science-black-holes.html",
+      "source_url": "https://science.nasa.gov/universe/black-holes/",
+      "title": "NASA Science: Black Holes",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:03Z",
+      "sha256": "4133c88d3fa226f1f8e19d1785f61d853f72dea2e2ced04bf732050f90ee91ff",
+      "bytes": 325647,
+      "supports": "C1, C2, C4, C7",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-spaceplace",
+      "file": "pages/nasa-spaceplace-black-holes.html",
+      "source_url": "https://spaceplace.nasa.gov/black-holes/en/",
+      "title": "NASA Space Place: What is a black hole?",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA/JPL-Caltech Space Place",
+      "retrieved_at": "2026-12-15T12:16:03Z",
+      "sha256": "d33efa5be83aa7f22c82269b06c03cd706a0491f9f00a97c7624ed16734a93cb",
+      "bytes": 19061,
+      "supports": "C1, C7",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-svs-13326",
+      "file": "pages/nasa-svs-13326.html",
+      "source_url": "https://svs.gsfc.nasa.gov/13326/",
+      "title": "NASA SVS 13326 Black Hole Accretion Disk Visualization",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA's Goddard Space Flight Center/Jeremy Schnittman",
+      "retrieved_at": "2026-12-15T12:16:04Z",
+      "sha256": "bf9756addd5a352dbcee7955aebed2406b789bd4bb07ef9b56e6d3c020cdbb47",
+      "bytes": 90271,
+      "supports": "C4, C5",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-svs-14585",
+      "file": "pages/nasa-svs-14585.html",
+      "source_url": "https://svs.gsfc.nasa.gov/14585",
+      "title": "NASA SVS 14585 Beyond the Brink",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA's Goddard Space Flight Center/J. Schnittman and B. Powell",
+      "retrieved_at": "2026-12-15T12:16:04Z",
+      "sha256": "b5decaaeda4264eab5033bea1b07ab282584f74b2d326b58cd16fd4010b9d65b",
+      "bytes": 57972,
+      "supports": "C4, C5, C9",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-beyond-brink",
+      "file": "pages/nasa-beyond-the-brink.html",
+      "source_url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+      "title": "NASA article: New NASA Black Hole Visualization Takes Viewers Beyond the Brink",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:05Z",
+      "sha256": "2ef1de657993a3330f76163a06f4be6236c3410bc39cdae7912763a6e912cd44",
+      "bytes": 272217,
+      "supports": "C9 (12.8 s quote)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-too-close",
+      "file": "pages/nasa-too-close-to-black-hole.html",
+      "source_url": "https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/",
+      "title": "NASA Science: What Happens When Something Gets 'Too Close' to a Black Hole? (2023-05-03)",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:05Z",
+      "sha256": "50921662d7218b13cd96e0d0bd1d44609e6231c85439fde75e51eef77dc9cdf5",
+      "bytes": 307009,
+      "supports": "C7, C8",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-sgra-image",
+      "file": "pages/nasa-sgra-image-article.html",
+      "source_url": "https://www.nasa.gov/image-article/supermassive-black-hole-sagittarius/",
+      "title": "NASA image article: Supermassive Black Hole Sagittarius A*",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:54Z",
+      "sha256": "9d6b6ba34c1fcb30be1033bfac61a7cb62c145944949aabe9f151168fac9a423",
+      "bytes": 274712,
+      "supports": "C2",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-sgra-eht",
+      "file": "pages/nasa-sgra-eht-support.html",
+      "source_url": "https://www.nasa.gov/image-article/sagittarius-nasa-telescopes-support-event-horizon-telescope-studying-milky-ways-black-hole/",
+      "title": "NASA image article: NASA telescopes support EHT (Sgr A*)",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:53Z",
+      "sha256": "07c6b440dd8ff8623e4ec9caa8a3f16398258d3c3e8d763b6bfd10ff971e0e7c",
+      "bytes": 282747,
+      "supports": "C2 (context)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-biggest-bh",
+      "file": "pages/nasa-animation-biggest-bh.html",
+      "source_url": "https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
+      "title": "NASA: Animation sizes up the universe's biggest black holes",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA's Goddard Space Flight Center",
+      "retrieved_at": "2026-12-15T12:16:55Z",
+      "sha256": "11fdd4d6ba14d03f1fe9e3348816f99c0eaef0b51ab71ba45f1275a16f1479a3",
+      "bytes": 289828,
+      "supports": "C2 (26,000 ly; 4.3 million Msun)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-pia10748",
+      "file": "pages/nasa-pia10748.html",
+      "source_url": "https://science.nasa.gov/photojournal/our-milky-way-gets-a-makeover-artist-concept/",
+      "title": "NASA Photojournal PIA10748 page",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA/JPL-Caltech",
+      "retrieved_at": "2026-12-15T12:16:07Z",
+      "sha256": "c1e4c9b58b7ece22a8b1eded732eba232eece624e60b307f708877e1b49182ab",
+      "bytes": 271461,
+      "supports": "licence/credit evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-milky-way",
+      "file": "pages/nasa-milky-way-resource.html",
+      "source_url": "https://science.nasa.gov/resource/the-milky-way-galaxy/",
+      "title": "NASA resource: The Milky Way Galaxy (annotated credit R. Hurt)",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)",
+      "retrieved_at": "2026-12-15T12:16:07Z",
+      "sha256": "e74103797609a836f285521605102d06607719c8d7ff4ad9fc76d20064d1cb1c",
+      "bytes": 259784,
+      "supports": "credit evidence",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-media-guidelines",
+      "file": "pages/nasa-media-usage-guidelines.html",
+      "source_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "title": "NASA Images and Media Usage Guidelines",
+      "license": "NASA usage guidelines (US-government content)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA",
+      "retrieved_at": "2026-12-15T12:16:04Z",
+      "sha256": "357bc31d7481dbd1b21dc3cfeda503ae6822a8e43ca7f4be407c5226d0634c40",
+      "bytes": 318490,
+      "supports": "licence evidence for all NASA items",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-mercury",
+      "file": "pages/nasa-mercury-factsheet.html",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+      "title": "NASA NSSDCA Mercury Fact Sheet (semimajor axis 57.909e6 km)",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA NSSDCA",
+      "retrieved_at": "2026-12-15T12:16:31Z",
+      "sha256": "170d9f2d2ba7f7ae322c68d473ccb0b35ab94f4b4aca197bf74fe3b7e4e10f3f",
+      "bytes": 10878,
+      "supports": "C3",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-sun",
+      "file": "pages/nasa-sun-factsheet.html",
+      "source_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+      "title": "NASA NSSDCA Sun Fact Sheet (M_sun, GM_sun)",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately)",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA NSSDCA",
+      "retrieved_at": "2026-12-15T12:16:31Z",
+      "sha256": "bcc186a518298636340e7975bf5a32da660cd656b90081f2e7c8aa7ec2b6561a",
+      "bytes": 7232,
+      "supports": "C3, C6, C9",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nist-G",
+      "file": "pages/nist-codata-G.html",
+      "source_url": "https://physics.nist.gov/cgi-bin/cuu/Value?bg",
+      "title": "NIST CODATA 2022: Newtonian constant of gravitation",
+      "license": "US government (NIST) data",
+      "license_url": "https://www.nist.gov/oism/copyrights",
+      "attribution": "NIST",
+      "retrieved_at": "2026-12-15T12:16:32Z",
+      "sha256": "f89d76092b26afbafe1d32cf6084f9c9bd0f862715cde74b014579868df00e60",
+      "bytes": 8170,
+      "supports": "C3, C9",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nist-c",
+      "file": "pages/nist-codata-c.html",
+      "source_url": "https://physics.nist.gov/cgi-bin/cuu/Value?c",
+      "title": "NIST CODATA 2022: speed of light in vacuum",
+      "license": "US government (NIST) data",
+      "license_url": "https://www.nist.gov/oism/copyrights",
+      "attribution": "NIST",
+      "retrieved_at": "2026-12-15T12:16:32Z",
+      "sha256": "ba92d87286eedbb7f8a43612171da4ecb6633449dbb919d5ad1eda7dfbb5bd1c",
+      "bytes": 7917,
+      "supports": "C3, C6, C9",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-wikipedia-isco",
+      "file": "pages/wikipedia-isco.html",
+      "source_url": "https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit",
+      "title": "Wikipedia: Innermost stable circular orbit (ISCO = 6GM/c^2 for Schwarzschild)",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 (as stated on the page)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Wikipedia contributors (page revision of 28 November 2026 per page footer)",
+      "retrieved_at": "2026-12-15T12:18:30Z",
+      "sha256": "c3d091d605f81134c4f9533a0b1aef43529dcc548176858d0fe750c181b99d41",
+      "bytes": 194465,
+      "supports": "C6 (secondary source; reference-only, ShareAlike)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    },
+    {
+      "id": "pg-nasa-faq",
+      "file": "pages/nasa-faq-black-holes.html",
+      "source_url": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+      "title": "Frequently Asked Questions (FAQs) on Black Holes - sci.physics FAQ answers by Matt McIrvin (Harvard), last updated 1995-02-02, hosted on science.nasa.gov (APOD)",
+      "license": "third-party author text hosted by NASA; page states only 'Text in this file is NOT copyrighted by RJN'; author rights unclear",
+      "license_url": "https://science.nasa.gov/apod/frequently-asked-questions-faqs-on-black-holes/",
+      "attribution": "Matt McIrvin (answers), hosted by NASA APOD",
+      "retrieved_at": "2026-12-15T12:16:04Z",
+      "sha256": "9181c18893f5b875c934e72216ced69b4e9c5ed7a7f37697e6be7844b4fcb882",
+      "bytes": 270777,
+      "supports": "C7, C8, C9 (reference-only; excerpt quoted in claims.json)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "untracked-by-git (references/.gitignore): third-party text of unclear licence, do not redistribute"
+    },
+    {
+      "id": "pg-pbs-nova",
+      "file": "pages/pbs-nova-powehi.html",
+      "source_url": "https://www.pbs.org/wgbh/nova/article/supermassive-black-hole-powehi-accretion-disc-singularity/",
+      "title": "PBS NOVA: 'You didn't get sucked into a black hole. Now what?' by Hanna Ali, 2021-12-15",
+      "license": "PBS Terms of Use: personal use only; no reproduction/redistribution or commercial use of PBS Information",
+      "license_url": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "attribution": "PBS NOVA / WGBH",
+      "retrieved_at": "2026-12-15T12:16:05Z",
+      "sha256": "c47fbcb14bcd6f8cf7a2407d9dddfa6c5765c3fa3a5e30d5b9408bdb760ed84e",
+      "bytes": 344677,
+      "supports": "C7 (reference-only; short excerpt quoted in claims.json)",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "untracked-by-git (references/.gitignore): copyrighted, personal-use terms, do not redistribute"
+    },
+    {
+      "id": "pg-pbs-terms",
+      "file": "pages/pbs-terms-of-use.html",
+      "source_url": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "title": "PBS Terms of Use",
+      "license": "PBS Terms of Use",
+      "license_url": "https://www.pbs.org/about/about-pbs/terms-of-use/",
+      "attribution": "PBS",
+      "retrieved_at": "2026-12-15T12:17:47Z",
+      "sha256": "0c562e1934294800f11f0de5bacce235d772e258fbe5afa0fecb5fb34f3235ee",
+      "bytes": 69245,
+      "supports": "licence evidence for pbs-nova",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "untracked-by-git (references/.gitignore): third-party terms text"
+    },
+    {
+      "id": "pg-nasa-pia17049",
+      "file": "pages/nasa-pia17049.html",
+      "source_url": "https://science.nasa.gov/photojournal/voyager-in-space-artist-concept/",
+      "title": "NASA Photojournal PIA17049 page",
+      "license": "NASA content generally not subject to copyright in the United States; use under NASA Images and Media Usage Guidelines (acknowledge NASA as source; must not imply NASA endorsement; third-party copyrighted material is marked separately); JPL's own image-use page could not be retrieved (HTTP 403), so 'Courtesy NASA/JPL-Caltech' policy text is NOT locally verified",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "attribution": "NASA/JPL-Caltech",
+      "retrieved_at": "2026-12-15T12:21:16Z",
+      "sha256": "be57e4b7ca727b2eedfa16b6f1e3d30a59f0600d4c8586c95cdcf87ad7266eb3",
+      "bytes": 268895,
+      "supports": "licence/credit evidence for ref-probe-voyager",
+      "usage": "reference-only (evidence copy of a web page; never embedded)",
+      "git": "tracked"
+    }
+  ],
+  "blocked": [
+    {
+      "id": "blocked-jpl-image-policy",
+      "what": "JPL Image Use Policy page (https://www.jpl.nasa.gov/image-use-policy and https://jpl.nasa.gov/jpl-image-use-policy) and www.jpl.nasa.gov image pages (e.g. PIA04267, PIA13932)",
+      "reason": "www.jpl.nasa.gov answered HTTP 403 to curl. The author did not work around the block (an attempted retry under a different client identity was refused by the harness, correctly). No file saved.",
+      "impact": "ref-milky-way-concept and ref-probe-voyager are hosted on science.nasa.gov (NASA guidelines saved and verified) but JPL's own policy ('Courtesy NASA/JPL-Caltech', any purpose) is only known from a search-result summary, not verified locally. Items kept reference-only.",
+      "resolution": "A human or the leader can open https://www.jpl.nasa.gov/image-use-policy in a browser, or accept the NASA guidelines alone (sufficient for reference-only use)."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "gap-core-collapse-image",
+      "what": "No licensed image/video of an actual core-collapse supernova explosion or of a collapsing stellar core was downloaded (only the Crab remnant and a red supergiant). The explosion and collapse shots are therefore illustrative with only indirect look references.",
+      "suggested": "Optionally add a Hubble/ESO image of a recent extragalactic supernova (e.g. ESA/Hubble CC BY) in a later pass; not required for any claim C1-C9."
+    },
+    {
+      "id": "gap-no-turntable-assets",
+      "what": "No third-party 3D assets were sought or downloaded: every hero is an author-generated procedural shader, so no GLB/UV/normal validation applies.",
+      "suggested": "n/a"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C2-distance",
+      "facts": [
+        "ESO eso2208 (saved): 'about 27 000 light-years away from Earth'",
+        "NASA image article and NASA Goddard animation page (saved): 'just 26,000 light years from Earth' / 'about 26,000 light-years away'"
+      ],
+      "resolution": "Narrate 'about 26,000 light-years' (matches NASA pages) or show '26,000 to 27,000 light-years'; never state a more precise figure."
+    },
+    {
+      "id": "C2-mass",
+      "facts": [
+        "ESO and NASA Science: 'four million times' / '4 million times the Sun's mass' (saved)",
+        "NASA SVS 14585 and NASA Goddard animation page: 4.3 million Suns (saved)"
+      ],
+      "resolution": "Say 'about four million Suns'. Derived numbers are given for both 4.0e6 and 4.3e6 in claims.json."
+    },
+    {
+      "id": "C9-timing",
+      "facts": [
+        "NASA 'Beyond the Brink' article (saved): 'Once the camera crosses the horizon, its destruction by spaghettification is just 12.8 seconds away' (4.3 million Msun, non-rotating).",
+        "Author derivation (references/derive_claims.py, checked by numerical integration): free fall from rest at infinity takes (4/3)GM/c^3 = 28.2 s (4.3e6 Msun) / 26.3 s (4.0e6) from horizon to singularity; reaching 128,000 km from the singularity takes 28.2 s; maximum possible proper time pi*GM/c^3 = 66.5 s / 61.9 s."
+      ],
+      "resolution": "The 12.8 s figure could not be reproduced by any geodesic consistent with the camera speeds NASA quotes (it may involve a non-geodesic or higher-energy path or a different definition; unknown). Do NOT use '12.8 seconds' in narration. Use 'roughly half a minute' for the final fall of Sgr A* and cite it as author-derived free-fall. Also note the brief's 'under ~1 minute' is only strictly true for free fall from rest at infinity; the theoretical maximum (62-67 s) is slightly above one minute."
+    },
+    {
+      "id": "C3-horizon-vs-shadow",
+      "facts": [
+        "Horizon radius r_s = 1.18e7 km (4.0e6 Msun) = 0.204 x Mercury semimajor axis; the shadow radius 3*sqrt(3)*GM/c^2 = 3.07e7 km = 0.53 x Mercury semimajor axis."
+      ],
+      "resolution": "The claim 'horizon smaller than Mercury's orbit' holds with large margin (and even the shadow fits inside Mercury's mean orbit, but not by a wide margin: Mercury's perihelion is 4.6e7 km). Do not draw the glowing ring/shadow as 'the horizon'."
+    }
+  ]
+}

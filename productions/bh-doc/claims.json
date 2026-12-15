@@ -1,0 +1,348 @@
+{
+  "production_id": "bh-doc",
+  "task_id": "BH-REF-01",
+  "author": "w-a-sonnet-01",
+  "verify": "python3 -I productions/bh-doc/references/verify_claims.py  (checks every verbatim_quote against the saved page, every sha256 against dossier.json, and re-runs derive_claims.py)",
+  "constants": {
+    "G_m3_kg-1_s-2": {
+      "value": 6.6743e-11,
+      "source": "references/pages/nist-codata-G.html (NIST CODATA 2022, u=1.5e-15)"
+    },
+    "c_m_s-1": {
+      "value": 299792458,
+      "source": "references/pages/nist-codata-c.html (exact)"
+    },
+    "M_sun_kg": {
+      "value": 1.9884e+30,
+      "source": "references/pages/nasa-sun-factsheet.html (1,988,400 x 10^24 kg)"
+    },
+    "GM_sun_m3_s-2": {
+      "value": 1.32712e+20,
+      "source": "references/pages/nasa-sun-factsheet.html (132,712 x 10^6 km^3/s^2); G*M_sun = 1.327118e20 agrees to 1.6e-6"
+    },
+    "mercury_semimajor_axis_km": {
+      "value": 57909000,
+      "source": "references/pages/nasa-mercury-factsheet.html (57.909 x 10^6 km; perihelion 46.000e6, aphelion 69.818e6)"
+    }
+  },
+  "claims": {
+    "C1": {
+      "status": "supported",
+      "narration_safe_wording": "Some massive stars end their lives when the core collapses and the star explodes as a supernova, leaving a black hole behind.",
+      "do_not_say": "that every massive star or every supernova makes a black hole (NASA says 'some'/'one type'; many leave neutron stars).",
+      "evidence": [
+        {
+          "file": "references/pages/nasa-spaceplace-black-holes.html",
+          "dossier_id": "pg-nasa-spaceplace",
+          "verbatim_quote": "Black holes form at the end of some stars’ lives. The energy that held the star together disappears and it collapses in on itself producing a magnificent explosion."
+        },
+        {
+          "file": "references/pages/nasa-science-black-holes.html",
+          "dossier_id": "pg-nasa-science-bh",
+          "verbatim_quote": "One type of black hole is born when massive stars run out of fuel and explode in supernovae."
+        }
+      ],
+      "look_references": [
+        "references/images/eso2003a-betelgeuse-large.jpg",
+        "references/images/heic0515a-crab-screen.jpg"
+      ],
+      "confidence": "high",
+      "caveats": [
+        "Collapse of the core and the supernova are shown illustratively (no licensed image of the explosion itself; see dossier gaps).",
+        "Star surface, explosion and remnant are illustrative per the brief's fact/illustration boundary."
+      ]
+    },
+    "C2": {
+      "status": "supported-with-conflicting-numbers",
+      "narration_safe_wording": "At the heart of our galaxy sits Sagittarius A-star, a black hole with about four million times the Sun's mass, roughly 26,000 light-years from Earth.",
+      "on_screen_text_ok": "~4 million solar masses; ~26,000-27,000 light-years",
+      "do_not_say": "a more precise mass or distance than the sources give; do not call the EHT ring 'the event horizon'.",
+      "evidence": [
+        {
+          "file": "references/pages/eso2208-eht-mw.html",
+          "dossier_id": "pg-eso2208-release",
+          "verbatim_quote": "four million times more massive than our Sun"
+        },
+        {
+          "file": "references/pages/eso2208-eht-mw.html",
+          "dossier_id": "pg-eso2208-release",
+          "verbatim_quote": "Because the black hole is about 27 000 light-years away from Earth"
+        },
+        {
+          "file": "references/pages/nasa-sgra-image-article.html",
+          "dossier_id": "pg-nasa-sgra-image",
+          "verbatim_quote": "a black hole with about 4 million times the mass of the Sun. At just 26,000 light years from Earth"
+        },
+        {
+          "file": "references/pages/nasa-animation-biggest-bh.html",
+          "dossier_id": "pg-nasa-biggest-bh",
+          "verbatim_quote": "It contains the equivalent mass of 4.3 million Suns and lies about 26,000 light-years away."
+        }
+      ],
+      "look_references": [
+        "references/images/eso2208-eht-mwa-large.jpg",
+        "references/images/PIA10748-milky-way-artist-concept.jpg"
+      ],
+      "conflicts": [
+        "distance 26,000 (NASA) vs 27,000 (ESO) light-years",
+        "mass 4 million (ESO, NASA Science) vs 4.3 million (NASA Goddard)"
+      ],
+      "confidence": "high that it is ~4 million Msun and ~26-27 thousand ly; the exact values differ by source and are not pinned",
+      "caveats": [
+        "Use 'about' for both numbers.",
+        "The galaxy picture is an artist's concept (PIA10748), illustrative."
+      ]
+    },
+    "C3": {
+      "status": "derived-verified",
+      "narration_safe_wording": "Its event horizon is smaller than the orbit of Mercury - about a fifth of the Sun-to-Mercury distance.",
+      "do_not_say": "that the bright ring or the dark shadow 'is' the horizon (shadow radius ~2.6x the horizon radius).",
+      "derivation": {
+        "formula": "r_s = 2GM/c^2 with GM = (M/M_sun) x GM_sun",
+        "inputs": {
+          "GM_sun_m3_s2": 1.32712e+20,
+          "c_m_s": 299792458,
+          "mercury_a_km": 57909000
+        },
+        "arithmetic": {
+          "M=4.0e6": "GM = 4.0e6 x 1.32712e20 = 5.30848e26 m^3/s^2; GM/c^2 = 5.30848e26 / 8.98755e16 = 5.90648e9 m; r_s = 2 x 5.90648e9 m = 1.18130e10 m = 1.1813e7 km; ratio to Mercury a = 1.1813e7 / 5.7909e7 = 0.2040",
+          "M=4.3e6": "GM = 5.706616e26; GM/c^2 = 6.34947e9 m; r_s = 1.26989e7 km; ratio = 0.2193"
+        },
+        "results": {
+          "r_s_km_4.0e6": 11810000.0,
+          "ratio_to_mercury_a_4.0e6": 0.204,
+          "r_s_km_4.3e6": 12700000.0,
+          "ratio_to_mercury_a_4.3e6": 0.2193,
+          "r_s_light_seconds_4.0e6": 39.4,
+          "shadow_radius_km_3sqrt3GM_c2_4.0e6": 30690000.0,
+          "shadow_radius_over_mercury_a_4.0e6": 0.53
+        },
+        "script": "references/derive_claims.py (output saved in references/derive_claims.out.json)"
+      },
+      "evidence": [
+        {
+          "file": "references/pages/nasa-mercury-factsheet.html",
+          "dossier_id": "pg-nasa-mercury",
+          "verbatim_quote": "Semimajor axis (10 6 km) 57.909"
+        },
+        {
+          "file": "references/pages/nasa-sun-factsheet.html",
+          "dossier_id": "pg-nasa-sun",
+          "verbatim_quote": "GM (x 10 6 km 3 /s 2 ) 132,712."
+        }
+      ],
+      "look_references": [
+        "references/images/eso2208-eht-mwa-large.jpg",
+        "references/images/svs13326-BH_labeled.jpg"
+      ],
+      "confidence": "high (arithmetic checked independently by script; the brief's 1.2e7 km and 5.8e7 km are confirmed)",
+      "caveats": [
+        "Non-rotating (Schwarzschild) horizon; Sgr A* spin is unknown/modest so a Kerr horizon radius would be between 1x and 0.5x of r_s.",
+        "Mercury's orbit is eccentric (46.0e6 to 69.8e6 km); the semimajor axis is used."
+      ]
+    },
+    "C4": {
+      "status": "supported",
+      "narration_safe_wording": "A black hole's gravity bends light, so we see the far side of the glowing disk arching up over the dark shadow - and even the underside bent into view below it.",
+      "evidence": [
+        {
+          "file": "references/pages/nasa-science-black-holes.html",
+          "dossier_id": "pg-nasa-science-bh",
+          "verbatim_quote": "The black hole’s gravity bends light from the far side of the disk, making it appear to wrap above and below the black hole."
+        },
+        {
+          "file": "references/pages/nasa-svs-13326.html",
+          "dossier_id": "pg-nasa-svs-13326",
+          "verbatim_quote": "The black hole’s extreme gravitational field redirects and distorts light coming from different parts of the disk"
+        }
+      ],
+      "look_references": [
+        "references/images/svs13326-BH_labeled.jpg",
+        "references/images/svs14585-3_BH_Viz_9rg_051c.jpg"
+      ],
+      "confidence": "high",
+      "caveats": [
+        "BH_labeled.jpg labels: 'Black hole shadow ... an area roughly twice the size of the event horizon' (read from the image, not from page text).",
+        "The precise look depends on viewing angle (SVS 13326)."
+      ]
+    },
+    "C5": {
+      "status": "supported",
+      "narration_safe_wording": "Gas rushing toward us looks brighter; gas moving away looks dimmer - an effect called relativistic Doppler beaming.",
+      "evidence": [
+        {
+          "file": "references/pages/nasa-svs-13326.html",
+          "dossier_id": "pg-nasa-svs-13326",
+          "verbatim_quote": "Due to a phenomenon called \"relativistic Doppler beaming,\" gas in the disk that's moving toward us makes that side of the disk appear brighter, the opposite side darker."
+        }
+      ],
+      "look_references": [
+        "references/images/svs13326-BH_labeled.jpg",
+        "references/images/svs14585-3_BH_Viz_9rg_051c.jpg"
+      ],
+      "confidence": "high",
+      "caveats": [
+        "NASA notes the effect disappears when viewed directly above/below the disk.",
+        "The SVS page records that earlier versions of the 360-degree movies had a camera-orientation mistake that hid this effect; the saved page and still are the corrected version."
+      ]
+    },
+    "C6": {
+      "status": "derived-verified",
+      "narration_safe_wording": "In the inner disk, gas can circle at around half the speed of light.",
+      "do_not_say": "that the gas moves at 'the speed of light'; do not state 0.5c as the speed of every disk gas element.",
+      "derivation": {
+        "formula": "Schwarzschild ISCO r = 6GM/c^2. Coordinate angular speed Omega = sqrt(GM/r^3). Speed measured by a static observer at that radius: v/c = r*Omega/(c*sqrt(1-2GM/(r c^2))) = sqrt(M/(r-2M)) in G=c=1 units.",
+        "arithmetic": "G=c=M=1: r=6; Omega = sqrt(1/216) = 0.06804; r*Omega = 0.40825; sqrt(1-2/6) = sqrt(2/3) = 0.81650; v = 0.40825/0.81650 = 0.5000. Closed form sqrt(1/(6-2)) = 0.5.",
+        "results": {
+          "v_over_c": 0.5,
+          "ISCO_radius_km_4.0e6": 35440000.0,
+          "ISCO_radius_km_4.3e6": 38100000.0
+        },
+        "script": "references/derive_claims.py"
+      },
+      "evidence": [
+        {
+          "file": "references/pages/wikipedia-isco.html",
+          "dossier_id": "pg-wikipedia-isco",
+          "verbatim_quote": "the ISCO is located at r m s = 6 G M c 2 = 3 R S"
+        }
+      ],
+      "look_references": [
+        "references/images/svs13326-BH_labeled.jpg"
+      ],
+      "confidence": "medium-high: formula is textbook GR; the only saved source for the ISCO radius is a secondary one (Wikipedia, CC BY-SA 4.0). Orbital speed formula is derived by the author, not quoted from a source.",
+      "caveats": [
+        "Non-rotating black hole, circular equatorial geodesic, speed as measured by a static (not co-moving or distant) observer.",
+        "A spinning black hole has a smaller ISCO and a faster inner orbit; real disk gas is not strictly on ISCO circular geodesics.",
+        "No NASA/ESO page was saved stating '0.5 c'; if the leader wants a primary source, a peer-reviewed or textbook citation (e.g. Bardeen, Press & Teukolsky 1972) would need to be added."
+      ]
+    },
+    "C7": {
+      "status": "supported-with-caveats",
+      "narration_safe_wording": "Near a small, stellar-mass black hole, tidal forces stretch you like spaghetti even before you reach the horizon; at a giant black hole you would cross the horizon intact.",
+      "do_not_say": "that you survive for long: inside a supermassive hole tides still stretch and destroy you later, deep inside (NASA SVS 14585: spaghettification ~128,000 km from the singularity). Do not give a precise mass threshold on screen.",
+      "evidence": [
+        {
+          "file": "references/pages/nasa-spaceplace-black-holes.html",
+          "dossier_id": "pg-nasa-spaceplace",
+          "verbatim_quote": "As our spacecraft approaches it, the gravity will be so much stronger on the side closer to the black hole than at the other side that it will get completely stretched out like a piece of spaghetti."
+        },
+        {
+          "file": "references/pages/pbs-nova-powehi.html",
+          "dossier_id": "pg-pbs-nova",
+          "verbatim_quote": "But approach the event horizon of a huge black hole, like that of Pōwehi, and you wouldn’t get stretched: Rather, you’d gently cross the event horizon without any particular sensation at all."
+        },
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "For ordinary black holes of a few solar masses, there are actually large tidal forces well outside the event horizon"
+        },
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "So for black holes larger than about 1000 solar masses I could probably fall in alive, and for still larger ones I might not even notice the tidal forces until I'm through the horizon and doomed."
+        },
+        {
+          "file": "references/pages/nasa-svs-14585.html",
+          "dossier_id": "pg-nasa-svs-14585",
+          "verbatim_quote": "Spaghettification occurs around 79,500 miles (128,000 kilometers) from the singularity"
+        }
+      ],
+      "look_references": [
+        "references/images/svs14585-6_BH_Viz_3rg_076c.jpg"
+      ],
+      "confidence": "high for the qualitative statement; the ~1000 Msun threshold is one author's rough estimate (sci.physics FAQ, 1995) and is not used in narration",
+      "caveats": [
+        "The PBS NOVA and FAQ pages are third-party copyrighted/unclear-licence text, kept as untracked local evidence; only short excerpts are quoted here.",
+        "Tidal scaling: tidal acceleration ~ GM/r^3 and r_s ~ M, so tide at the horizon scales as 1/M^2 (standard; stated in the FAQ as tides ~ M/r^3)."
+      ]
+    },
+    "C8": {
+      "status": "supported-with-caveats",
+      "narration_safe_wording": "Watching from far away, a friend would see you slow down, turn red and fade as you near the horizon. For you, time keeps ticking normally.",
+      "do_not_say": "that the friend sees you 'stop and stay visible forever': NASA's explainer says 'appear completely frozen', the physics FAQ says the image redshifts and dims so the object winks out. Say 'slow, redden and fade (appear to freeze)'. Do not say your clock 'speeds up'.",
+      "evidence": [
+        {
+          "file": "references/pages/nasa-too-close-to-black-hole.html",
+          "dossier_id": "pg-nasa-too-close",
+          "verbatim_quote": "As the object approaches the event horizon, it appears to start moving infinitely slower until the object will appear completely frozen."
+        },
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "as things get closer to the event horizon, they also get *dimmer*. Light from them is redshifted and dimmed"
+        },
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "there's nothing *locally* special about the event horizon; when I get there it won't seem like a particularly unusual place"
+        },
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "The time I experience before I hit the event horizon, and even until I hit the singularity-- the \"proper time\" calculated by using Schwarzschild's metric on my worldline -- is finite."
+        }
+      ],
+      "look_references": [],
+      "confidence": "high",
+      "caveats": [
+        "Shot design: distant view should show redshift + dimming + slowing, not a permanent bright frozen figure.",
+        "Observer-dependent statements: 'slow' is what the distant observer infers from light arriving later and later."
+      ]
+    },
+    "C9": {
+      "status": "derived-verified, wording corrected",
+      "narration_safe_wording": "Inside the horizon every path leads inward to the singularity, and for a black hole as big as Sagittarius A-star the fall lasts only about half a minute of your own time.",
+      "brief_wording_issue": "The brief says 'under ~1 minute'. Free fall from rest at infinity gives 26-28 s (true). But the theoretical MAXIMUM proper time from the horizon is pi*GM/c^3 = 61.9 s (4.0e6 Msun) or 66.5 s (4.3e6 Msun), i.e. slightly OVER one minute, so 'under a minute' is not guaranteed for every trajectory. Use 'about half a minute' for the free-fall story, or 'at most about a minute'.",
+      "do_not_say": "'12.8 seconds' (NASA quote, cannot be reproduced; see dossier conflict C9-timing); any claim that you can escape or stall inside; 'the singularity is a place in space you can steer around'.",
+      "derivation": {
+        "formula": "Radial free fall (G=c=1, M=1, r_s=2): tau(E=1) = integral_0^2 dr / sqrt(2/r) = (2/3) * 2^(3/2)/sqrt(2) = 4/3 M. From rest at the horizon: tau = pi*M (maximum). Convert: M -> GM/c^3 seconds.",
+        "arithmetic": {
+          "GM/c^3 [4.0e6]": "5.30848e26 / (299792458)^3 = 5.30848e26 / 2.69440e25 = 19.7019 s",
+          "GM/c^3 [4.3e6]": "5.706616e26 / 2.69440e25 = 21.1795 s",
+          "(4/3)GM/c^3": "[4.0e6] 26.269 s ; [4.3e6] 28.239 s",
+          "pi*GM/c^3": "[4.0e6] 61.895 s ; [4.3e6] 66.537 s"
+        },
+        "numeric_check": {
+          "midpoint integration, 2e6 steps": {
+            "tau_E1_in_GM/c3": 1.3333333333763775,
+            "tau_rest_at_horizon_in_GM/c3": 3.140737197746123,
+            "closed_forms": [
+              1.3333333333333333,
+              3.14159265
+            ]
+          }
+        },
+        "results": {
+          "E1_s_4.0e6": 26.27,
+          "E1_s_4.3e6": 28.24,
+          "max_s_4.0e6": 61.9,
+          "max_s_4.3e6": 66.54,
+          "horizon_to_128000km_from_singularity_E1_s_4.3e6": 28.21
+        },
+        "script": "references/derive_claims.py"
+      },
+      "evidence": [
+        {
+          "file": "references/pages/nasa-faq-black-holes.html",
+          "dossier_id": "pg-nasa-faq",
+          "verbatim_quote": "inside the event horizon, t is actually a *spatial* direction, and the future corresponds instead to decreasing r."
+        },
+        {
+          "file": "references/pages/nasa-beyond-the-brink.html",
+          "dossier_id": "pg-nasa-beyond-brink",
+          "verbatim_quote": "Once the camera crosses the horizon, its destruction by spaghettification is just 12.8 seconds away"
+        }
+      ],
+      "look_references": [
+        "references/images/svs14585-6_BH_Viz_3rg_076c.jpg"
+      ],
+      "confidence": "high that all future paths lead to r=0 (standard result, FAQ states it) and that free-fall proper time is tens of seconds (derived and numerically verified); medium on comparison with NASA's 12.8 s, which stays unexplained",
+      "caveats": [
+        "Non-rotating black hole assumed; Sgr A* spin changes the interior (Kerr) and the singularity structure, but not the 'tens of seconds' scale.",
+        "Tidal forces would end a real traveller's life before the singularity (NASA: ~128,000 km from singularity); the narration speaks of the fall's duration, not survival.",
+        "The singularity is where known physics fails (NASA: 'laws of physics as we know them cease to operate'), a point to state with humility."
+      ]
+    }
+  }
+}

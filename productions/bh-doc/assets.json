@@ -1,0 +1,264 @@
+{
+  "production_id": "bh-doc",
+  "task_id": "BH-REF-01",
+  "note": "Format per production/gates.md section 1. 'file' points at the planned procedural shader module. production_gate.py will refuse the run until scene/shaders.js exists and materials_verified/material_evidence are filled with real evidence by the construction task.",
+  "assets": [
+    {
+      "id": "black-hole",
+      "file": "scene/shaders.js",
+      "reference": "references/images/svs13326-BH_labeled.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Black hole: Schwarzschild lensing, shadow and photon ring (procedural ray-marched null geodesics)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-nasa-bh-labeled",
+        "ref-sgra-eht"
+      ],
+      "claims": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "provenance": {
+        "id": "black-hole",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [
+          {
+            "horizon_radius_km_at_4.0e6_Msun": 11812961.1
+          },
+          {
+            "shadow_radius_km_3sqrt3_GM_c2": 30690973.3
+          }
+        ],
+        "reference_ids": [
+          "ref-nasa-bh-labeled",
+          "ref-sgra-eht"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "accretion-disk",
+      "file": "scene/shaders.js",
+      "reference": "references/images/svs14585-6_BH_Viz_3rg_076c.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Accretion disk: thin orbiting disk with Doppler/gravitational shift, beaming and turbulence (illustrative brightness and turbulence)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-nasa-plunge-3rg",
+        "ref-nasa-bh-labeled",
+        "ref-sgra-eht"
+      ],
+      "claims": [
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "provenance": {
+        "id": "accretion-disk",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [
+          {
+            "isco_radius_km_at_4.0e6_Msun": 35438883.4
+          }
+        ],
+        "reference_ids": [
+          "ref-nasa-plunge-3rg",
+          "ref-nasa-bh-labeled",
+          "ref-sgra-eht"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "starfield",
+      "file": "scene/shaders.js",
+      "reference": "references/images/svs14585-3_BH_Viz_9rg_051c.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Starfield / Milky Way sky that gets lensed and aberrated (procedural stars, no photo sky map)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-nasa-plunge-9rg"
+      ],
+      "claims": [
+        "C4"
+      ],
+      "provenance": {
+        "id": "starfield",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [],
+        "reference_ids": [
+          "ref-nasa-plunge-9rg"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "red-supergiant",
+      "file": "scene/shaders.js",
+      "reference": "references/images/eso2003a-betelgeuse-large.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Red supergiant star surface (illustrative convective surface)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-betelgeuse"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "provenance": {
+        "id": "red-supergiant",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [],
+        "reference_ids": [
+          "ref-betelgeuse"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "supernova",
+      "file": "scene/shaders.js",
+      "reference": "references/images/heic0515a-crab-screen.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Core-collapse supernova and expanding remnant shell (illustrative)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-crab-remnant"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "provenance": {
+        "id": "supernova",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [],
+        "reference_ids": [
+          "ref-crab-remnant"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "galaxy",
+      "file": "scene/shaders.js",
+      "reference": "references/images/PIA10748-milky-way-artist-concept.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Milky Way galaxy with central bar (illustrative)",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-milky-way-concept"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "provenance": {
+        "id": "galaxy",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [],
+        "reference_ids": [
+          "ref-milky-way-concept"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    },
+    {
+      "id": "probe",
+      "file": "scene/shaders.js",
+      "reference": "references/images/PIA17049-voyager-artist-concept.jpg",
+      "license": "author-generated procedural shader (no third-party assets)",
+      "rights_verified": true,
+      "geometry": "final",
+      "materials_verified": false,
+      "material_evidence": "",
+      "description": "Falling probe, simplified illustrative stand-in for a person",
+      "planned_by": "BH-REF-01 (file is built later in scene/ by the construction task; it does not exist yet)",
+      "reference_ids": [
+        "ref-probe-voyager"
+      ],
+      "claims": [],
+      "provenance": {
+        "id": "probe",
+        "source_url": "",
+        "license_url": "",
+        "license": "author-generated procedural shader (no third-party assets)",
+        "commercial_use": "yes - author-generated procedural code; no third-party asset, image, texture or model is embedded or sampled",
+        "attribution": "",
+        "retrieved_at": "",
+        "sha256": "",
+        "metric_dimensions": [],
+        "reference_ids": [
+          "ref-probe-voyager"
+        ],
+        "validation_status": "planned: scene/shaders.js not built yet so no hash recorded; rights verified (nothing third-party is used; looks are compared to reference-only images listed in reference_ids); geometry/materials NOT verified - construction must fill materials_verified and material_evidence",
+        "reference_usage": "reference-only (see references/dossier.json); compare renders, never embed"
+      }
+    }
+  ]
+}
