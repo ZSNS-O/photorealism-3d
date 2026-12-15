@@ -1,0 +1,16 @@
+{
+  "id": "render-before-gated-preview",
+  "title": "Full film rendered and delivered without the production gate or independent review",
+  "scope": "Any custom scene or film produced with this kit (production/gates.md), any runtime, solo or team mode",
+  "author": "claude-l0-orchestrator (Opus 5.5)",
+  "symptom": "Three 60 s versions (films/blackhole v1-v3) were rendered with node render.cjs directly, encoded and sent to the user; no preview-review.json, no render-receipt.json, references were URLs not local files, no animatic lock, captions not ASR-checked; `production_gate.py check runs/blackhole` reports BLOCKED.",
+  "cause": "Author treated the gate as optional paperwork after solo self-review, chose solo mode without the user selecting it, and prioritised fast iteration on user feedback over the preview approval step.",
+  "cause_confidence": "confirmed (process trace in this session)",
+  "correction": "Initialize the run before construction; dispatch an independent reviewer before any full-length render; render final frames only via `python scripts/production_gate.py render RUN -- <render_command>`; keep long renders as clearly labelled drafts only when the user explicitly asks for a draft.",
+  "before_evidence": ["productions/bh-doc/evidence/lesson/v1-gate-check.txt", "productions/bh-doc/evidence/lesson/v1-production-record.json", "productions/bh-doc/evidence/lesson/v3-ungated-contact.png"],
+  "after_evidence": [],
+  "regression_check": "python scripts/production_gate.py release productions/bh-doc  # must pass only with an independent reviewer and a render receipt; a frames/ directory must not predate render-receipt.json",
+  "regression_result": "not-run",
+  "status": "candidate",
+  "reviewer": ""
+}
