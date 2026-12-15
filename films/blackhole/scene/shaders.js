@@ -18,6 +18,7 @@ uniform float uTime;     // film seconds
 uniform float uInside;   // 0 outside, 0..1 progress from horizon to singularity
 uniform float uExposure;
 uniform vec2 uJitter;
+uniform vec3 uProbe; uniform float uProbeI, uProbeT;  // small glowing probe (shot 'watcher')
 
 const float DISK_IN = 3.0;   // ISCO = 3 rs
 const float DISK_OUT = 16.0;
@@ -114,6 +115,15 @@ vec3 trace(vec3 ro, vec3 rd, out float shadow){
     vec3 k4v = accel(x+dt*k3x,h2),        k4x = v+dt*k3v;
     vec3 nx = x + dt/6.0*(k1x+2.0*k2x+2.0*k3x+k4x);
     vec3 nv = v + dt/6.0*(k1v+2.0*k2v+2.0*k3v+k4v);
+    if (uProbeI > 0.0) {
+      // closest approach of this ray segment to the probe; emission integrated analytically
+      vec3 seg = nx - x; float sl = dot(seg, seg);
+      float sp = dot(uProbe - x, seg) / max(sl, 1e-8);
+      if (sp >= 0.0 && sp < 1.0) {
+        vec3 dp = x + sp*seg - uProbe;
+        col += trans * blackbody(uProbeT) * uProbeI * exp(-dot(dp,dp)/0.012) * 0.19;
+      }
+    }
     if (x.y*nx.y < 0.0) {
       float s = x.y/(x.y-nx.y);
       vec3 hp = mix(x, nx, s);

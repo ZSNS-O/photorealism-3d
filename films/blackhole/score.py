@@ -46,7 +46,17 @@ for k, (s, f) in enumerate([(47, 196.0), (50, 174.6), (53, 146.8)]):
     inner += np.sin(2 * np.pi * f * d) * (t > s) * np.exp(-d / 3.5) * (1 - np.exp(-d * 30)) * 0.07
 inner = np.stack([inner, np.roll(inner, 960)], 1)
 
-mix = pad + rumble + sub + inner
+# Whooshes into each cut of the v2 edit: band-limited noise swell peaking on the cut.
+whoosh = np.zeros(len(t))
+wn = rng.standard_normal(len(t))
+for tc in (6.5, 11.0, 20.0, 28.5, 36.0):
+    m = (t > tc - 1.2) & (t < tc + 0.6)
+    env = np.where(t < tc, np.clip((t - (tc - 1.2)) / 1.2, 0, 1) ** 2, np.clip(1 - (t - tc) / 0.6, 0, 1) ** 1.5) * m
+    whoosh += wn * env
+whoosh = lowpass(whoosh, 900.0) - lowpass(whoosh, 120.0)
+whoosh = np.stack([whoosh, np.roll(whoosh, 400)], 1) * 2.2
+
+mix = pad + rumble + sub + inner + whoosh
 mix *= (1 - sm(DUR - 4.5, DUR - 0.5, t))[:, None]
 mix /= max(1e-9, np.abs(mix).max()) / 0.7
 Path("audio").mkdir(exist_ok=True)

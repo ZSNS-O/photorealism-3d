@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { vert, traceFrag, downFrag, blurFrag, compFrag } from './shaders.js';
-import { cameraAt, betaAt, T_CROSS, DURATION, cross, norm } from './camera.js';
+import { T_CROSS, DURATION, cross, norm } from './camera.js';
+import { shotAt, fadeAt } from './shots.js';
 
 const q = new URLSearchParams(location.search);
 const W = +q.get('width') || 1280, H = +q.get('height') || 720;
@@ -31,6 +32,7 @@ const traceU = {
   uFwd: { value: new THREE.Vector3() }, uRight: { value: new THREE.Vector3() }, uUp: { value: new THREE.Vector3() },
   uTanHalf: { value: 0.5 }, uBeta: { value: 0 }, uTime: { value: 0 }, uInside: { value: 0 }, uExposure: { value: 1 },
   uJitter: { value: new THREE.Vector2() },
+  uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 },
 };
 const traceM = mat(traceFrag, traceU);
 const downM = mat(downFrag, { uTex: { value: null }, uTexel: { value: new THREE.Vector2() }, uThresh: { value: 0.8 } });
@@ -43,7 +45,7 @@ function pass(m, target) { quad.material = m; renderer.setRenderTarget(target); 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 window.renderFrame = (t) => {
-  const c = cameraAt(t);
+  const c = shotAt(t);
   const f = norm(c.fwd);
   let right = norm(cross(f, [0, 1, 0]));
   let up = cross(right, f);
@@ -51,7 +53,8 @@ window.renderFrame = (t) => {
   const r2 = right.map((x, i) => x * cr + up[i] * sr), u2 = up.map((x, i) => x * cr - right[i] * sr);
   traceU.uPos.value.set(...c.pos); traceU.uFwd.value.set(...f); traceU.uRight.value.set(...r2); traceU.uUp.value.set(...u2);
   traceU.uTanHalf.value = Math.tan((c.fov * Math.PI / 180) / 2);
-  traceU.uBeta.value = betaAt(c.r);
+  traceU.uBeta.value = c.beta;
+  if (c.probe) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; } else traceU.uProbeI.value = 0;
   traceU.uTime.value = t;
   traceU.uInside.value = t > T_CROSS ? Math.min(1, (t - T_CROSS) / (DURATION - 3 - T_CROSS)) : 0;
   traceU.uExposure.value = 1.0;
@@ -68,10 +71,10 @@ window.renderFrame = (t) => {
     }
     src = lv.a;
   });
-  compM.uniforms.uFade.value = smooth(0, 2.5, t) * (1 - smooth(DURATION - 4.5, DURATION - 1.2, t));
+  compM.uniforms.uFade.value = fadeAt(t, DURATION);
   compM.uniforms.uTime.value = t;
   pass(compM, null);
   gl.finish();
-  return { t, r: c.r, beta: traceU.uBeta.value, inside: traceU.uInside.value, fov: c.fov, webgl2 };
+  return { t, shot: c.id, r: c.r, beta: traceU.uBeta.value, inside: traceU.uInside.value, fov: c.fov, webgl2 };
 };
 window.sceneReady = true;

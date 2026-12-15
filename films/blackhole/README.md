@@ -1,6 +1,6 @@
 # What happens if you fall into a black hole — 60 s film (DRAFT)
 
-Single continuous take, 1920×1080, 24 fps, 1440 frames, rendered with Three.js r170 / WebGL2
+v2 edit: 8 shots (reveal rising through the disk plane, edge-on orbit, top-down crane, disk fly-by, distant watcher with a probe freezing at the horizon, first-person dive, interior look-back, end), 1920×1080, 24 fps, 1440 frames, rendered with Three.js r170 / WebGL2
 (full-screen fragment shader; software WebGL2 via ANGLE SwiftShader in headless Chromium).
 Narration: Kokoro-82M (Apache-2.0) voice `am_michael` via kokoro-onnx (MIT). Score: procedural (`score.py`).
 No third-party images, models or samples.
@@ -30,7 +30,7 @@ https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 
 ## Known limitations
 - Caption timing is proportional to text length, not aligned with speech recognition; pronunciation has not been checked with speech recognition.
-- About 1.5 s of near-black frames just after the horizon crossing (44–45.5 s), while the camera turns.
+- v2 adds whooshes on cuts and a lensed glowing probe (`shots.js`). About 1.5 s of near-black frames just after the horizon crossing (44–45.5 s), while the camera turns.
 - Fine concentric disk streaks can shimmer slightly (no temporal supersampling).
 
 ## Draft delivery (local, not committed: 300 MB)
