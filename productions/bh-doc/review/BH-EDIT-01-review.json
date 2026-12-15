@@ -2,7 +2,7 @@
   "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; not the author w-c-sonnet-01; construction files not edited)",
   "reviewed_commit": "6fc2cae (branch HEAD da23b3a only adds decisions D6-D9; no animatic, ledger, narration or scene file differs between the two)",
   "task": "BH-EDIT-01 editorial lock review (480x270 timed animatic)",
-  "round": 1,
+  "round": 2,
   "decision": "changes_requested",
   "decision_reason": "4 major defects block editorial lock (horizon-crossing pop to black; S13 probe never reddens/fades; S11->S12 cut contradicts the narration for 1.3 s; fact/illustration disclosure cannot be read in its 3.0 s hold). No critical defects. Structure, shot variety, camera variety, screen-direction continuity and facts are sound; the fixes are local. Correct the two highest-impact picture defects (D1, D2) in round 1, the two edit/graphics defects (D3, D4) in round 2, minors in round 3 if budget remains; no major may be waived.",
   "evidence_inspected": {
@@ -69,7 +69,8 @@
       "owner": "w-c-sonnet-01 (ledger, make_ledger.py, narration.json line split)",
       "proposed_fix": "Make shot boundaries follow sentence boundaries: split L07 into two lines (L07a, L07b) and move the S11/S12 cut to about 39.6 s (f950), or move the voice so sentence 2 starts at the cut. Since total is fixed at 1440 frames take the frames from S12 (4.25 s -> about 2.6 s is enough for the one-sentence payoff) or from S10/S13 as the editor sees fit. Re-run the narration-vs-shot margin check per sentence (not per line) and add it to measure_animatic.py. D9 (final voice re-time) means the check must also be re-run when the final voice arrives.",
       "round_to_fix": 2,
-      "status_after_round1": "open, unchanged"
+      "status_after_round1": "open, unchanged",
+      "status_after_round2": "resolved (see round2); caption tail 5 frames noted as N4 minor"
     },
     {
       "id": "D4",
@@ -82,7 +83,8 @@
       "owner": "w-c-sonnet-01 (scene/overlay.js + doc.js S17, make_ledger.py durations)",
       "proposed_fix": "Cut the disclosure to at most 25 words in two short lists (for example COMPUTED: light bending, Doppler and gravitational shift, tidal scaling / ILLUSTRATIVE: star, supernova, galaxy, disk detail, view inside the horizon, the probe), start the panel together with the title (no more than 0.5 s after the S17 cut), and hold it fully visible for at least 5 s; take the time from the black dead frames (f1315-f1358) and from the S15/S16 tail so the 60.0 s duration is unchanged. Keep the credit line but at a legible size at 1080p (at least 24 px).",
       "round_to_fix": 2,
-      "status_after_round1": "open, unchanged"
+      "status_after_round1": "open, unchanged",
+      "status_after_round2": "open, unchanged (major)"
     },
     {
       "id": "D5",
@@ -248,7 +250,8 @@
         "suspected_cause": "hypothesis: widening the interior window to 3.3 rad and starting the interior view at the crossing makes the ring appear at a different angle, and the camera turn (starts f1157, finishes inside S15) now points away from it for the middle of the shot.",
         "owner": "w-c-sonnet-01 (scene/camera.js turn, shaders.js interior window)",
         "proposed_fix": "Keep the window ring in frame through S15 and S16: reduce or re-aim the turn so the window stays near the optical axis, or add a slow re-centre; check by measuring that no frame in 1170-1325 falls below 0.3% bright pixels. Evidence: frames 1196-1280 every 4 frames before/after.",
-        "round_to_fix": 2
+        "round_to_fix": 2,
+        "status_after_round2": "resolved (see round2)"
       },
       {
         "id": "N2",
@@ -271,6 +274,68 @@
       "python3 numpy gray decode of all 1440 frames: mean luma and mean |frame diff| 1130-1175; bright-pixel fraction 1150-1332 on new and on git show 7e0e080:productions/bh-doc/review/animatic.mp4",
       "ffmpeg select='eq(n,..)' PNGs for 1136-1182 every 2, S13 at 1014/1030/1045/1060/1075/1085/1098/1103, S15/S16 every 8 frames; probe peak RGB per frame",
       "python ledger comparison 7e0e080 vs HEAD; sha256sum; git diff --quiet on narration.json, caption-cues.json, captions.ass, animatic.srt"
+    ]
+  },
+  "round2": {
+    "reviewer": "l2-visualdir-sonnet-01 (independent; did not author the fix)",
+    "reviewed_commit": "4a70b15 (worker correction round 2; parent c9235f3 = my round-1 re-review)",
+    "scope": "verify N1 and D3; regression check D1/D2; boundaries and narration",
+    "decision": "changes_requested",
+    "decision_reason": "N1 and D3 are resolved on actual pixels and audio; D1 and D2 remain resolved. D4 (S17 disclosure panel unreadable in its 3.0 s hold) is untouched and is still a major defect, so editorial lock cannot be granted. No new major defect found. Open minors: D5-D11, N2, N3, N4.",
+    "technical": "ffprobe on the new review/animatic.mp4 (sha256 e142af5e45af0c51d0bcbd62605dfbbce69e6a093c1257e3dae21174bd26a7b0): 480x270, 24/1, nb_read_frames 1440, duration 60.000000 s; full decode clean (rc 0). narration.json sha256 0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9 unchanged; caption-cues.json, captions.ass, animatic.srt byte-identical (git diff --quiet c9235f3..4a70b15). shot-ledger sha256 243124ad3da13fa8fe5ea41da7019e4799c93aac244eee1e832b102dcd0e5ee3.",
+    "boundaries": {
+      "result": "pass: only the S11/S12 boundary moved",
+      "evidence": "Programmatic comparison of all 17 shots against 7e0e080: the only differences are S11-small-bh end 912 -> 950 and S12-giant-bh start 912 -> 950 (S11 4.75 s, S12 2.67 s). All other ids and frame ranges are identical; total 1440, last shot S17 1332-1440. Frames 0-827 differ from round 1 by at most 0.036 mean luma, frames 1014-1103 (S13) by at most 0.044."
+    },
+    "N1": {
+      "result": "resolved",
+      "evidence": "Own method: fraction of pixels above luma 50 outside the HUD, card and caption zones, per frame 1150-1332. Frames below 0.3% bright pixels: only 1331-1332 (2 frames, the intended singularity collapse); round 1 had 1207-1234, 1254-1273 and 1327-1332. Minimum over 1170-1325 is 2.1% (at f1325). Within-shot mean frame diff: S15 max 4.70 (f1248), S16 max 5.30 (f1318); round 1 had 30.6 at f1198 (the whip) - author's 5.26 reproduces. Frames 1144-1174 every 2 and 1176-1328 every 8 inspected: the crossing is still continuous, the ring slides down out of the bottom of the frame by f1168 but its lower arc stays in view, the interior ring sweeps smoothly and shrinks to a small circle by f1320-1328. The S14->S15 cut (f1169->1170) is continuous: luma 22.0 -> 21.8, diff 2.2. S15->S16 cut at f1254 has diff 25.5 at equal luma (18.5 -> 19.2): the ring is reframed by a lens punch-in (S15 100 deg -> S16 42 deg), an ordinary cut, not a defect.",
+      "remaining_notes": "See N3 (minor): the ring is only a partial arc through S15 and its curvature inverts."
+    },
+    "D3": {
+      "result": "resolved",
+      "evidence": "Voiced segments recovered from the new mp4 audio: 'spaghetti' sentence 37.04-39.32 s, 'At a giant one' sentence 39.86-41.64 s. The cut is now at f950 = 39.583 s, inside the 0.54 s silence between the sentences. The placeholder L07.wav (worktree agent-ad052d7f473993966, git-ignored) independently gives sentence 1 ending at 4.62 s and sentence 2 starting at 5.11 s into the line, i.e. 39.37 s and 39.86 s on the film clock (line starts 34.75 s). Frames 940-1014 inspected: S11 (card 'A small, stellar-mass black hole', stretched probe 'Spaghettification') runs to f949, S12 starts f950 with the giant hole; the giant-hole card appears about f965 and the label 'You (a probe)' about f975, so the card and the label arrive with or just after the voice ('At a giant one...' f957) and the picture no longer says 'intact' while the voice says 'spaghetti'. S12 at 2.67 s reads: hole, disk and round probe, card, label, caption are all legible for about 1.7 s. The contradiction is gone. narration.json is unchanged (the L07 line keeps its two sentences; only the picture moved).",
+      "remaining_notes": "See N4 (minor). D7 (S12 probe barely moves) and D8 (exposure jump 69 at the new cut, S11 luma 12 -> S12 80) are unchanged."
+    },
+    "D1_D2_regression": {
+      "result": "no regression",
+      "evidence": "D1: mean luma 1130-1175 max step 3.04 (round 1: 4.22); 1149->1150 is +1.2; crossing frames 1144-1174 inspected, outside view and blend intact, HUD/card fade intact, banner over a visible image. D2: probe peak RGB in S13 (now 1014-1103, unchanged range): f1014 (255,255,255), f1060 (250,243,240), f1075 (229,199,168), f1085 (185,138,99), f1098 (102,52,14), f1103 (72,32,10): same white -> orange -> dim red as round 1 (whose values were (97,54,23) at 1098 and (73,30,2) at 1103; the difference is re-encode noise)."
+    },
+    "new_defects": [
+      {
+        "id": "N3",
+        "shot": "S15-interior",
+        "frames": "1176-1253",
+        "category": "composition / continuity (minor)",
+        "severity": "minor",
+        "observed": "The window ring is only a partial arc throughout S15 and its curvature inverts: convex-up arc at the bottom (f1176-1200), nearly flat band across the middle (f1208-1224), bowl-shaped arc (f1232-1253); the full shrinking ring is not visible until about f1296-1328 in S16. It reads as the camera rolling over the ring rather than a window shrinking behind the camera. Smooth, no flicker, subject always in frame.",
+        "suspected_cause": "hypothesis: the gaze-tracking and rotated-up-vector fix keeps the ring in frame by sweeping the view across it instead of centring it.",
+        "owner": "w-c-sonnet-01 (scene/camera.js)",
+        "proposed_fix": "Optional polish: bias the gaze so the ring is centred earlier in S15 (full ring visible by about f1200), or accept as a stylised turn. Not a lock blocker.",
+        "round_to_fix": 3
+      },
+      {
+        "id": "N4",
+        "shot": "S11-small-bh / S12-giant-bh",
+        "frames": "S12 950-955; S12 card about 965; S11 828-949",
+        "category": "pacing / captions (minor)",
+        "severity": "minor",
+        "observed": "The caption 'tides stretch you like spaghetti before the horizon.' stays on screen for 5 frames (f950-955, 0.2 s) after the cut to the giant hole although the voice has been silent since 39.32 s (caption cues were not retimed and still end at 39.80 s); the S12 card arrives about 0.6 s after the cut. S11 is now 4.75 s of a mostly dark locked shot (mean luma 12) with the probe stretched in the last second.",
+        "suspected_cause": "hypothesis: caption cues are proportional to line text and were deliberately left unchanged (narration unchanged).",
+        "owner": "w-c-sonnet-01 (caption cues)",
+        "proposed_fix": "When captions are re-timed from ASR for the final voice, end the 'spaghetti' cue at the sentence end; optionally trim S11 by a few frames in favour of S12.",
+        "round_to_fix": 3
+      }
+    ],
+    "open_defects": "D4 (major, unchanged): S17 disclosure panel fully visible only f1368-1439 (3.0 s) for about 48 words. Minors: D5-D11, N2, N3, N4.",
+    "next": "Round 3 (last) should fix D4 (shorten the panel to about 25 words, start with the title, hold at least 5 s, 60.0 s total unchanged) and any cheap minors the L0 chooses (D5 duplicated card/caption text first). After that I re-inspect and can approve if no major remains.",
+    "regression_check_commands": [
+      "git merge --ff-only claude/wizardly-brahmagupta-74dqw0 (already up to date at 4a70b15)",
+      "ffprobe -count_frames; ffmpeg -v error -i review/animatic.mp4 -f null -",
+      "numpy gray decode of all 1440 frames: luma 1130-1175, frame diffs within S15/S16 (d[1170:1253], d[1254:1331]) and at cuts, bright-pixel fraction 1150-1332 outside HUD/card/caption zones",
+      "ffmpeg select PNGs: 1144-1174 every 2, 1176-1328 every 8, 940-1015 key frames, 1252-1255, 827/828, 1014/1015; probe peak RGB in S13",
+      "ffmpeg -ac 1 -ar 16000 audio RMS segmentation of the mp4; L07.wav RMS segmentation from the worker worktree (git-ignored)",
+      "python ledger comparison 7e0e080 vs HEAD; git diff --quiet on narration.json, caption-cues.json, captions.ass, animatic.srt; sha256sum"
     ]
   }
 }

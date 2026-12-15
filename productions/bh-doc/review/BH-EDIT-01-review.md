@@ -42,3 +42,16 @@ Re-checked D1 and D2 only, on my own decode of the new `animatic.mp4` (sha256 1f
 - **N2 (minor), f1144-1190:** thick blurred interior ring; banner overlaps HUD and the white ring; HUD keeps showing "0.96 rs / 100.0% c" below the horizon; card lingers to about f1164.
 
 **Verdict: changes_requested** (D3, D4 and N1 open). Suggested round 2: N1 and D3; round 3: D4 plus minors.
+
+## Correction round 2 re-review (commit 4a70b15)
+New `animatic.mp4` sha256 e142af5e...; 480x270, 24 fps, 1440 frames, 60.000 s, clean decode. `narration.json`, caption cues, `.ass` and `.srt` unchanged. Only the S11/S12 boundary moved (912 -> 950; S11 4.75 s, S12 2.67 s).
+
+**N1 (window ring out of frame): resolved.** Bright-pixel fraction (own method, outside HUD/card/caption zones) is under 0.3% only at f1331-1332 (the singularity), versus 48 frames in round 1; minimum 2.1% over 1170-1325. Within-shot frame diff max 4.7 (S15) and 5.3 (S16), was 30.6. Frames inspected: smooth sweep, ring shrinks to a small circle by f1328.
+
+**D3 (S11/S12 sentence contradiction): resolved.** Audio: 'spaghetti' sentence ends 39.32 s, 'At a giant one' starts 39.86 s; the cut at f950 (39.58 s) sits in that gap. The placeholder L07.wav confirms the 0.5 s gap. The giant-hole card appears about f965 and the label about f975; S12 at 2.67 s still reads (hole, round probe, card, label, caption).
+
+**D1/D2: no regression.** Luma step max 3.04 across the crossing; probe RGB white -> (229,199,168) -> (102,52,14) -> (72,32,10) at f1014/1075/1098/1103.
+
+**New minors:** N3 the S15 ring is only a partial arc whose curvature inverts until about f1296; N4 the 'spaghetti' caption lingers 5 frames after the cut and the S12 card lags 0.6 s, S11 is now a 4.75 s dark locked shot.
+
+**Verdict: changes_requested.** D4 (S17 disclosure readable for only 3.0 s) is untouched and major. Round 3: fix D4 (and D5 if cheap); then I re-inspect.
