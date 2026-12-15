@@ -1,0 +1,69 @@
+{
+ "voice": "espeak-ng en-gb (GPL-3.0 synthesizer, formant voice; no recorded-person voice rights involved)",
+ "lines": [
+  {
+   "shot": "S01_europe",
+   "at": 1.5,
+   "text": "Europe, summer 1939. Twenty years after the First World War, Hitler's Germany has rearmed, and has already absorbed Austria.",
+   "say": "Europe, summer, nineteen thirty-nine. Twenty years after the First World War, Hitler's Germany has rearmed, and has already absorbed Austria.",
+   "wpm": 145,
+   "duration": 11.75
+  },
+  {
+   "shot": "S02_munich",
+   "at": 16.6,
+   "text": "In 1938, at Munich, Britain and France let Germany take the Sudetenland from Czechoslovakia, hoping for peace. Six months later, Hitler seized the rest of the country.",
+   "say": "In nineteen thirty-eight, at Munich, Britain and France let Germany take the Sudetenland from Czechoslovakia, hoping for peace. Six months later, Hitler seized the rest of the country.",
+   "wpm": 170,
+   "duration": 12.475
+  },
+  {
+   "shot": "S03_pact",
+   "at": 30.6,
+   "text": "On 23 August 1939, Germany and the Soviet Union signed a pact. A secret protocol divided Eastern Europe between them. Poland was next.",
+   "say": "On the twenty-third of August, nineteen thirty-nine, Germany and the Soviet Union signed a pact. A secret protocol divided Eastern Europe between them. Poland was next.",
+   "wpm": 160,
+   "duration": 12.829
+  },
+  {
+   "shot": "S04_gleiwitz",
+   "at": 44.6,
+   "text": "On the night of 31 August, SS men staged a fake Polish attack on the German radio station at Gleiwitz, to give Hitler a pretext for war.",
+   "say": "On the night of the thirty-first of August, S S men staged a fake Polish attack on the German radio station at Glyvits, to give Hitler a pretext for war.",
+   "wpm": 145,
+   "duration": 12.565
+  },
+  {
+   "shot": "S05_westerplatte",
+   "at": 58.8,
+   "text": "At 4:45 on the morning of 1 September, the old battleship Schleswig-Holstein opened fire on the Polish garrison at Westerplatte, near Danzig.",
+   "say": "At four forty-five on the morning of the first of September, the old battleship Schleswig-Holstein opened fire on the Polish garrison at Vesterplatter, near Danzig.",
+   "wpm": 145,
+   "duration": 12.523
+  },
+  {
+   "shot": "S06_wielun",
+   "at": 76.6,
+   "text": "At about the same time, German dive bombers struck the Polish town of Wieluń, killing many of its civilians.",
+   "say": "At about the same time, German dive bombers struck the Polish town of Vyeloon, killing many of its civilians.",
+   "wpm": 145,
+   "duration": 9.088
+  },
+  {
+   "shot": "S07_border",
+   "at": 90.6,
+   "text": "German armies crossed the border from the north, the west and the south. Polish forces fought hard, but they were outnumbered and outgunned.",
+   "say": "German armies crossed the border from the north, the west, and the south. Polish forces fought hard, but they were outnumbered, and outgunned.",
+   "wpm": 145,
+   "duration": 11.304
+  },
+  {
+   "shot": "S08_war",
+   "at": 104.6,
+   "text": "Britain and France had promised to defend Poland. On 3 September 1939, they declared war on Germany. The Second World War had begun.",
+   "say": "Britain and France had promised to defend Poland. On the third of September, nineteen thirty-nine, they declared war on Germany. The Second World War had begun.",
+   "wpm": 145,
+   "duration": 13.518
+  }
+ ]
+}

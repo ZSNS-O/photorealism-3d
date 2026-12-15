@@ -1,0 +1,99 @@
+{
+ "note": "Draft test film. All 3D subjects are procedural proxies built in film.js from published dimensions and public descriptions; none is a scanned or vetted model, so none may be treated as final hero geometry. No human figures or real-person likenesses are depicted.",
+ "assets": [
+  {
+   "id": "europe_map",
+   "file": "data/europe-land.json",
+   "reference": "https://www.naturalearthdata.com/ (ne_50m_land)",
+   "license": "public domain (Natural Earth)",
+   "rights_verified": true,
+   "geometry": "final",
+   "materials_verified": false,
+   "note": "Modern coastlines; no political borders are drawn because 1939 borders differ from modern ones."
+  },
+  {
+   "id": "munich_agreement_sheet",
+   "file": "film.js#shotMunich",
+   "reference": "Avalon Project, Munich Pact text (https://avalon.law.yale.edu/imt/munich1.asp)",
+   "license": "historical public text; procedural canvas texture, studio-owned",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false,
+   "note": "Signatures are abstract scribbles, not reproductions."
+  },
+  {
+   "id": "gleiwitz_tower",
+   "file": "film.js#shotGleiwitz",
+   "reference": "Gliwice Radio Tower: ~111 m larch lattice tower (public descriptions/photos)",
+   "license": "studio-owned procedural",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false
+  },
+  {
+   "id": "schleswig_holstein",
+   "file": "film.js#makeBattleship",
+   "reference": "Deutschland-class pre-dreadnought, ~127 m, two funnels after 1930s refit, 28 cm twin turrets",
+   "license": "studio-owned procedural",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false
+  },
+  {
+   "id": "dive_bomber",
+   "file": "film.js#makeDiveBomber",
+   "reference": "Junkers Ju 87 B silhouette: inverted gull wing, fixed spatted gear",
+   "license": "studio-owned procedural",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false
+  },
+  {
+   "id": "light_tank",
+   "file": "film.js#makeTank",
+   "reference": "Panzer I/II-class light tank silhouette; national insignia deliberately omitted",
+   "license": "studio-owned procedural",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false
+  },
+  {
+   "id": "town",
+   "file": "film.js#makeTown",
+   "reference": "generic Central European small-town massing; not a reconstruction of Wieluń",
+   "license": "studio-owned procedural",
+   "rights_verified": true,
+   "geometry": "proxy",
+   "materials_verified": false
+  },
+  {
+   "id": "three_sky",
+   "file": "node_modules/three/examples/jsm/objects/Sky.js",
+   "reference": "Preetham analytic sky",
+   "license": "MIT (three.js r170)",
+   "rights_verified": true,
+   "geometry": "final",
+   "materials_verified": false
+  }
+ ],
+ "non_visual_media": [
+  {
+   "id": "narration",
+   "file": "narration.json",
+   "reference": "espeak-ng en-gb formant synthesis",
+   "license": "espeak-ng GPL-3.0 program; synthesized output, no recorded voice talent",
+   "rights_verified": true,
+   "geometry": "n/a",
+   "materials_verified": false
+  },
+  {
+   "id": "music_sfx",
+   "file": "sound.py",
+   "reference": "numpy synthesis, no samples",
+   "license": "studio-owned",
+   "rights_verified": true,
+   "geometry": "n/a",
+   "materials_verified": false
+  }
+ ]
+}
