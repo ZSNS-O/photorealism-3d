@@ -15,8 +15,58 @@
   },
   "source_claims": [
     {
-      "file": "claims.json",
-      "sha256_ref": "see review"
+      "id": "C1",
+      "narration_safe_wording": "Some massive stars end their lives when the core collapses and the star explodes as a supernova, leaving a black hole behind.",
+      "confidence": "high",
+      "source": "claims.json"
+    },
+    {
+      "id": "C2",
+      "narration_safe_wording": "At the heart of our galaxy sits Sagittarius A-star, a black hole with about four million times the Sun's mass, roughly 26,000 light-years from Earth.",
+      "confidence": "high that it is ~4 million Msun and ~26-27 thousand ly; the exact values differ by source and are not pinned",
+      "source": "claims.json"
+    },
+    {
+      "id": "C3",
+      "narration_safe_wording": "Its event horizon is smaller than the orbit of Mercury - about a fifth of the Sun-to-Mercury distance.",
+      "confidence": "high (arithmetic checked independently by script; the brief's 1.2e7 km and 5.8e7 km are confirmed)",
+      "source": "claims.json"
+    },
+    {
+      "id": "C4",
+      "narration_safe_wording": "A black hole's gravity bends light, so we see the far side of the glowing disk arching up over the dark shadow - and even the underside bent into view below it.",
+      "confidence": "high",
+      "source": "claims.json"
+    },
+    {
+      "id": "C5",
+      "narration_safe_wording": "Gas rushing toward us looks brighter; gas moving away looks dimmer - an effect called relativistic Doppler beaming.",
+      "confidence": "high",
+      "source": "claims.json"
+    },
+    {
+      "id": "C6",
+      "narration_safe_wording": "In the inner disk, gas can circle at around half the speed of light.",
+      "confidence": "medium-high: formula is textbook GR; the only saved source for the ISCO radius is a secondary one (Wikipedia, CC BY-SA 4.0). Orbital speed formula is derived by the author, not quoted from a source.",
+      "source": "claims.json"
+    },
+    {
+      "id": "C7",
+      "narration_safe_wording": "Near a small, stellar-mass black hole, tidal forces stretch you like spaghetti even before you reach the horizon; at a giant black hole you would cross the horizon intact.",
+      "confidence": "high for the qualitative statement; the ~1000 Msun threshold is one author's rough estimate (sci.physics FAQ, 1995) and is not used in narration",
+      "source": "claims.json"
+    },
+    {
+      "id": "C8",
+      "narration_safe_wording": "Watching from far away, a friend would see you slow down, turn red and fade as you near the horizon. For you, time keeps ticking normally.",
+      "confidence": "high",
+      "source": "claims.json"
+    },
+    {
+      "id": "C9",
+      "narration_safe_wording": "Inside the horizon every path leads inward to the singularity, and for a black hole as big as Sagittarius A-star the fall lasts only about half a minute of your own time.",
+      "confidence": "high that all future paths lead to r=0 (standard result, FAQ states it) and that free-fall proper time is tens of seconds (derived and numerically verified); medium on comparison with NASA's 12.8 s, which stays unexplained",
+      "source": "claims.json"
     }
   ],
   "shot_ledger": [],
