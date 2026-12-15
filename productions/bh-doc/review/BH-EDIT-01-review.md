@@ -27,3 +27,18 @@ pacing **fail** (D3); continuity **pass**; variety **pass** (6 of 7 shots betwee
 
 ## Next
 Round 1: fix D1 and D2 only, with before/after frames (1140-1175 every 2 frames; S13 at 1030/1060/1085/1103) and a luma/probe-colour table. Then round 2 (D3, D4). Reviewer re-inspects actual pixels each round; max 3 rounds.
+
+## Correction round 1 re-review (commit 298acd0)
+Re-checked D1 and D2 only, on my own decode of the new `animatic.mp4` (sha256 1ffccd43...; 480x270, 24 fps, 1440 frames, 60.000 s, clean decode).
+
+**D1 horizon crossing: resolved.** Mean luma 1130-1175 now moves smoothly (max step 4.22; 1149->1150 is +1.2, was -16.8). The outside disk stays visible through the crossing, a blurred interior ring fades in from f1144, HUD/card fade over about 20 frames, the banner is smaller and sits over a picture, and the S14->S15 cut is continuous (59.6 -> 57.7).
+
+**D2 S13 probe: resolved.** Probe peak RGB: f1014 (255,255,255), f1060 (250,243,238), f1075 (225,203,172), f1085 (181,139,103), f1098 (97,54,23), f1103 (73,30,2): white -> orange -> dim red, as narration says. Clocks now diverge 3.7 vs 2.5.
+
+**Boundaries/narration: unchanged.** All 17 shot ids/start/end identical to 7e0e080; `narration.json` sha256 0ab17769... unchanged; captions and srt byte-identical. So D3 and D4 are still open (major). Frames 0-1013 unchanged.
+
+**New defects from the fix**
+- **N1 (major, regression), S15/S16 f1207-1234 and f1254-1273:** the window ring is out of frame for 48 frames (2.0 s; old animatic: 9 frames), after a whip out at f1196-1199 (the 31.6 frame-diff the author flagged). Voice says "every path leads inward" over empty starfield. Also unreported: S16 (1254-1326) changed too. Suspected cause: wider interior window plus the camera turn pointing away.
+- **N2 (minor), f1144-1190:** thick blurred interior ring; banner overlaps HUD and the white ring; HUD keeps showing "0.96 rs / 100.0% c" below the horizon; card lingers to about f1164.
+
+**Verdict: changes_requested** (D3, D4 and N1 open). Suggested round 2: N1 and D3; round 3: D4 plus minors.

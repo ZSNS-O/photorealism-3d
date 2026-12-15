@@ -42,7 +42,8 @@
       "suspected_cause": "hypothesis: scene/doc.js enters the interior shader branch on the crossing frame itself (insideP floors at 1e-3 for t >= T_CROSS) and the interior render starts near-black, while overlay HUD/card are switched off by 'if (t < T_CROSS)' at the same instant, so nothing blends across the switch; the banner then fills the vacated screen.",
       "owner": "w-c-sonnet-01 (editorial worker; scene/doc.js, shader inside-mix in BH-EDIT-01 allowed scene/ path); lookdev input from BH-BUILD-01 if the interior shader must change",
       "proposed_fix": "Make the crossing continuous: ramp the interior mix over about 10-14 frames (crossfade the outside lensed view into the shrinking 'window' so the outside is still visible behind the camera), fade the HUD/card over about 6 frames instead of dropping them, keep camera motion unbroken, and show 'Event horizon crossed' as a small lower-third/banner over a visible image rather than a full-screen card on black. Re-measure: no frame-to-frame mean luma step > 12 inside S14/S15, S14 -> S15 shows a real image at the cut, and provide frames 1140-1175 every 2 frames as before/after evidence.",
-      "round_to_fix": 1
+      "round_to_fix": 1,
+      "status_after_round1": "resolved (see round1); introduces N1, N2"
     },
     {
       "id": "D2",
@@ -54,7 +55,8 @@
       "suspected_cause": "hypothesis: freezingProbe() uses rp = 1 + 11*exp(-t/1.8); at the shot's last t = 3.75 s rp is still about 2.4 rs, g = 0.76, so temperature is still about 6400 K and intensity 60*g^4 about 20, i.e. nearly unchanged; the redshift/dimming only starts after the shot ends.",
       "owner": "w-c-sonnet-01 (scene/doc.js freezingProbe, S13 timing)",
       "proposed_fix": "Compress the freeze so the probe reaches about 1.05 rs by about t = 3.2 s (e.g. time constant about 1.0-1.1 s, or remap time), with colour temperature falling to a visible deep orange/red and intensity falling by an order of magnitude by the last frames, and the clock difference widening visibly. Evidence: frames 1030, 1060, 1085, 1103 at full size showing white -> orange -> dim red, plus RGB of the probe centroid per 10 frames. Keep 'appears to freeze' wording (C8 do_not_say: never 'stops forever').",
-      "round_to_fix": 1
+      "round_to_fix": 1,
+      "status_after_round1": "resolved (see round1)"
     },
     {
       "id": "D3",
@@ -66,7 +68,8 @@
       "suspected_cause": "hypothesis: shot boundaries were set from beat-level timing (ledger beat 5 = 34.5-42.25 s) and S11/S12 were split 3.5/4.25 s without checking the sentence boundary of line L07, which is spoken as one 7.1 s block with its second sentence starting 39.86 s.",
       "owner": "w-c-sonnet-01 (ledger, make_ledger.py, narration.json line split)",
       "proposed_fix": "Make shot boundaries follow sentence boundaries: split L07 into two lines (L07a, L07b) and move the S11/S12 cut to about 39.6 s (f950), or move the voice so sentence 2 starts at the cut. Since total is fixed at 1440 frames take the frames from S12 (4.25 s -> about 2.6 s is enough for the one-sentence payoff) or from S10/S13 as the editor sees fit. Re-run the narration-vs-shot margin check per sentence (not per line) and add it to measure_animatic.py. D9 (final voice re-time) means the check must also be re-run when the final voice arrives.",
-      "round_to_fix": 2
+      "round_to_fix": 2,
+      "status_after_round1": "open, unchanged"
     },
     {
       "id": "D4",
@@ -78,7 +81,8 @@
       "suspected_cause": "hypothesis: the end card was staged as a fixed 4.5-s tail after the countdown and the disclosure text was written in full sentences, without a reading-time budget.",
       "owner": "w-c-sonnet-01 (scene/overlay.js + doc.js S17, make_ledger.py durations)",
       "proposed_fix": "Cut the disclosure to at most 25 words in two short lists (for example COMPUTED: light bending, Doppler and gravitational shift, tidal scaling / ILLUSTRATIVE: star, supernova, galaxy, disk detail, view inside the horizon, the probe), start the panel together with the title (no more than 0.5 s after the S17 cut), and hold it fully visible for at least 5 s; take the time from the black dead frames (f1315-f1358) and from the S15/S16 tail so the 60.0 s duration is unchanged. Keep the credit line but at a legible size at 1080p (at least 24 px).",
-      "round_to_fix": 2
+      "round_to_fix": 2,
+      "status_after_round1": "open, unchanged"
     },
     {
       "id": "D5",
@@ -90,7 +94,8 @@
       "suspected_cause": "hypothesis: cards were written from the narration lines to satisfy the 'details on screen' decision (D6) and were then also kept where the caption already carries the text.",
       "owner": "w-c-sonnet-01",
       "proposed_fix": "Cards carry only what the voice does not say (labels, numbers, the dropped details of D6) or are removed where a caption is present; keep the captions. Do after D3/D4 so no extra round is consumed; re-check that C3/C4/C5/C8 details still appear somewhere on screen.",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D6",
@@ -102,7 +107,8 @@
       "suspected_cause": "hypothesis: top-down camera at 84 degrees with the disk hidden leaves only the dark shadow and stars; ring draw-in is timed from the shot's first frame with an ease that is almost invisible for the first 12 frames.",
       "owner": "w-c-sonnet-01 (S07 overlay timing); BH-BUILD-01 lookdev for the faint shadow rim",
       "proposed_fix": "Start the ring draw-in on the first frame, shorten it to about 8 frames, and add a visible photon-ring rim or stronger starfield lensing so the shadow is readable; keep the disk hidden. Target no frame under luma 3 after f478.",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D7",
@@ -114,7 +120,8 @@
       "suspected_cause": "hypothesis: S11 camera at 15 rs with an unscaled hole; S12 target tracks the probe (drift 2.4 -> 1.2 rs), cancelling its screen motion.",
       "owner": "w-c-sonnet-01",
       "proposed_fix": "Show the size contrast visually (S11 at a distance where the hole is small versus the probe path, or a split/scale bar), and in S12 stop tracking the probe so it visibly travels across the shadow rim. Do not imply long survival (C7 do_not_say).",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D8",
@@ -126,7 +133,8 @@
       "suspected_cause": "hypothesis: per-shot disk visibility (S11 has disk hidden) and fixed exposure; no per-shot grade or tone-map calibration yet.",
       "owner": "BH-BUILD-01 / lookdev (exposure calibration), editor for shot order",
       "proposed_fix": "Calibrate shot exposure within about +-15 luma across S10-S13 (lift S11 or lower S12), or add one intentional breathing shot; verify on the 1080p preview.",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D9",
@@ -138,7 +146,8 @@
       "suspected_cause": "hypothesis: overlays have a fixed style and do not adapt to local background brightness.",
       "owner": "w-c-sonnet-01 (overlay.js)",
       "proposed_fix": "Add a soft shadow or darkened backing to the SUPERNOVA title and feather the HUD panel; drop the chapter card once the HUD is up.",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D10",
@@ -150,7 +159,8 @@
       "suspected_cause": "hypothesis: time-compressed disk rotation with no shutter integration and a high-frequency procedural streak texture, aliasing at 24 fps (and a 480x270 proxy).",
       "owner": "BH-BUILD-01 (shader/shutter), reviewer to re-test at real time",
       "proposed_fix": "At the 1080p preview, apply the planned shutter integration or lower the angular speed in S12, then compare a 2-s real-time clip; not a lock blocker.",
-      "round_to_fix": 3
+      "round_to_fix": 3,
+      "status_after_round1": "open (not in scope of round 1)"
     },
     {
       "id": "D11",
@@ -162,7 +172,8 @@
       "suspected_cause": "hypothesis: 9 claims in 60 s is more copy than a natural-speed documentary voice carries.",
       "owner": "L0 (D9), audio worker BH-AUDIO-01, editor",
       "proposed_fix": "Before audio lock set a maximum rate (suggest at most 1.10) and trim copy or reallocate shot time accordingly; re-run the per-sentence margin check (see D3) and ASR-check captions.",
-      "round_to_fix": "with BH-AUDIO-01"
+      "round_to_fix": "with BH-AUDIO-01",
+      "status_after_round1": "open (not in scope of round 1)"
     }
   ],
   "checks": {
@@ -204,5 +215,62 @@
   "regression_plan": "Round 1 (D1, D2): re-render S13 (1014-1103) and S14/S15 (1100-1180), provide full-size frames and a measurement table (per-frame mean luma, probe RGB per 10 frames); reviewer re-inspects 1140-1175 every 2 frames and S13 at 4 positions. Round 2 (D3, D4): updated ledger/narration/caption cues, per-sentence margin table, S11/S12 cut frames and the S17 panel over time; regress S10-S13 cuts. Round 3 (minors D5-D10 as budget allows). After each round regress adjacent cuts and re-run measure_animatic.py. Max 3 correction rounds then report blocked or quality-limited.",
   "lock": "Not locked. Ledger frames and shot ids are provisional until D1-D4 are closed and re-verified. No 1080p render, no production_gate.py render command, until the L2 lock decision is approved.",
   "notes": "Strengths: the structure answers the user's v1 feedback much better than a single orbiting clip: 17 shots with 8 distinct subjects, chapter cards, labelled diagrams, a HUD for the dive, a diagram (S07), a scale comparison, a two-clock explainer (S13), a first-person dive and an interior view. Facts stay inside claims.json and D1-D9. Boundaries are honest and the disclosure content is correct. Not evaluated: real-time playback feel, voice quality by ear, caption ASR, 1080p text size (the proxy shows 1080p layout scaled 0.25). Reviewer independence: not the author, no construction file edited, scratch frames in /tmp/claude-0/s/864284273143/scratchpad/l2-review/.",
-  "reviewer_status": "independent review recorded; edit not locked; not committed by the reviewer"
+  "reviewer_status": "independent review recorded; edit not locked; not committed by the reviewer",
+  "round1": {
+    "reviewer": "l2-visualdir-sonnet-01 (independent; did not author the fix)",
+    "reviewed_commit": "298acd0 (worker correction round 1; HEAD at review; parent 7e0e080 = my round-0 review)",
+    "scope": "re-check of majors D1 and D2 only, plus regression/boundary checks",
+    "decision": "changes_requested",
+    "decision_reason": "D1 and D2 are resolved on actual pixels. D3 and D4 are unchanged and still open. The fix also introduced one new major regression (N1: the window ring is out of frame for 2.0 s in S15/S16). Overall decision stays changes_requested.",
+    "technical": "ffprobe on the new review/animatic.mp4 (sha256 1ffccd43fc9432ea855c984236e7ac0e6791b959acc4f96394cf8725d7ec81b3): 480x270, 24/1, nb_read_frames 1440, duration 60.000000 s; full decode clean (rc 0).",
+    "boundaries_and_narration": {
+      "result": "pass: no shot boundary changed, narration unchanged",
+      "evidence": "Ledger shot ids/start/end compared programmatically between 7e0e080 and 298acd0: identical for all 17 shots (only S14 move text, S15 fov [95,100]->[74,100] and S15 continuity text changed). narration.json sha256 0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9 unchanged; caption-cues.json, captions.ass and animatic.srt byte-identical (git diff --quiet). Frames 0-1013 differ from the old mp4 by at most 0.025 mean luma (re-encode noise). Because the cut S11/S12 is still at f912 and L07 is unchanged, D3 is unchanged; S17 panel logic is unchanged (overlay change touches only .banner), so D4 is unchanged."
+    },
+    "D1": {
+      "result": "resolved",
+      "evidence": "Mean luma, frames 1130-1175, from my own decode: 42.3 (f1130) falling smoothly to 28.7 (f1143), then 29.5, 31.0, 32.6, 34.3, 33.6, 34.5 (f1149), 35.7 (f1150), 37.0, 38.7, 40.3, rising to 54-60 by f1160-1168. Largest frame-to-frame mean-luma step in 1130-1175 is 4.22 (old: 17.1 at f1150, then a drop to 3 and 1.2 s of black); 1149->1150 step is +1.2 (old -16.8). No pop. Frames 1136-1182 every 2 frames inspected: the outside lensed disk and the shadow stay visible through the crossing, a blurred interior window ring fades in from f1144 inside the shadow (faint at 1144, clear at 1146) and expands into the frame by f1152-1170; HUD and card fade out over about f1144-1164 instead of vanishing; the banner 'EVENT HORIZON CROSSED' is now smaller and sits over a visible image from f1152 to about f1190 (no more full-screen text on black). S14->S15 cut at f1170: luma 59.6 -> 57.7, picture continuous (old: black to black). Author's figures (+1.32, max 4.24) reproduce within encode noise.",
+      "remaining_notes": "Frame-to-frame |diff| stays high (15-25) over f1145-f1170 because the interior ring expands quickly; this is motion, not a luma flash, but see N2."
+    },
+    "D2": {
+      "result": "resolved",
+      "evidence": "Probe peak RGB per full-size frame (9x9 window around the probe path): f1014 (255,255,255); f1030 (253,251,252); f1045 (255,255,255); f1060 (250,243,238); f1075 (225,203,172); f1085 (181,139,103); f1098 (97,54,23); f1103 (73,30,2). Contact sheet of 1014/1030/1045/1060/1075/1085/1098/1103 shows the probe going white -> warm orange -> dim dark red and nearly gone as it reaches the shadow rim at the end, matching narration/caption 'slow down, turn red and fade' and the ledger acceptance. The clock difference widens (3.7 vs 2.5 at f1103; was 3.7 vs 3.3). Author's (101,51,17) at 1098 reproduces within a few counts.",
+      "remaining_notes": "By f1098-1103 the probe is very dim at the 480x270 proxy and sits on the edge of the shadow where it is hard to find; acceptable as 'fade', recheck at 1080p. 'Appears to freeze' is not shown (no visible stop), unchanged and not a defect."
+    },
+    "new_defects": [
+      {
+        "id": "N1",
+        "shot": "S15-interior / S16-singularity",
+        "frames": "1207-1234 (28 frames) and 1254-1273 (20 frames) have no ring or window in frame; also a fast whip of the ring out of frame at 1196-1199",
+        "category": "continuity / story (regression)",
+        "severity": "major",
+        "observed": "Fraction of pixels above luma 50 outside the HUD, card and caption zones is under 0.3% for 48 frames (2.0 s) of S15/S16 (old animatic: only the last 9 frames 1324-1332). The new frames show only stars and the Milky Way band: the shrinking, reddening 'window' that is S15/S16's subject leaves the frame at f1196-1199 (the 31.6 frame-diff the author flags is this whip), returns as a partial arc at f1240-1248, vanishes again at f1256-1272, and re-enters at f1280. The voice says 'Inside, every path leads inward' over an empty starfield. Ledger acceptance for S15 ('window visibly shrinks and reddens') and S16 continuity ('window centre stays on the optical axis') are not met. The author's report names only S13-S15; frames 1254-1326 (S16) also changed and 220 frames from 1105 to 1326 differ from the previous animatic by more than 0.5 mean luma.",
+        "suspected_cause": "hypothesis: widening the interior window to 3.3 rad and starting the interior view at the crossing makes the ring appear at a different angle, and the camera turn (starts f1157, finishes inside S15) now points away from it for the middle of the shot.",
+        "owner": "w-c-sonnet-01 (scene/camera.js turn, shaders.js interior window)",
+        "proposed_fix": "Keep the window ring in frame through S15 and S16: reduce or re-aim the turn so the window stays near the optical axis, or add a slow re-centre; check by measuring that no frame in 1170-1325 falls below 0.3% bright pixels. Evidence: frames 1196-1280 every 4 frames before/after.",
+        "round_to_fix": 2
+      },
+      {
+        "id": "N2",
+        "shot": "S14-dive / S15-interior",
+        "frames": "1144-1190",
+        "category": "graphics / lookdev (minor)",
+        "severity": "minor",
+        "observed": "(a) The interior ring is a thick, soft, blurred band that looks unlike the sharp exterior photon ring around it (author caveat confirmed). (b) The banner overlaps the HUD (f1152-1164) and crosses the bright white ring at f1154-1160 where white text on a white band is hard to read. (c) The HUD keeps counting below the horizon: 'DISTANCE 0.99 rs ... 0.96 rs' and 'SPEED vs LOCAL STATIC OBSERVER 100.0% c' after the crossing, which has no meaning inside the horizon. (d) The card 'Your clock keeps ticking normally' is still faintly present until about f1164, after the caption has ended at 1150.",
+        "suspected_cause": "hypothesis: cross-blend keeps all pre-crossing overlays alive for 0.8 s and the banner position was not moved clear of the HUD.",
+        "owner": "w-c-sonnet-01 (overlay.js, doc.js)",
+        "proposed_fix": "Shorten the HUD fade to end at the crossing, freeze or hide the distance/speed readout below 1.0 rs, move the banner clear of the ring or give it a dark backing, sharpen/narrow the interior ring in lookdev.",
+        "round_to_fix": 3
+      }
+    ],
+    "unchanged_open_defects": "D3 (S11/S12 cut vs 'spaghetti' sentence, 1.3 s contradiction) and D4 (S17 disclosure panel 3.0 s hold) are unchanged and still major. D5-D11 not in scope of this round and unchanged (D8 exposure jumps at 828/912/1014 unchanged: frames before 1014 identical).",
+    "budget": "Correction round 1 of max 3 used. Round 2 should fix N1 (regression from round 1) and D3, then D4 in round 3 together with minors, or D3+D4 in round 2 and N1 first if the L0 prefers; do not exceed 2 major fixes per round without L0 deciding to bundle cheap edit changes.",
+    "regression_check_commands": [
+      "git merge --ff-only claude/wizardly-brahmagupta-74dqw0 (already up to date at 298acd0)",
+      "ffprobe -count_frames; ffmpeg -v error -i review/animatic.mp4 -f null -",
+      "python3 numpy gray decode of all 1440 frames: mean luma and mean |frame diff| 1130-1175; bright-pixel fraction 1150-1332 on new and on git show 7e0e080:productions/bh-doc/review/animatic.mp4",
+      "ffmpeg select='eq(n,..)' PNGs for 1136-1182 every 2, S13 at 1014/1030/1045/1060/1075/1085/1098/1103, S15/S16 every 8 frames; probe peak RGB per frame",
+      "python ledger comparison 7e0e080 vs HEAD; sha256sum; git diff --quiet on narration.json, caption-cues.json, captions.ass, animatic.srt"
+    ]
+  }
 }
