@@ -1,58 +1,82 @@
 [
  {
-  "start": 2.5,
-  "text": "This is a black hole, four million times the mass of the Sun, squeezed into a region smaller than Mercury's orbit.",
+  "start": 0.8,
+  "text": "What happens if you fall into a black hole?",
   "file": "line_00.wav",
-  "duration": 8.021,
-  "end": 10.521,
+  "duration": 2.411,
+  "end": 3.211,
   "sr": 24000
  },
  {
-  "start": 11.0,
-  "text": "Its gravity bends light. That's why you can see the far side of the glowing disk, wrapped over the top and under the bottom.",
+  "start": 3.6,
+  "text": "It starts with a giant star. When its fuel runs out, its core collapses, and a black hole is born.",
   "file": "line_01.wav",
-  "duration": 7.979,
-  "end": 18.979,
+  "duration": 6.485,
+  "end": 10.085,
   "sr": 24000
  },
  {
-  "start": 20.5,
-  "text": "The gas orbits at a large fraction of the speed of light. The side rushing toward you looks brighter and bluer.",
+  "start": 10.4,
+  "text": "At the heart of our galaxy sits a giant: four million times the mass of the Sun.",
   "file": "line_02.wav",
-  "duration": 7.339,
-  "end": 27.839,
+  "duration": 5.355,
+  "end": 15.755,
   "sr": 24000
  },
  {
-  "start": 29.0,
-  "text": "To anyone watching from far away, you would seem to slow down, redden, and freeze at the edge.",
+  "start": 16.0,
+  "text": "Its gravity bends light, so we see the far side of the glowing disk, wrapped over the top.",
   "file": "line_03.wav",
-  "duration": 6.293,
-  "end": 35.293,
+  "duration": 5.376,
+  "end": 21.376,
   "sr": 24000
  },
  {
-  "start": 36.0,
-  "text": "But for you, nothing special happens. A black hole this big has gentle tides, so you cross the event horizon in one piece.",
+  "start": 21.8,
+  "text": "Gas whirls around it at up to half the speed of light.",
   "file": "line_04.wav",
-  "duration": 8.811,
-  "end": 44.811,
+  "duration": 3.264,
+  "end": 25.064,
   "sr": 24000
  },
  {
-  "start": 45.4,
-  "text": "Now every path leads inward. Looking back, the whole universe shrinks into a fading circle.",
+  "start": 25.4,
+  "text": "Fall into a small black hole, and tides stretch you like spaghetti.",
   "file": "line_05.wav",
-  "duration": 6.165,
-  "end": 51.565,
+  "duration": 3.989,
+  "end": 29.389,
   "sr": 24000
  },
  {
-  "start": 52.5,
-  "text": "Within a minute, you reach the center, where our physics breaks down.",
+  "start": 31.2,
+  "text": "Fall into a giant one, and a friend watching from far away sees you slow down, redden, and freeze at the edge.",
   "file": "line_06.wav",
-  "duration": 4.032,
-  "end": 56.532,
+  "duration": 6.997,
+  "end": 38.197,
+  "sr": 24000
+ },
+ {
+  "start": 38.4,
+  "text": "But for you, nothing special happens. You cross the horizon in one piece.",
+  "file": "line_07.wav",
+  "duration": 4.437,
+  "end": 42.837,
+  "sr": 24000
+ },
+ {
+  "start": 44.8,
+  "text": "Now every path leads inward. The universe behind you shrinks to a fading circle.",
+  "file": "line_08.wav",
+  "duration": 5.141,
+  "end": 49.941,
+  "sr": 24000
+ },
+ {
+  "start": 51.6,
+  "text": "In seconds, you reach the singularity, where our physics breaks down.",
+  "file": "line_09.wav",
+  "duration": 4.011,
+  "end": 55.611,
   "sr": 24000
  }
 ]

@@ -18,7 +18,11 @@ uniform float uTime;     // film seconds
 uniform float uInside;   // 0 outside, 0..1 progress from horizon to singularity
 uniform float uExposure;
 uniform vec2 uJitter;
-uniform vec3 uProbe; uniform float uProbeI, uProbeT;  // small glowing probe (shot 'watcher')
+uniform vec3 uProbe; uniform float uProbeI, uProbeT;  // small glowing probe
+uniform float uProbeStretch;     // tidal stretch factor (1 = sphere)
+uniform int uMode;               // 0 black hole, 1 star / collapse / supernova, 2 galaxy
+uniform float uDisk;             // accretion disk brightness multiplier (0 = no disk)
+uniform float uStarR, uStarT, uStarI, uFlash, uShell;
 
 const float DISK_IN = 3.0;   // ISCO = 3 rs
 const float DISK_OUT = 16.0;
@@ -74,6 +78,7 @@ vec3 sky(vec3 d){
 
 // Accretion disk emission at a crossing point, observed along photon direction k.
 vec4 diskSample(vec3 p, vec3 k){
+  if (uDisk <= 0.0) return vec4(0);
   float r = length(p.xz);
   if (r < DISK_IN || r > DISK_OUT) return vec4(0);
   float phi = atan(p.z, p.x);
@@ -94,7 +99,7 @@ vec4 diskSample(vec3 p, vec3 k){
   float edge = smoothstep(DISK_IN, DISK_IN+0.6, r) * (1.0 - smoothstep(DISK_OUT*0.6, DISK_OUT, r));
   vec3 col = blackbody(T * g) * pow(g, 3.0) * streak * edge * 1.7 * pow(x, 1.2);
   float alpha = clamp(edge * (0.55 + 0.55*n1), 0.0, 1.0);
-  return vec4(col, alpha);
+  return vec4(col * uDisk, alpha * min(uDisk, 1.0));
 }
 
 vec3 accel(vec3 x, float h2){ float r2 = dot(x,x); return -1.5*h2*x / (r2*r2*sqrt(r2)); }
@@ -121,7 +126,11 @@ vec3 trace(vec3 ro, vec3 rd, out float shadow){
       float sp = dot(uProbe - x, seg) / max(sl, 1e-8);
       if (sp >= 0.0 && sp < 1.0) {
         vec3 dp = x + sp*seg - uProbe;
-        col += trans * blackbody(uProbeT) * uProbeI * exp(-dot(dp,dp)/0.012) * 0.19;
+        vec3 ax = normalize(uProbe);
+        float dr = dot(dp, ax); vec3 dtn = dp - dr*ax;
+        float st = max(uProbeStretch, 1.0);
+        float q = dr*dr/(0.012*st*st) + dot(dtn,dtn)*st/0.012;
+        col += trans * blackbody(uProbeT) * uProbeI * exp(-q) * 0.19 * pow(st, 0.35);
       }
     }
     if (x.y*nx.y < 0.0) {
@@ -135,6 +144,62 @@ vec3 trace(vec3 ro, vec3 rd, out float shadow){
     x = nx; v = nv;
   }
   return col + trans * sky(v);
+}
+
+// ---- Scene: giant star, core collapse, supernova (no lensing) ----
+vec3 starScene(vec3 ro, vec3 rd){
+  vec3 col = sky(rd) * 0.6;
+  float tc = -dot(ro, rd);
+  vec3 pc = ro + rd*tc; float b = length(pc);
+  float R = uStarR;
+  if (tc > 0.0 && b < R) {
+    float th = sqrt(R*R - b*b);
+    vec3 n = normalize(ro + rd*(tc - th));
+    float mu = clamp(dot(n, -rd), 0.0, 1.0);
+    float gran = fbm(n*22.0/max(R,0.2) + vec3(uTime*0.25));
+    float spots = smoothstep(0.62, 0.72, fbm(n*4.0 + 3.0));
+    vec3 surf = blackbody(uStarT) * (0.30 + 0.70*pow(mu, 0.6)) * (0.55 + 0.9*gran) * (1.0 - 0.6*spots);
+    col = surf * uStarI;
+  } else if (tc > 0.0) {
+    float h = (b - R) / max(R, 0.05);
+    float ang = atan(pc.y, pc.x);
+    float streamers = 0.6 + 0.8*fbm(vec3(ang*3.0, h*2.0 - uTime*0.2, 1.0));
+    col += blackbody(uStarT*0.9) * uStarI * 0.5 * exp(-h*5.0) * streamers;
+  }
+  if (uFlash > 0.0) {
+    float shell = exp(-pow((b - uShell)/(0.06 + 0.07*uShell), 2.0));
+    float fil = 0.45 + 0.9*fbm(rd*9.0 + vec3(uShell*0.3));
+    col += (blackbody(9000.0)*0.6 + vec3(0.9,0.35,0.6)*0.5) * shell * fil * uFlash * 2.5;
+    col += vec3(1.0,0.92,0.85) * uFlash * 6.0 * exp(-b*b/(0.15 + 0.4*uShell));
+  }
+  return col;
+}
+
+// ---- Scene: barred spiral galaxy seen from above (illustrative) ----
+vec3 galaxyScene(vec3 ro, vec3 rd){
+  vec3 col = sky(rd) * 0.5;
+  if (ro.y*rd.y >= 0.0) return col;
+  vec3 p = ro + rd*(-ro.y/rd.y);
+  float r = length(p.xz);
+  float th = atan(p.z, p.x) + uTime*0.01;
+  float spiral = th - log(r + 0.4) / tan(0.25);
+  float arm = pow(0.5 + 0.5*cos(2.0*spiral), 4.0);
+  float clump = fbm(vec3(p.xz*0.9, 2.0));
+  float dens = exp(-r/4.2) * (0.18 + 1.4*arm*(0.5 + clump));
+  float dust = smoothstep(0.5, 0.75, fbm(vec3(p.xz*1.7, 5.0))) * smoothstep(0.2, 0.7, arm) * smoothstep(0.6, 3.0, r);
+  float bulge = exp(-r*r/1.6) * 2.6 + exp(-r*r/0.08) * 6.0;
+  vec3 c = blackbody(mix(11000.0, 5200.0, exp(-r/3.0))) * dens * (1.0 - 0.75*dust);
+  c += blackbody(4300.0) * bulge;
+  // pink star-forming knots along the arms
+  float knots = smoothstep(0.66, 0.8, fbm(vec3(p.xz*3.2, 1.0))) * arm * 1.2;
+  c += vec3(1.0, 0.35, 0.55) * knots * exp(-r/6.0);
+  // resolved stars
+  vec2 cell = floor(p.xz*30.0); vec3 hh = hash33(vec3(cell, 3.0));
+  vec2 sp = (cell + hh.xy)/30.0;
+  float sd = length(p.xz - sp)*30.0;
+  c += blackbody(mix(3500.0, 12000.0, hh.z)) * exp(-sd*sd*30.0) * step(0.7, hh.z) * 2.0 * exp(-r/8.0);
+  float a = clamp(dens*2.0 + bulge, 0.0, 1.0);
+  return col*(1.0 - a) + c * 0.62;
 }
 
 // Lorentz aberration: observer frame direction -> static frame direction.
@@ -159,7 +224,11 @@ void main(){
   vec3 col;
   float r = length(uPos);
   vec3 nIn = -uPos / max(r, 1e-5);
-  if (uInside <= 0.0) {
+  if (uMode == 1) {
+    col = starScene(uPos, d);
+  } else if (uMode == 2) {
+    col = galaxyScene(uPos, d);
+  } else if (uInside <= 0.0) {
     float dop;
     // Rays leave the camera along d; the infall boost is along nIn.
     vec3 ds = aberrate(d, nIn, uBeta, dop);

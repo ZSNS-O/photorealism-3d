@@ -1,13 +1,46 @@
 {
-  "voice": "am_michael",
-  "speed": 0.92,
-  "lines": [
-    {"start": 2.5,  "text": "This is a black hole, four million times the mass of the Sun, squeezed into a region smaller than Mercury's orbit."},
-    {"start": 11.0, "text": "Its gravity bends light. That's why you can see the far side of the glowing disk, wrapped over the top and under the bottom."},
-    {"start": 20.5, "text": "The gas orbits at a large fraction of the speed of light. The side rushing toward you looks brighter and bluer."},
-    {"start": 29.0, "text": "To anyone watching from far away, you would seem to slow down, redden, and freeze at the edge."},
-    {"start": 36.0, "text": "But for you, nothing special happens. A black hole this big has gentle tides, so you cross the event horizon in one piece."},
-    {"start": 45.4, "text": "Now every path leads inward. Looking back, the whole universe shrinks into a fading circle."},
-    {"start": 52.5, "text": "Within a minute, you reach the center, where our physics breaks down."}
-  ]
+ "voice": "am_michael",
+ "speed": 1.06,
+ "lines": [
+  {
+   "start": 0.8,
+   "text": "What happens if you fall into a black hole?"
+  },
+  {
+   "start": 3.6,
+   "text": "It starts with a giant star. When its fuel runs out, its core collapses, and a black hole is born."
+  },
+  {
+   "start": 10.4,
+   "text": "At the heart of our galaxy sits a giant: four million times the mass of the Sun."
+  },
+  {
+   "start": 16.0,
+   "text": "Its gravity bends light, so we see the far side of the glowing disk, wrapped over the top."
+  },
+  {
+   "start": 21.8,
+   "text": "Gas whirls around it at up to half the speed of light."
+  },
+  {
+   "start": 25.4,
+   "text": "Fall into a small black hole, and tides stretch you like spaghetti."
+  },
+  {
+   "start": 31.2,
+   "text": "Fall into a giant one, and a friend watching from far away sees you slow down, redden, and freeze at the edge."
+  },
+  {
+   "start": 38.4,
+   "text": "But for you, nothing special happens. You cross the horizon in one piece."
+  },
+  {
+   "start": 44.8,
+   "text": "Now every path leads inward. The universe behind you shrinks to a fading circle."
+  },
+  {
+   "start": 51.6,
+   "text": "In seconds, you reach the singularity, where our physics breaks down."
+  }
+ ]
 }

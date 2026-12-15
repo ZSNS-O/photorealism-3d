@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
     const t0 = Date.now();
     const info = await page.evaluate((t) => window.renderFrame(t), f / fps);
     if (errors.length || !info.webgl2) throw new Error('render failed: ' + errors.join('\n'));
-    await page.locator('canvas').screenshot({ path: path.join(out, `${String(f).padStart(6, '0')}.png`), timeout: 300000 });
+    await page.screenshot({ path: path.join(out, `${String(f).padStart(6, '0')}.png`), clip: { x: 0, y: 0, width: W, height: H }, timeout: 300000 });
     meta.push({ frame: f, ms: Date.now() - t0, ...info });
     if (f % 24 === 0 || args.times) console.log(`frame ${f} t=${(f / fps).toFixed(2)} r=${info.r.toFixed(3)} ${Date.now() - t0}ms`);
   }

@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { vert, traceFrag, downFrag, blurFrag, compFrag } from './shaders.js';
 import { T_CROSS, DURATION, cross, norm } from './camera.js';
-import { shotAt, fadeAt } from './shots.js';
+import { frameAt, fadeAt } from './doc.js';
+import { initOverlay, updateOverlay } from './overlay.js';
 
 const q = new URLSearchParams(location.search);
 const W = +q.get('width') || 1280, H = +q.get('height') || 720;
@@ -32,7 +33,8 @@ const traceU = {
   uFwd: { value: new THREE.Vector3() }, uRight: { value: new THREE.Vector3() }, uUp: { value: new THREE.Vector3() },
   uTanHalf: { value: 0.5 }, uBeta: { value: 0 }, uTime: { value: 0 }, uInside: { value: 0 }, uExposure: { value: 1 },
   uJitter: { value: new THREE.Vector2() },
-  uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 },
+  uProbe: { value: new THREE.Vector3() }, uProbeI: { value: 0 }, uProbeT: { value: 6000 }, uProbeStretch: { value: 1 },
+  uMode: { value: 0 }, uDisk: { value: 1 }, uStarR: { value: 1 }, uStarT: { value: 4000 }, uStarI: { value: 1 }, uFlash: { value: 0 }, uShell: { value: 0 },
 };
 const traceM = mat(traceFrag, traceU);
 const downM = mat(downFrag, { uTex: { value: null }, uTexel: { value: new THREE.Vector2() }, uThresh: { value: 0.8 } });
@@ -45,7 +47,7 @@ function pass(m, target) { quad.material = m; renderer.setRenderTarget(target); 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 window.renderFrame = (t) => {
-  const c = shotAt(t);
+  const c = frameAt(t);
   const f = norm(c.fwd);
   let right = norm(cross(f, [0, 1, 0]));
   let up = cross(right, f);
@@ -54,9 +56,12 @@ window.renderFrame = (t) => {
   traceU.uPos.value.set(...c.pos); traceU.uFwd.value.set(...f); traceU.uRight.value.set(...r2); traceU.uUp.value.set(...u2);
   traceU.uTanHalf.value = Math.tan((c.fov * Math.PI / 180) / 2);
   traceU.uBeta.value = c.beta;
-  if (c.probe) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; } else traceU.uProbeI.value = 0;
+  if (c.probe) { traceU.uProbe.value.set(...c.probe.pos); traceU.uProbeI.value = c.probe.intensity; traceU.uProbeT.value = c.probe.temp; traceU.uProbeStretch.value = c.probe.stretch || 1; } else traceU.uProbeI.value = 0;
+  traceU.uMode.value = c.mode; traceU.uDisk.value = c.disk;
+  if (c.star) { traceU.uStarR.value = c.star.R; traceU.uStarT.value = c.star.T; traceU.uStarI.value = c.star.I; }
+  traceU.uFlash.value = c.flash; traceU.uShell.value = c.shell;
   traceU.uTime.value = t;
-  traceU.uInside.value = t > T_CROSS ? Math.min(1, (t - T_CROSS) / (DURATION - 3 - T_CROSS)) : 0;
+  traceU.uInside.value = (c.mode === 0 && t > T_CROSS) ? Math.min(1, (t - T_CROSS) / (DURATION - 3 - T_CROSS)) : 0;
   traceU.uExposure.value = 1.0;
   pass(traceM, sceneRT);
   // bloom chain
@@ -71,10 +76,12 @@ window.renderFrame = (t) => {
     }
     src = lv.a;
   });
-  compM.uniforms.uFade.value = fadeAt(t, DURATION);
+  compM.uniforms.uFade.value = fadeAt(t) * c.fade;
+  updateOverlay(c.overlay, { pos: c.pos, f, r: r2, u: u2, tan: traceU.uTanHalf.value }, W, H);
   compM.uniforms.uTime.value = t;
   pass(compM, null);
   gl.finish();
   return { t, shot: c.id, r: c.r, beta: traceU.uBeta.value, inside: traceU.uInside.value, fov: c.fov, webgl2 };
 };
+initOverlay(W, H);
 window.sceneReady = true;

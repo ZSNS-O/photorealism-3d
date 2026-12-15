@@ -29,7 +29,7 @@ def ts(x): h, r = divmod(x, 3600); m, s = divmod(r, 60); return f"{int(h):02d}:{
 def split(text):
     words, lines, cur = text.split(), [], ""
     for w in words:
-        if len(cur) + len(w) + 1 > 44: lines.append(cur); cur = w
+        if len(cur) + len(w) + 1 > 62: lines.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
     lines.append(cur); return lines
 srt, k = [], 1

@@ -49,14 +49,19 @@ inner = np.stack([inner, np.roll(inner, 960)], 1)
 # Whooshes into each cut of the v2 edit: band-limited noise swell peaking on the cut.
 whoosh = np.zeros(len(t))
 wn = rng.standard_normal(len(t))
-for tc in (6.5, 11.0, 20.0, 28.5, 36.0):
+for tc in (3.5, 10.2, 15.3, 19.3, 21.3, 25.0, 31.0, 37.5):
     m = (t > tc - 1.2) & (t < tc + 0.6)
     env = np.where(t < tc, np.clip((t - (tc - 1.2)) / 1.2, 0, 1) ** 2, np.clip(1 - (t - tc) / 0.6, 0, 1) ** 1.5) * m
     whoosh += wn * env
 whoosh = lowpass(whoosh, 900.0) - lowpass(whoosh, 120.0)
 whoosh = np.stack([whoosh, np.roll(whoosh, 400)], 1) * 2.2
 
-mix = pad + rumble + sub + inner + whoosh
+# Supernova: low boom + bright noise burst at 8.6 s
+db = np.clip(t - 8.6, 0, None)
+boom = (np.sin(2 * np.pi * (38 * db - 9 * db * db)) * np.exp(-db / 1.4) + lowpass(rng.standard_normal(len(t)), 2500.0) * np.exp(-db / 0.5) * 0.8) * (t > 8.6) * 0.8
+boom = np.stack([boom, np.roll(boom, 120)], 1)
+
+mix = pad + rumble + sub + inner + whoosh + boom
 mix *= (1 - sm(DUR - 4.5, DUR - 0.5, t))[:, None]
 mix /= max(1e-9, np.abs(mix).max()) / 0.7
 Path("audio").mkdir(exist_ok=True)

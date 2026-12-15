@@ -13,7 +13,7 @@ ffmpeg -v error -framerate 24 -i draft-frames/%06d.png -i audio/mix.wav -i audio
   -c:a aac -b:a 256k -c:s mov_text -metadata:s:s:0 language=eng -metadata title="What happens if you fall into a black hole (draft)" \
   -movflags +faststart "$OUT"
 # Burned-caption variant for players that hide soft subtitles.
-ffmpeg -v error -i "$OUT" -map 0:v -map 0:a -vf "subtitles=audio/captions.srt:force_style='FontName=DejaVu Sans,FontSize=17,PrimaryColour=&H00F0F0F0,OutlineColour=&H80000000,BorderStyle=4,BackColour=&H70000000,Outline=6,Shadow=0,MarginV=38'" \
+ffmpeg -v error -y -i "$OUT" -map 0:v -map 0:a -vf "subtitles=audio/captions-burn.srt:force_style='FontName=Inter,FontSize=13,PrimaryColour=&H00F0F0F0,OutlineColour=&H80000000,BorderStyle=4,BackColour=&H70000000,Outline=5,Shadow=0,MarginV=12'" \
   -c:v libx264 -preset slow -crf 16 -tune film -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
   -c:a copy -movflags +faststart delivery/what-happens-inside-a-black-hole-DRAFT-captioned.mp4
 for f in delivery/*.mp4; do

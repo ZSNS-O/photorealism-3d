@@ -1,4 +1,10 @@
-# What happens if you fall into a black hole — 60 s film (DRAFT)
+# What happens if you fall into a black hole — 60 s documentary (DRAFT)
+
+**v3 (current):** 13 shots in 5 chapters, built in `scene/doc.js` with HTML graphics in `scene/overlay.js`:
+title → red supergiant → core collapse → supernova → galaxy zoom to Sagittarius A* (labels) → anatomy callouts →
+edge-on orbit → disk fly-by → spaghettification at a small black hole → distant watcher with two clocks →
+first-person dive with HUD → "event horizon crossed" → interior countdown → singularity end card.
+The star, supernova and galaxy scenes are illustrative procedural shaders. Fonts: Inter, JetBrains Mono (SIL OFL).
 
 v2 edit: 8 shots (reveal rising through the disk plane, edge-on orbit, top-down crane, disk fly-by, distant watcher with a probe freezing at the horizon, first-person dive, interior look-back, end), 1920×1080, 24 fps, 1440 frames, rendered with Three.js r170 / WebGL2
 (full-screen fragment shader; software WebGL2 via ANGLE SwiftShader in headless Chromium).
