@@ -1,0 +1,103 @@
+{
+  "sha256": "UNSTAMPED: python scripts/production_gate.py prepare productions/bh-doc preview refused with 'BLOCKED: S02-star: unverified material for red-supergiant', so no gate fingerprint exists; this file cannot pass `check` and is a changes_requested record only",
+  "reviewer": "l2-visualdir-sonnet-01",
+  "decision": "changes_requested",
+  "blockers": [
+    "P1 major: red-supergiant (materials unverified, pale yellow not red, halo seam f78-191) and supernova (proxy, no filaments) at f78-239",
+    "P2 major: probe is a proxy glow sprite, geometry proxy / materials unverified, f828-1103"
+  ],
+  "checks": {
+    "reference_match": false,
+    "hero_geometry": false,
+    "materials": false,
+    "lighting_and_contact": false,
+    "motion_and_scale": true,
+    "no_major_defects": false
+  },
+  "shot_notes": {
+    "S01-hook": "f0-77 (stills f8,30,48,60,70,77): 1080p hook reads well - lensed disk, shadow, underside ring, orange SVS-like hue, title fades in f8 and out f77; stars near the hole are stretched tangentially (lensing, plausible). Title/kicker clear of hole. No defect. Black-hole/disk/starfield heroes accepted.",
+    "S02-star": "f78-143 (stills f84,118; refcompare-red-supergiant.png f100): FAIL on hero material. Star is pale yellow-cream (not red/orange as the caption 'A red supergiant' says), hard-edged sphere with a few dark blotches, no granulation, vs Betelgeuse reference deep orange with one hot spot and a soft irregular limb. ARTEFACT: a straight radial luma step (seam) in the glow to the left of the limb, visible at 1:1 in f84 (about x250-540, y570-585) and f150; looks like an azimuth branch-cut. assets.json red-supergiant materials_verified=false (author-declared; I agree). Major.",
+    "S03-collapse": "f144-191 (stills f150,184): star whitens/cream-washes with the same seam in the halo (f150), then cuts at f184 to a small blue-white core sphere with a few dark specks - reads as a collapse beat and the cut is clear; but still the unverified red-supergiant surface plus the blue-white core is a flat glow. Part of Defect P1.",
+    "S04-supernova": "f192-239 (stills f204,230; refcompare-supernova.png f228): FAIL on hero. Abstract white glow with a soft lilac annulus, no filaments, no blue core, no asymmetry; Crab reference is a filamentary shell. assets.json supernova geometry=proxy, materials_verified=false (agree). SUPERNOVA title now legible (dark band, contrast >=8.6 per author; visually fine f204). Defect P1. Reads as a generic explosion at normal playback, which is the weakest image in the film.",
+    "S05-galaxy": "f240-353 (stills f260,330; closeup-galaxy-f0300.png): spiral, bar/bulge glow, dust lanes and pink HII regions read well against PIA10748; two main arms plus a thin outer arm (reference concept shows four), point stars slightly speckle-like. Sgr A* callout and 'about 4 million times the Sun's mass' label legible and clear of the caption. Accept as verified with that note.",
+    "S06-core": "f354-473 (stills f400,460; refcompare-sgra-ring.png f420): lensed orange ring with Doppler-bright side, hole stays centred; ring asymmetry plausible vs EHT (illustrative resolution). No streak flicker in the author's churn numbers. Accept.",
+    "S07-scale": "f474-563 (stills f500,548; my luma: f477 3.09, f478 3.21, f500 3.97, f548 4.2 of 255): horizon circle, Mercury orbit ring and labels readable, lensed ring arc at lower left; still a very dark shot (L2-D6 improved from 0.87 to >=3.1 but remains near-black). Labels 'Event horizon (to scale)' and 'Mercury's orbit (to scale)' fine; the horizon-to-Mercury text matches C-claims. Minor, carried L2-D6.",
+    "S08-anatomy": "f564-689 (stills f580,640; refcompare-blackhole-anatomy.png f600): strong match to NASA SVS labelled image - shadow, photon-ring thin line, far-side arc over the top, underside ring, brighter approaching (left) side. Callout dots and labels clear. Disk is hair-streaked vs smooth reference (minor). Accept; black-hole/accretion-disk verified.",
+    "S09-edge-on": "f690-743 (stills f700,735): disk thin, bright left side and lensed ring; Doppler caption box overlays bright disk but stays readable (box translucent). Tilt move from f700 to f735 is smooth. Accept.",
+    "S10-flyby": "f744-827 (stills f770,815; closeup-disk-f0790.png; my 12-frame 1080p run f790-801: mean abs frame diff 2.2-2.8, monotone, no strobing): disk wraps over the shadow, motion-blurred streaks coherent frame to frame, lensed starfield present. Exposure cut f743->744 jump 11.4 (author 11.4, reproduced). Accept.",
+    "S11-small-bh": "f828-949 (stills f840,880,930; my renders f850,862,874,885): probe glow sprite falls screen-right to left and is smeared into a thread by f930; N5 label 'You (a probe)' now fully inside the frame at f850-885 (right edge <=0.90 W) - resolved. Camera deviates from ledger text (15 rs -> 34 rs); shadow radius 0.21 H vs 0.34 H in S12, so the size contrast asked in L2-D7 is visible. Probe is a proxy sprite (hero unverified): Defect P2. Brownish haze ring around the shadow is dull but acceptable.",
+    "S12-giant-bh": "f950-1013 (stills f960,985,1008; my 12-frame run f980-991: diff 3.1-3.2 steady): full disk, probe sprite on the shadow face and drifts 166 px (was 86) - L2-D7 resolved; card clear of caption. Cut exposure jump f949->950 0.6 (reproduced). Probe still a glow disc with an orange marker (Defect P2).",
+    "S13-watcher": "f1014-1103 (stills f1020,1040,1060,1076,1090,1100; motion mp4 f1100-1103): white dot reddens to orange and fades near the shadow edge; dual clocks (YOUR CLOCK 00:03.6 vs SEEN FROM FAR AWAY 00:02.4) legible; lensed disk steady. The probe is a point glow, so the 'watcher sees it freeze and redden' beat reads, but it is the sprite stand-in (Defect P2). Cut f1103->1104 jump 2.4 (reproduced).",
+    "S14-dive": "f1104-1169 (stills f1112,1140,1152; preview-motion.mp4 f1104-1169 decoded 161 frames, no errors): excellent camera push, shadow grows, disk arms wrap, HUD fades in at f1123 as a soft panel (hard box gone), counters 3.68 -> 1.00 rs, speed 52% -> 100% c, crossing at f1150 is a smooth ramp (diffs 17-30, peak 30.4 at f1153->1154, no single-frame pop; author 30.1 reproduced). HUD shows '--' after the crossing (resolved). Banner 'EVENT HORIZON CROSSED' collides with HUD label text at f1155 (minor).",
+    "S15-interior": "f1170-1253 (stills f1190; mp4): ring arcs through a full-width straight white band at about f1165-1176 and an inverted arc to about f1190 (N3 shortened, not removed; reads as the ring sweeping over the camera); full circle from f1199 but crops the top edge around f1200 and HUD text sits over the ring edge f1190-1205; banner text overlaps HUD sub-line at f1182 (minor). Ring now thin and crisp (N2 improved). Within-shot diff max 16.9 at f1183 (limit 20). Window shrinks and reddens, counter 00:21.3 -> 00:09.9 labelled film time compressed. Accept with minors.",
+    "S16-singularity": "f1254-1317 (still f1260; mp4 f1254-1259 only; rest not decoded by me beyond the still): ring re-expands as a glowing disc then collapses to a point; honest label 'ILLUSTRATION - VIEW INSIDE THE HORIZON'. Author concedes it is a glow, not a physical render. Accept as illustrative; frames f1260-1317 were not decoded in full.",
+    "S17-end": "f1318-1439 (still f1380; panel-legibility.json): SINGULARITY title and 'Where known physics breaks down.' then ABOUT THIS FILM panel (Computed vs Illustrative incl. 'the probe', 'Three.js WebGL2') - text intact vs lock, readable at 1080p, body cap height 23 px; the D12 boundary statement is present. Accept; frames after f1380 not individually re-read."
+  },
+  "check_notes": {
+    "reference_match": "False: black-hole, accretion-disk, starfield, galaxy agree with references (boards re-read); red-supergiant, supernova, probe do not (author-declared and I agree).",
+    "hero_geometry": "False: assets.json supernova and probe geometry=proxy; the gate refuses proxy heroes (inspect_shots).",
+    "materials": "False: red-supergiant, supernova, probe materials_verified=false; python scripts/production_gate.py prepare productions/bh-doc preview -> 'BLOCKED: S02-star: unverified material for red-supergiant'.",
+    "lighting_and_contact": "False: halo seam artefact on the red-supergiant (f78-191), supernova glow not a physical light model; disk/Doppler/exposure continuity otherwise fine (cut jumps 11.4/0.8/0.6/11.7/2.4 reproduced). No ground contact in this film (n/a).",
+    "motion_and_scale": "True with scope: decoded f1100-1259 mp4 (161 frames, 24 fps, 1920x1080, bt709 tv), plus my own 1080p 12-frame runs of S10 and S12 and stills for every other shot; scale cues (S07 to-scale labels, S11/S12 size contrast) hold. S01-S09 and S16/S17 motion at 1080p was not decoded in full by me.",
+    "no_major_defects": "False: P1 and P2."
+  },
+  "defects": [
+    {
+      "id": "P1",
+      "severity": "major",
+      "shot": "S02-star, S03-collapse, S04-supernova",
+      "frames": "f78-239 (3.25-9.96 s)",
+      "clip": "review/stills/ch01-origin-f0084/0118/0150/0184/0204/0230.png",
+      "reference_id": "ref-betelgeuse, ref-crab-remnant",
+      "category": "materials/hero geometry/lighting artefact",
+      "observed": "Red supergiant is a pale yellow-cream hard-edged ball with a few dark blotches and no granulation (reference: deep orange, soft irregular limb, one hot spot); a straight radial seam steps the halo brightness at the left limb (f84 about x250-540,y570-585 at 1080p; also f150). Supernova is a white blur plus a lilac annulus with no filaments or blue core (reference: Crab filament shell). assets.json: red-supergiant materials_verified=false; supernova geometry=proxy, materials_verified=false. Gate prepare: BLOCKED: S02-star: unverified material for red-supergiant.",
+      "suspected_cause": "Hypothesis: star surface uses a single warm-white temperature with one noise octave and a smooth sphere (no limb irregularity); halo azimuth uses atan2 so the branch cut shows as a seam; supernova is a radial gaussian shell with no ridged-noise filament field.",
+      "owner": "w-c-sonnet-01 (construction)",
+      "proposed_fix": "scene/shaders.js: red-supergiant colour to roughly 3500 K orange-red with limb darkening, large-scale convective cells plus one hot spot, soft irregular limb; remove the azimuth seam (use 3D noise on the view-space direction); supernova: ridged-noise filament shell with blue-white core and orange-green outer filaments; then update assets.json with verified material evidence.",
+      "test": "(1) python scripts/production_gate.py prepare productions/bh-doc preview must pass inspect_shots; (2) refcompare boards re-made: mean limb hue of star within the reference hue band and granulation high-pass variance above a stated floor; (3) angular sweep of the halo at r=1.15R: no step > 2 percent luma between adjacent 1 degree bins in f84-190; (4) supernova high-pass variance in the shell annulus and a blue centre (B>R) shown vs Crab crop."
+    },
+    {
+      "id": "P2",
+      "severity": "major",
+      "shot": "S11-small-bh, S12-giant-bh, S13-watcher",
+      "frames": "f828-1103 (34.5-46.0 s, 11.5 s)",
+      "clip": "review/stills/ch04-size-fate-f0880/0930/0960/0985/1008.png, ch05-two-views-f1040..f1100",
+      "reference_id": "ref-probe-voyager",
+      "category": "hero geometry",
+      "observed": "The probe is a glow sprite with an orange marker; in S11 it is smeared by the tidal stretch, in S12/S13 a round white or orange dot. assets.json probe geometry=proxy, materials_verified=false; the gate refuses proxy heroes. Beats still read (labels 'You (a probe)'), but it is not a modelled object.",
+      "suspected_cause": "Probe drawn as additive sprite in scene.js/shaders.js rather than a lit body.",
+      "owner": "w-c-sonnet-01; L0 for any reclassification",
+      "proposed_fix": "Either build a minimal lit body (shaded ellipsoid with terminator and specular, tidal stretch applied to the geometry) and mark geometry final with material evidence, or L0 records a decision changing the ledger hero lists and gate record (that changes the locked ledger hash and needs an L2 re-lock). I do not waive it.",
+      "test": "1:1 crop at f1000 and f1090 shows a shaded body at least 20 px across with a terminator; S11 f930 shows the body stretched, not a smear; gate prepare passes."
+    }
+  ],
+  "minor_findings": [
+    "M1 banner 'EVENT HORIZON CROSSED' overlaps HUD label text f1152-1190 (19 frames; seen f1155, f1182)",
+    "M2 S15 ring straight band / inverted arc f1165-1190 (N3 mitigated not resolved); ring crops top edge near f1200; HUD text over ring f1190-1205",
+    "M3 S07 still near black (L2-D6 partly resolved; f477 luma 3.09)",
+    "M4 disk hair-streak texture vs smooth reference; S14 luma churn median 11.5 (L2-D10 improved from 15.7)",
+    "M5 S11 camera 15 -> 34 rs differs from locked ledger text; L0 should record the deviation in decisions.md (ledger left unchanged, sha da5a3e49 intact)",
+    "M6 production.json still has scene_inputs [], render_command [], preview_clip '' and empty skill_log entries; L0 must apply handoff proposed_production_json before prepare can succeed after P1/P2",
+    "M7 review/stills is 108 MB lossless; keep >=1 lossless still per shot (17-20 files) or JPEG q92 plus the frames cited in review; evidence is regenerable and determinism is confirmed"
+  ],
+  "carried_defect_status": {
+    "L2-D6": "partly resolved (min luma 3.1, still near black)",
+    "L2-D7": "resolved (S11 shadow 0.21 H vs S12 0.34 H; S12 probe travels 166 px)",
+    "L2-D8": "resolved (cut jumps 11.4/0.8/0.6/11.7/2.4 reproduced)",
+    "L2-D9": "resolved (title band; soft HUD)",
+    "L2-D10": "improved, not eliminated",
+    "N2": "improved (thin crisp ring)",
+    "N3": "mitigated, straight band f1165-1176 remains",
+    "N5": "resolved",
+    "HUD below horizon": "resolved (dashes after f1150, hidden f1162-1169)",
+    "banner/HUD overlap": "still present (M1)"
+  },
+  "verified_by_me": {
+    "preview-motion.mp4 sha256": "6cc6e4d4eff2eae41c077e163b645bb4cbc7e227c99e45b58bc6a9d5fc9c4d80 (161 decoded frames, h264 1920x1080 24 fps, bt709/tv, no decode errors)",
+    "handoff output hashes": "83 of 83 files match",
+    "determinism": "re-rendered f1128 and f1200 at 1080p in a fresh Chromium 158.0.8127.88: sha256 b4b8de1e... and fd120da9... equal to determinism.json",
+    "frame diffs": "mp4 peak 30.4 at f1153->1154 (author 30.1); S15 within-shot max 16.9 at f1183",
+    "exposure jumps": "re-rendered cut pairs at 480x270 reproduce 11.4, 0.8, 0.6, 11.7, 2.4",
+    "ledger": "edit/shot-ledger.json sha256 da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08 unchanged"
+  }
+}
