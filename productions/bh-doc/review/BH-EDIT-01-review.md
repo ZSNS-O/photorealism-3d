@@ -55,3 +55,14 @@ New `animatic.mp4` sha256 e142af5e...; 480x270, 24 fps, 1440 frames, 60.000 s, c
 **New minors:** N3 the S15 ring is only a partial arc whose curvature inverts until about f1296; N4 the 'spaghetti' caption lingers 5 frames after the cut and the S12 card lags 0.6 s, S11 is now a 4.75 s dark locked shot.
 
 **Verdict: changes_requested.** D4 (S17 disclosure readable for only 3.0 s) is untouched and major. Round 3: fix D4 (and D5 if cheap); then I re-inspect.
+
+## Round 3 / final review (HEAD 034d847; reviewed mp4 sha256 582c50fb...)
+Reviewer: l2-visualdir-sonnet-01. 480x270, 24 fps, 1440 frames, 60.000 s, clean decode. `narration.json` byte-identical to my first review; only the stated boundaries moved (S11/S12 912->950, S16/S17 1332->1318).
+
+**Decision: changes_requested.** One major defect remains (D12); everything else verifies.
+
+**Verified.** D4 hold and readability: panel 100% visible f1320-1439 = 5.0 s, 22 words (19 body, 4.75 s needed at 240 wpm), clear of the caption band; about 20 px cap height at 1080p, acceptable. D5: cards removed in S06, S10, S11, S12, S14, S15, S16; S01 title no longer duplicates the caption; S13 card 'As you near the horizon' completes C8. N4: 'spaghetti' cue ends 39.31 s. N1: only f1317 (the singularity dot) below 0.3% bright pixels; within-shot diff S15 6.7, S16 4.7; the faster interior (singularity f1318) reads as a clean collapse. D1: luma step max 2.75. D2: probe (255,255,255) -> (226,199,169) -> (100,49,20) -> (77,35,11). D3: cut f950 still inside the 39.32-39.86 s audio gap. Carried minors D6-D11, N2, N3 are in the handoff.
+
+**D12 (major): the end panel no longer states the brief's boundary.** brief.md requires computed vs illustrative to be disclosed at the end. The new panel says only 'A GLSL ray-traced Schwarzschild illustration' and 'The view inside the horizon is illustrative'; star, supernova, galaxy, disk detail, time compression and the probe are no longer named, and two lines are production notes ('Voice and sound: placeholders' will be false in the final film; 'Sources: references dossier'). Per-shot ILLUSTRATION tags partly cover it but are tiny. Fix is text-only (about 20 words, same 5.0 s): 'Computed: light paths around the black hole. Illustrative: star, supernova, galaxy, disk detail, the view inside the horizon, the probe.' Needs L0 authorisation for a round 4, or an L0 decision that the brief is met.
+
+**New minors.** N5: the S11 'You (a probe)' label is clipped by the right frame edge for about 1.5 s (f850-885). N6: L10 is spoken over 3.3 s of the 5.0 s panel; acceptable for the animatic, fix at the final voice. Handoff open_defects list is stale (still mentions D3/D4 and the S01 duplicate) and should add N5, N6.

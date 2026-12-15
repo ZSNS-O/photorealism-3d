@@ -2,7 +2,7 @@
   "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; not the author w-c-sonnet-01; construction files not edited)",
   "reviewed_commit": "6fc2cae (branch HEAD da23b3a only adds decisions D6-D9; no animatic, ledger, narration or scene file differs between the two)",
   "task": "BH-EDIT-01 editorial lock review (480x270 timed animatic)",
-  "round": 2,
+  "round": 3,
   "decision": "changes_requested",
   "decision_reason": "4 major defects block editorial lock (horizon-crossing pop to black; S13 probe never reddens/fades; S11->S12 cut contradicts the narration for 1.3 s; fact/illustration disclosure cannot be read in its 3.0 s hold). No critical defects. Structure, shot variety, camera variety, screen-direction continuity and facts are sound; the fixes are local. Correct the two highest-impact picture defects (D1, D2) in round 1, the two edit/graphics defects (D3, D4) in round 2, minors in round 3 if budget remains; no major may be waived.",
   "evidence_inspected": {
@@ -84,7 +84,8 @@
       "proposed_fix": "Cut the disclosure to at most 25 words in two short lists (for example COMPUTED: light bending, Doppler and gravitational shift, tidal scaling / ILLUSTRATIVE: star, supernova, galaxy, disk detail, view inside the horizon, the probe), start the panel together with the title (no more than 0.5 s after the S17 cut), and hold it fully visible for at least 5 s; take the time from the black dead frames (f1315-f1358) and from the S15/S16 tail so the 60.0 s duration is unchanged. Keep the credit line but at a legible size at 1080p (at least 24 px).",
       "round_to_fix": 2,
       "status_after_round1": "open, unchanged",
-      "status_after_round2": "open, unchanged (major)"
+      "status_after_round2": "open, unchanged (major)",
+      "status_after_round3": "readability/hold resolved (5.0 s, 19 body words); content regression raised as D12 (major)"
     },
     {
       "id": "D5",
@@ -97,7 +98,8 @@
       "owner": "w-c-sonnet-01",
       "proposed_fix": "Cards carry only what the voice does not say (labels, numbers, the dropped details of D6) or are removed where a caption is present; keep the captions. Do after D3/D4 so no extra round is consumed; re-check that C3/C4/C5/C8 details still appear somewhere on screen.",
       "round_to_fix": 3,
-      "status_after_round1": "open (not in scope of round 1)"
+      "status_after_round1": "open (not in scope of round 1)",
+      "status_after_round3": "resolved (cards removed in S06, S10, S11, S12, S14, S15, S16; S01 title now differs from the caption); S09 card still partly echoes the caption but adds the receding-gas fact"
     },
     {
       "id": "D6",
@@ -324,7 +326,8 @@
         "suspected_cause": "hypothesis: caption cues are proportional to line text and were deliberately left unchanged (narration unchanged).",
         "owner": "w-c-sonnet-01 (caption cues)",
         "proposed_fix": "When captions are re-timed from ASR for the final voice, end the 'spaghetti' cue at the sentence end; optionally trim S11 by a few frames in favour of S12.",
-        "round_to_fix": 3
+        "round_to_fix": 3,
+        "status_after_round3": "caption cue ends 39.31 s (srt 00:00:39,310): resolved"
       }
     ],
     "open_defects": "D4 (major, unchanged): S17 disclosure panel fully visible only f1368-1439 (3.0 s) for about 48 words. Minors: D5-D11, N2, N3, N4.",
@@ -336,6 +339,99 @@
       "ffmpeg select PNGs: 1144-1174 every 2, 1176-1328 every 8, 940-1015 key frames, 1252-1255, 827/828, 1014/1015; probe peak RGB in S13",
       "ffmpeg -ac 1 -ar 16000 audio RMS segmentation of the mp4; L07.wav RMS segmentation from the worker worktree (git-ignored)",
       "python ledger comparison 7e0e080 vs HEAD; git diff --quiet on narration.json, caption-cues.json, captions.ass, animatic.srt; sha256sum"
+    ]
+  },
+  "round3": {
+    "reviewer": "l2-visualdir-sonnet-01 (independent L2 Visual Director; did not author the work)",
+    "reviewed_commit": "HEAD 034d847 (round 3 content at 0d1187b; 034d847 adds decision D10 only)",
+    "reviewed_mp4_sha256": "582c50fbf5a408e96f1361e2f429a43bae541eb7c63d208cad54fb2dfbbc68bd",
+    "decision": "changes_requested",
+    "decision_reason": "One major defect remains, D12: the end disclosure panel no longer states the brief's computed/illustrative boundary. Everything else I was asked to verify holds (D4 hold and readability, D5, N4, N1, D3, D1/D2, boundaries, narration, traceability). No critical defect, no other major.",
+    "technical": "ffprobe: 480x270, 24/1, nb_read_frames 1440, duration 60.000000 s; full decode clean (rc 0). narration.json sha256 0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9 unchanged since the first review. shot-ledger sha256 c3cfdcd52f57155ffac970efbd88a40f49ef476e2ba052e3691e1463d750c370.",
+    "boundaries_and_narration": {
+      "result": "pass",
+      "evidence": "Programmatic ledger comparison against the reviewed 7e0e080 ledger: changed boundaries are only S11 end 912->950 and S12 start 912->950 (round 2), S16 end 1254..1332->1318 and S17 start 1332->1318 (round 3); all other 13 shots identical, total 1440, events.singularity_frame 1318. narration.json byte-identical to 8d66fe4. Only caption-cues.json/animatic.srt changed: the 'spaghetti' cue now ends 39.31 s (was 39.797 s)."
+    },
+    "D4_panel": {
+      "result": "readability and hold: pass; content: fail (see D12)",
+      "evidence": "Panel pixel strength reaches 100% at f1320 and holds to f1439 = 120 frames = 5.0 s (f1318 is the black cut frame, f1319 at 50%); title and panel appear together, panel bottom at 0.65 of frame height, caption band top 0.78-0.91, no overlap. Text: 'ABOUT THIS FILM' + 19 body words (A GLSL ray-traced Schwarzschild illustration. / The view inside the horizon is illustrative. / Voice and sound: placeholders. / Sources: references dossier.), 22 words with title, as claimed. Reading need at 240 wpm = 4.75 s for 19 body words vs 5.0 s hold: passes with 0.25 s to spare. Legibility: read at 480x270 the four lines are legible only as shapes (cap height about 5 px) but the layout scales x4: body text about 20 px cap height at 1080p (about 2.6% of frame height), smaller than the caption (4.4%); acceptable at 1080p, no wider margin, so do not shrink it further and keep it at least this size in the final render."
+    },
+    "D12_new_major": {
+      "id": "D12",
+      "shot": "S17-end",
+      "frames": "1319-1439",
+      "category": "disclosure / content (brief.md fact-illustration boundary)",
+      "severity": "major",
+      "observed": "brief.md requires the fact/illustration boundary to be disclosed on screen at the end: Computed = light paths through Schwarzschild spacetime, gravitational + Doppler shift, aberration, tidal scaling; Illustrative = star surface, supernova, galaxy, disk turbulence and brightness, the view inside the horizon, time compression, the probe standing in for a person. The round-3 panel names only one illustrative item (the view inside the horizon) and calls the whole film 'A GLSL ray-traced Schwarzschild illustration'; it no longer says that the star, supernova, galaxy, disk detail, time compression and the probe are illustrative, nor what is computed. Two of its four lines are production notes, not disclosure ('Voice and sound: placeholders' will be false in the final film; 'Sources: references dossier'), and 'GLSL' is jargon for the stated audience. The worker's own report confirms the items were dropped ('covered only by the word illustration and the per-shot ILLUSTRATIVE tags'). The per-shot tags (top-right, tiny: ILLUSTRATION in S02-S05, ILLUSTRATIVE PROBE in S11-S13, VIEW INSIDE THE HORIZON in S15-S16, COMPUTED LIGHT PATHS on the hole shots) partly cover the boundary during the film but are small and are not the end disclosure the brief requires. L0 D10(d) accepted the wording 'subject to L2 review'; I do not accept it as meeting the brief.",
+      "suspected_cause": "hypothesis: the 22-word budget (5.0 s at 240 wpm) was spent on production notes instead of boundary items.",
+      "owner": "w-c-sonnet-01 (scene/overlay.js, doc.js S17 text, ledger graphics)",
+      "proposed_fix": "Text-only change inside the same 5.0 s / about 20-word budget and the same layout, for example: 'Computed: light paths around the black hole. Illustrative: star, supernova, galaxy, disk detail, the view inside the horizon, the probe.' (about 20 words). Move 'voice and sound: placeholders' and 'sources' to the credits/description, or keep sources as a small line outside the count. No other frame, boundary or audio changes; re-measure f1320-1439 hold and the caption-band clearance; I need to re-read the panel frame only.",
+      "round_to_fix": "4 (needs L0 authorisation beyond the default three rounds), or L0 may amend the brief requirement by recorded decision"
+    },
+    "checks": {
+      "N4": {
+        "result": "resolved",
+        "evidence": "caption-cues.json and animatic.srt end the 'spaghetti' cue at 39.31 s; voiced audio ends 39.32 s; no lingering caption after the cut at f950 (39.58 s) in the frames inspected."
+      },
+      "N1_interior": {
+        "result": "still resolved; faster interior acceptable",
+        "evidence": "Bright-pixel fraction outside HUD/card/caption zones over f1150-1317: only f1317 is below 0.3% (the singularity dot has shrunk to about 8 px; round 2 had f1331-1332); min 2.9% over 1170-1310. Within-shot frame diff S15 max 6.67 at f1248 (ring re-entering), S16 max 4.71 at f1304, S14 crossing max 25.2 (rapid dive motion, no luma pop; unchanged by this round); author reports 6.27 for the same measure, the difference is encode noise. The interior now ends 14 frames earlier (singularity at f1318): ring shrinks from a large circle at f1296 to a dot at f1317 in 0.9 s, countdown 11.0 s -> 0.2 s, which reads as the intended collapse. S16 is 3.0 s. N3 (partial arc through S15) is unchanged."
+      },
+      "D1": {
+        "result": "no regression",
+        "evidence": "Mean luma step over 1130-1175 max 2.75 (author 2.70, round 2 3.04); 1149->1150 step +0.77."
+      },
+      "D2": {
+        "result": "no regression",
+        "evidence": "Probe peak RGB: f1014 (255,255,255); f1060 (253,246,239); f1075 (226,199,169); f1085 (179,133,89); f1098 (100,49,20); f1103 (77,35,11). Unchanged from round 2 within encode noise. S13 card now reads 'As you near the horizon' and completes the caption ('A distant friend would see you slow down, turn red and fade ... as you near the horizon', C8 per D6)."
+      },
+      "D3": {
+        "result": "intact",
+        "evidence": "Cut at f950 (39.58 s) still inside the audio gap 39.32-39.86 s of the new mp4; S11/S12 frames unchanged apart from the removed cards."
+      },
+      "D5": {
+        "result": "resolved",
+        "evidence": "Frames 12, 39, 77, 366, 414, 470, 796, 870, 1000, 1100, 1137, 1212 inspected: no card repeats its caption any more. Title 'Falling Into a Black Hole' (f12-f77) vs caption 'What happens if you fall into a black hole?' (from f39) no longer duplicate. S06, S10, S11, S12, S14, S15, S16 are card-free. Cost: less on-screen text, calmer hierarchy (chapter card, tag, marker/label, HUD, caption). The S12 payoff ('you cross the horizon intact') is now carried by caption and voice only; acceptable."
+      },
+      "facts_traceability": {
+        "result": "pass for wording, fail for the disclosure content (D12)",
+        "evidence": "Remaining on-screen text vs claims.json / brief.md / decisions: S05 markers 'You are here / about 26,000 light-years away' and 'Sagittarius A* / about 4 million times the Sun's mass' (C2, D5); S07 'The horizon is about a fifth of the Sun-to-Mercury distance' (C3, 0.204); S08 labels (C4); S09 card (C5, D6); S13 card and clocks (C8, D6); HUD speed sqrt(rs/r) (derived); countdown 'film time compressed' (C9 caveat); S16 voice 'about half a minute' (D1). Panel lines 1-2 trace to brief.md (Schwarzschild light paths; interior illustrative) but do not state the boundary (D12); line 3 traces to D9; line 4 to D3/D4 and references/dossier.json."
+      }
+    },
+    "new_minor_defects": [
+      {
+        "id": "N5",
+        "shot": "S11-small-bh",
+        "frames": "850-885",
+        "category": "graphics (minor)",
+        "severity": "minor",
+        "observed": "The 'You (a probe)' label is cut off by the right frame edge ('You', 'You (a', 'You (a pr', 'You (a probe' on successive frames) for about 1.5 s, then fully visible from about f890; visible since S11 was lengthened in round 2.",
+        "suspected_cause": "hypothesis: label always placed to the right of the probe, which is near the right edge early in the longer S11.",
+        "owner": "w-c-sonnet-01",
+        "proposed_fix": "Flip the label to the left of the probe when it would cross the safe area (carry to BH-BUILD-01 if not fixed here).",
+        "round_to_fix": "carry"
+      },
+      {
+        "id": "N6",
+        "shot": "S17-end",
+        "frames": "1320-1401",
+        "category": "graphics / audio overlap (minor, accepted)",
+        "severity": "minor",
+        "observed": "L10's last clause is spoken from 55.40 s to 58.39 s (f1330-f1401), so for 3.3 of the 5.0 s of the panel the viewer also hears and sees the caption of the final sentence; the panel is read alone for about 1.6 s. The 4.75 s reading budget is therefore optimistic for a viewer who also follows the narration.",
+        "suspected_cause": "hypothesis: runtime is locked at 60 s and L10 is the longest line (9.4 s).",
+        "owner": "BH-AUDIO-01 / editor",
+        "proposed_fix": "At the final-voice stage finish L10 earlier (at least 1 s) or keep the panel at 5 s and make it 20 words or fewer; acceptable for the animatic lock."
+      }
+    ],
+    "carried_over_check": "edit/handoff-BH-EDIT-01.json carried_over_to_BH-BUILD-01_lookdev lists D6, D7, D8, D9, D10, D11, N2, N3 as required. Add N5 and N6. Its open_defects list is stale: it still says 'D3 and D4 not yet addressed (rounds 2)' and 'S01 title duplicates the first caption'; update before the final handoff.",
+    "voice_panel_overlap": "Acceptable for the animatic lock, see N6.",
+    "what_remains_for_escalation": "Exactly one major: D12 (end panel content vs brief.md fact/illustration boundary). It is a text-only change of about 20 words within the existing 5.0 s hold; no re-render outside f1318-1439 is needed. If L0 grants a round 4 for it, or records a decision that the brief's boundary is met by the per-shot tags plus the shortened panel, I will re-read the panel frames and approve. Everything else is ready for lock.",
+    "commands": [
+      "git merge --ff-only claude/wizardly-brahmagupta-74dqw0 (already up to date at 034d847)",
+      "ffprobe -count_frames; ffmpeg -v error -i review/animatic.mp4 -f null -",
+      "numpy gray decode of all 1440 frames: luma step 1130-1175, ring bright-fraction 1150-1317, within-shot frame diffs, cut diffs, panel pixel strength 1316-1439",
+      "ffmpeg select PNGs: S17 f1300-1439, interior every 12 frames, card frames, S11 850-899; probe peak RGB in S13; audio RMS segmentation of the mp4",
+      "python ledger comparison vs 7e0e080; git diff of narration.json, caption-cues.json, animatic.srt, scene/doc.js, scene/overlay.js; sha256sum"
     ]
   }
 }
