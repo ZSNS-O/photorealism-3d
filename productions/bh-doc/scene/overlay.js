@@ -36,7 +36,7 @@ const css = `
 #ov .end .b{font-size:1.4em;font-weight:300;margin-top:.5em;color:#d9cfc2}
 #ov .disc{position:absolute;left:18%;right:18%;top:40%;border-top:2px solid #e0a96d;padding-top:.7em;font-size:1.2em;line-height:1.5;color:#e8dfd3}
 #ov .disc b{display:block;font-size:.8em;letter-spacing:.3em;color:#e0a96d;margin-bottom:.5em}
-#ov .disc p{margin:0}
+#ov .disc p{margin:0;text-wrap:balance}
 #ov .credit{position:absolute;left:8%;right:8%;top:76%;font-size:.8em;color:#b0a79b;letter-spacing:.12em;text-align:center}
 `;
 let root;
@@ -106,8 +106,8 @@ export function updateOverlay(o, cam, W, H) {
   if (o.end && o.end.a > 0) {
     h += `<div class="end" style="${op(o.end.a)}"><div class="a">SINGULARITY</div><div class="b">Where known physics breaks down.</div></div>`;
     if (o.end.disc > 0) h += `<div class="disc" style="${op(o.end.disc)}"><b>ABOUT THIS FILM</b>
-      <p>A GLSL ray-traced Schwarzschild illustration.</p><p>The view inside the horizon is illustrative.</p>
-      <p>Voice and sound: placeholders.</p><p>Sources: references dossier.</p></div>
+      <p>Computed: light paths around the black hole.</p>
+      <p>Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe.</p></div>
       <div class="credit" style="${op(o.end.disc)}">Three.js · WebGL2</div>`;
   }
   root.innerHTML = h;

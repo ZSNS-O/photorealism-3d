@@ -1,6 +1,6 @@
 {
  "task_id": "BH-EDIT-01",
- "status": "correction round 3 (final) applied: D4 disclosure panel, D5 duplicated cards, N4 caption linger; awaiting independent re-review",
+ "status": "correction round 4 (D11, D12 only) applied: S17 end panel discloses the computed/illustrative boundary; awaiting independent re-read of the panel",
  "summary": "17-shot frame-accurate ledger (0..1440, 24 fps, 2.0-5.25 s shots), 10 narration lines from claims.json safe wording timed with real Kokoro am_michael durations (51.67 s of speech, last line ends 58.39 s), scene timeline driven by the ledger, 1440 proxy frames at 480x270, review/animatic.mp4 (voice + burned captions), contact sheet and measured report.",
  "decisions": [
   "narration condensed (speed 1.25) because full safe wording is about 75 s of speech; omitted details (C3 'about a fifth', C4 'underside', C5 'moving away dimmer' + 'Doppler beaming', C8 'as you near the horizon') are on screen instead; see narration.json wording_changes",
@@ -30,7 +30,8 @@
   "ffprobe -count_frames ... review/animatic.mp4 ; ffmpeg -v error -i review/animatic.mp4 -f null -",
   "python3 productions/bh-doc/edit/measure_animatic.py",
   "round 2: python3 productions/bh-doc/edit/make_ledger.py; node productions/bh-doc/render.cjs (three ranges 0-480, 480-960, 960-1440); python3 productions/bh-doc/edit/build_animatic.py; python3 productions/bh-doc/edit/measure_animatic.py (PASS 0 failures); python3 productions/bh-doc/edit/round2_fix_report.py -> edit/round2-fix-report.json",
-  "round 3: python3 productions/bh-doc/edit/make_ledger.py; node productions/bh-doc/render.cjs (three ranges 0-480, 480-960, 960-1440); python3 productions/bh-doc/edit/build_animatic.py; python3 productions/bh-doc/edit/measure_animatic.py (PASS 0 failures); python3 productions/bh-doc/edit/round3_fix_report.py -> edit/round3-fix-report.json"
+  "round 3: python3 productions/bh-doc/edit/make_ledger.py; node productions/bh-doc/render.cjs (three ranges 0-480, 480-960, 960-1440); python3 productions/bh-doc/edit/build_animatic.py; python3 productions/bh-doc/edit/measure_animatic.py (PASS 0 failures); python3 productions/bh-doc/edit/round3_fix_report.py -> edit/round3-fix-report.json",
+  "round 4: text-only edit of scene/overlay.js (S17 panel) and edit/make_ledger.py (S17 revision); node productions/bh-doc/render.cjs --start 1318 --end 1440 and splice of frames 1318-1439 into animatic-frames; python3 productions/bh-doc/edit/build_animatic.py; python3 productions/bh-doc/edit/measure_animatic.py (PASS 0 failures); python3 productions/bh-doc/edit/round4_fix_report.py -> edit/round4-fix-report.json"
  ],
  "evidence_paths_and_hashes": [
   {
@@ -127,14 +128,15 @@
   }
  ],
  "open_defects": [
-  "S07 (frames 474-482) and S17 start (1332-1342) are near-black by design; S01 title duplicates the first caption",
+  "S07 (frames 474-482) and S17 start (1318-1319) are near-black by design",
   "captions are cut from script text with proportional timing, not ASR-checked",
   "proxy text is hard to read at 480x270 (1080p layout scaled 0.25)",
   "voice is a placeholder at speed 1.25; final voice timing will move and could overflow lines L05/L08 (0.22-0.34 s margin to shot end)",
   "no sound design in the animatic, sound cues are planned only",
   "star, galaxy, supernova, disk look and probe are the v3 shader baseline, not reference-matched (BH-BUILD-01)",
   "round 1: banner and fading HUD overlap for frames 1152-1164 (HUD already faint); interior 'disk remnant' ring is a thick blurred white ring (lookdev, BH-BUILD-01)",
-  "D3 (S11/S12 cut vs narration) and D4 (disclosure hold) not yet addressed (rounds 2)"
+  "N5 (minor, carry to BH-BUILD-01): S11 f850-885 'You (a probe)' label is clipped at the right edge of the frame",
+  "N6 (minor, for the final-voice stage): the voice (L10) is still speaking over the first 3.5 s of the S17 disclosure panel (to 58.39 s), which competes with reading; re-time or re-check when the final voice exists"
  ],
  "lesson_candidates": [
   "none confirmed; observation: baseline v3 camera law r~(1-u)^(2/3) with beta clamp produces a one-frame wrong view at r=1 when time == crossing time (fixed here by entering the interior branch on the crossing frame)"
@@ -151,6 +153,7 @@
   "D10",
   "D11",
   "N2",
-  "N3 (ring is a partial arc through S15)"
+  "N3 (ring is a partial arc through S15)",
+  "N5"
  ]
 }

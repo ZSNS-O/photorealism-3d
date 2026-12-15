@@ -814,7 +814,7 @@
    "heroes": [],
    "graphics": [
     "title SINGULARITY + subtitle",
-    "disclosure panel 'ABOUT THIS FILM' (22 words incl. title): 'A GLSL ray-traced Schwarzschild illustration. / The view inside the horizon is illustrative. / Voice and sound: placeholders. / Sources: references dossier.'",
+    "disclosure panel 'ABOUT THIS FILM' (22 words incl. title, round 4 text): 'Computed: light paths around the black hole. / Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe.'",
     "credit line 'Three.js - WebGL2'"
    ],
    "sound_cues": [
@@ -842,10 +842,8 @@
     "panel_words_including_title": 22,
     "panel_text": [
      "ABOUT THIS FILM",
-     "A GLSL ray-traced Schwarzschild illustration.",
-     "The view inside the horizon is illustrative.",
-     "Voice and sound: placeholders.",
-     "Sources: references dossier."
+     "Computed: light paths around the black hole.",
+     "Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe."
     ],
     "credit_line": "Three.js - WebGL2 (2 words, outside the 22)",
     "fully_visible_frames": [
@@ -853,11 +851,16 @@
      1439
     ],
     "fully_visible_s": 5.0,
+    "round4_D12": "panel text replaced (text-only; layout, size, hold and boundaries unchanged). Round 3 text ('A GLSL ray-traced Schwarzschild illustration. / The view inside the horizon is illustrative. / Voice and sound: placeholders. / Sources: references dossier.') dropped: it did not state the brief's boundary and two lines were production notes.",
     "traceability": {
-     "A GLSL ray-traced Schwarzschild illustration": "brief.md 'Fact / illustration boundary' (Computed: light paths through Schwarzschild spacetime); claims.json C3, C6, C9 are 'derived-verified' from Schwarzschild formulas (C6: ISCO 6GM/c^2); renderer = Three.js r170 + WebGL2/GLSL per brief.md Target",
-     "The view inside the horizon is illustrative": "brief.md 'Fact / illustration boundary' (Illustrative: the view inside the horizon); claims.json C9 do_not_say (no escape / steering claims) - the interior view is not a computed image",
-     "Voice and sound: placeholders": "decisions.md D9 (placeholder voice is a timing proxy; final audio is re-timed); ledger sound_cues are local placeholder designs, no score exists in the animatic",
-     "Sources: references dossier": "decisions.md D3, D4 (sources and hashes recorded in references/dossier.json); claims.json evidence entries point into references/"
+     "Computed: light paths around the black hole": "brief.md lines 21-22 ('Computed: light paths through Schwarzschild spacetime (photon orbit equation), gravitational + Doppler shift of the disk, aberration for the infalling camera, tidal-stretch factor scaling ~ 1/r^3'); shortened to 'light paths' for the 5.0 s / 240 wpm budget (Doppler/gravitational shift, aberration and tidal scaling are computed too but not listed)",
+     "Illustrative: star": "brief.md line 23 ('star surface'); shown in S02-S03",
+     "supernova": "brief.md line 23; S04",
+     "galaxy": "brief.md line 23; S05",
+     "disk detail": "brief.md line 23 ('disk turbulence and brightness'); shown on every disk shot",
+     "interior view": "brief.md line 23 ('the view inside the horizon'); S15-S16, tagged ILLUSTRATION - VIEW INSIDE THE HORIZON",
+     "time compression": "brief.md line 24 ('time compression of orbital motion'); the dive law is illustrative and the countdown says 'film time compressed' (S15-S16)",
+     "the probe": "brief.md line 24 ('the falling probe standing in for a person'); S11-S13 labels 'You (a probe)'"
     },
     "cards_removed_D5": "none in S17"
    }

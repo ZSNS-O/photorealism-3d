@@ -380,11 +380,11 @@
   ],
   "node": "v22.23.5",
   "all_480x270": true,
-  "frames_sha256_of_per_frame_sha256": "b35b9246a909d2e16091d5bb545f5534a06482f7fc41cacb7e2bfda52f5bc8b3",
+  "frames_sha256_of_per_frame_sha256": "99854b3a8cd57fc96ea085440e6ad566fd515ac6b976df72f94a12ffbedb4ef5",
   "all_webgl2": true,
   "shot_id_matches_ledger_every_frame": true,
   "max_ms_per_frame": 1268,
-  "mean_ms_per_frame": 172.7,
+  "mean_ms_per_frame": 173.2,
   "near_black_frames_mean_luma_lt_1_of_255": [
    [
     0,
@@ -479,10 +479,8 @@
   "d4_disclosure_hold": {
    "panel_text": [
     "ABOUT THIS FILM",
-    "A GLSL ray-traced Schwarzschild illustration.",
-    "The view inside the horizon is illustrative.",
-    "Voice and sound: placeholders.",
-    "Sources: references dossier."
+    "Computed: light paths around the black hole.",
+    "Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe."
    ],
    "words_incl_title": 22,
    "words_body_excl_title": 19,
@@ -496,7 +494,7 @@
    "min_hold_s": 5.0,
    "reading_240wpm_s_for_body": 4.75,
    "rule_words_over_3_plus_2_s": 9.33,
-   "panel_bottom_fraction": 0.6469,
+   "panel_bottom_fraction": 0.6036,
    "text_found_in_overlay_js": true
   },
   "luma_step_inside_S14_S15": {
@@ -507,8 +505,8 @@
  },
  "encoded": {
   "file": "review/animatic.mp4",
-  "bytes": 9930916,
-  "sha256": "582c50fbf5a408e96f1361e2f429a43bae541eb7c63d208cad54fb2dfbbc68bd",
+  "bytes": 9929827,
+  "sha256": "5d7b7f110c9b16516a1f67f3d3285202b569eb7b9d0f4b266b18d3c6a2a851b4",
   "container_duration_s": 60.0,
   "video": {
    "codec_name": "h264",
@@ -561,7 +559,7 @@
    }
   }
  },
- "ledger_sha256": "c3cfdcd52f57155ffac970efbd88a40f49ef476e2ba052e3691e1463d750c370",
+ "ledger_sha256": "da5a3e49b5dbc5fe19f065543d1b3705ac6ca66cf3f76abaaa5685b00a333d08",
  "narration_sha256": "0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9",
  "versions": {
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
@@ -578,7 +576,7 @@
    "soundfile": "0.14.0",
    "numpy": "2.5.5"
   },
-  "git_head_at_measure": "8d66fe48f5da4e5159f0f4cc65b26fd2b7c8a10e",
+  "git_head_at_measure": "3fdd10afd31be5aad923251cb68fe022a7921b19",
   "libass_in_ffmpeg": "subtitles filter present"
  },
  "commands": [

@@ -1,0 +1,114 @@
+{
+ "task_id": "BH-EDIT-01",
+ "round": 4,
+ "authorization": "decisions.md D11",
+ "scope": "D12 (S17 end-panel text) + handoff hygiene; nothing else changed",
+ "d12": {
+  "panel_text": [
+   "ABOUT THIS FILM",
+   "Computed: light paths around the black hole.",
+   "Illustrative: star, supernova, galaxy, disk detail, interior view, time compression, the probe."
+  ],
+  "credit_line": "Three.js \u00b7 WebGL2 (unchanged, outside the count)",
+  "words_including_title": 22,
+  "words_body": 19,
+  "max_words": 25,
+  "fully_visible_frames": [
+   1320,
+   1439
+  ],
+  "fully_visible_s": 5.0,
+  "reading_240wpm_s_for_body": 4.75,
+  "margin_s": 0.25,
+  "panel_bottom_fraction": 0.6036,
+  "layout": "same CSS box, font size and position as round 3; only text-wrap: balance added to the paragraphs so the second line does not leave 'probe.' alone on a line",
+  "removed_from_round3": [
+   "A GLSL ray-traced Schwarzschild illustration.",
+   "Voice and sound: placeholders.",
+   "Sources: references dossier."
+  ],
+  "traceability": {
+   "Computed: light paths around the black hole": "brief.md lines 21-22 ('Computed: light paths through Schwarzschild spacetime (photon orbit equation), gravitational + Doppler shift of the disk, aberration for the infalling camera, tidal-stretch factor scaling ~ 1/r^3'); shortened to 'light paths' for the 5.0 s / 240 wpm budget (Doppler/gravitational shift, aberration and tidal scaling are computed too but not listed)",
+   "Illustrative: star": "brief.md line 23 ('star surface'); shown in S02-S03",
+   "supernova": "brief.md line 23; S04",
+   "galaxy": "brief.md line 23; S05",
+   "disk detail": "brief.md line 23 ('disk turbulence and brightness'); shown on every disk shot",
+   "interior view": "brief.md line 23 ('the view inside the horizon'); S15-S16, tagged ILLUSTRATION - VIEW INSIDE THE HORIZON",
+   "time compression": "brief.md line 24 ('time compression of orbital motion'); the dive law is illustrative and the countdown says 'film time compressed' (S15-S16)",
+   "the probe": "brief.md line 24 ('the falling probe standing in for a person'); S11-S13 labels 'You (a probe)'"
+  },
+  "not_listed_for_budget": "computed items other than light paths (gravitational and Doppler shift, aberration, tidal scaling) are not listed; every illustrative item of brief.md lines 23-24 is listed",
+  "text_matches_ledger_and_overlay_js": true
+ },
+ "splice": {
+  "frames_rendered_via_render_cjs": [
+   1318,
+   1439
+  ],
+  "frames_whose_png_changed": [
+   1319,
+   1439
+  ],
+  "changed_count": 121,
+  "frame_1318_is_black_cut_frame_unchanged": true,
+  "frames_0_1317_pixel_identical_to_round3": true,
+  "method": "per-frame sha256 of all 1440 PNGs before (edit/round4-before.json) vs after the splice; plus a fresh re-render of frames 0, 700, 1150, 1290, 1300, 1310, 1317 with the new code compared byte-for-byte with the stored frames (all identical)",
+  "manifest": "manifest-960-1439.json entries for 1318-1439 replaced by the new render"
+ },
+ "measure_animatic": {
+  "pass": true,
+  "failures": [],
+  "png_count": 1440,
+  "all_480x270": true,
+  "shot_id_matches_ledger_every_frame": true,
+  "ring_in_frame": {
+   "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
+   "range": [
+    1150,
+    1317
+   ],
+   "frames_out_of_frame": 1,
+   "limit_frames": 9,
+   "ranges": [
+    [
+     1317,
+     1317
+    ]
+   ]
+  },
+  "max_frame_diff_S15_S16": {
+   "value": 6.27,
+   "frame": 1249,
+   "limit": 20
+  },
+  "luma_step_S14_S15": {
+   "max_abs_step_mean_luma_of_255": 8.14,
+   "step_at_S14_S15_cut_1169_to_1170": -0.17,
+   "limit": 12
+  },
+  "sentence_boundary_check": {
+   "line": "L07",
+   "sentence_gap_abs_s": [
+    39.31,
+    39.86
+   ],
+   "S11_S12_cut_frame": 950,
+   "cut_s": 39.583,
+   "cut_inside_gap": true,
+   "silent_runs_in_wav_s_over_0.15": [
+    [
+     1.96,
+     2.29
+    ],
+    [
+     4.56,
+     5.11
+    ]
+   ],
+   "spaghetti_caption_cue_end_s": 39.31,
+   "spaghetti_cue_ends_by_sentence_end": true
+  }
+ },
+ "regression_note": "D1, D2, N1, D3, N4 frames are all < 1318 or caption/ledger data and are byte-identical to round 3, so their round-3 measurements stand; measure_animatic.py re-ran them on the spliced set (above).",
+ "handoff": "open_defects refreshed: D3, D4 and the S01 title item removed; N5, N6 added; D6-D11, N2, N3 stay carried over"
+}
