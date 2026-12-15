@@ -1,6 +1,6 @@
 1
-00:00:02,000 --> 00:00:09,567
-In the summer of 1939, Europe was one step from war. Here is how that step was taken.
+00:00:02,000 --> 00:00:08,970
+By the summer of 1939, Europe was one step from war. This is how it got there.
 
 2
 00:00:10,300 --> 00:00:22,753
@@ -19,8 +19,8 @@ Six months later, in March 1939, German troops occupy Prague. Britain and France
 On the twenty-third of August, Ribbentrop and Molotov sign a non-aggression pact in Moscow. A secret protocol splits Poland along the Narew, Vistula and San rivers.
 
 6
-00:00:50,600 --> 00:01:05,122
-On the night of the thirty-first, SS men led by Alfred Naujocks stage a fake Polish attack on the German radio station at Gleiwitz. A murdered prisoner, Franciszek Honiok, is left behind as evidence.
+00:00:50,000 --> 00:01:04,693
+On the night of the thirty-first, SS men led by Alfred Naujocks stage a fake Polish attack on the German radio station at Gleiwitz. They leave behind a murdered local man, Franciszek Honiok, as evidence.
 
 7
 00:01:06,200 --> 00:01:17,757
@@ -35,8 +35,8 @@ German armies cross the border from the west, from East Prussia, and from Slovak
 On the third of September, Britain's ultimatum expires. Chamberlain tells the nation by radio: this country is at war with Germany. France follows that afternoon.
 
 10
-00:01:41,000 --> 00:01:52,301
-On the seventeenth, the Red Army invades from the east. Warsaw capitulates on the twenty-eighth. The last Polish units lay down their arms on the sixth of October.
+00:01:41,000 --> 00:01:52,493
+On the seventeenth, the Red Army invades from the east. Warsaw capitulates on the twenty-eighth. The last Polish field army surrenders at Kock on the sixth of October.
 
 11
 00:01:53,700 --> 00:01:57,641

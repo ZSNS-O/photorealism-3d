@@ -5,7 +5,7 @@
   {
    "id": "intro",
    "start": 2.0,
-   "text": "In the summer of 1939, Europe was one step from war. Here is how that step was taken."
+   "text": "By the summer of 1939, Europe was one step from war. This is how it got there."
   },
   {
    "id": "munich",
@@ -29,8 +29,8 @@
   },
   {
    "id": "gleiwitz",
-   "start": 50.6,
-   "text": "On the night of the thirty-first, SS men led by Alfred Naujocks stage a fake Polish attack on the German radio station at Gleiwitz. A murdered prisoner, Franciszek Honiok, is left behind as evidence."
+   "start": 50.0,
+   "text": "On the night of the thirty-first, SS men led by Alfred Naujocks stage a fake Polish attack on the German radio station at Gleiwitz. They leave behind a murdered local man, Franciszek Honiok, as evidence."
   },
   {
    "id": "dawn",
@@ -50,7 +50,7 @@
   {
    "id": "east",
    "start": 101.0,
-   "text": "On the seventeenth, the Red Army invades from the east. Warsaw capitulates on the twenty-eighth. The last Polish units lay down their arms on the sixth of October."
+   "text": "On the seventeenth, the Red Army invades from the east. Warsaw capitulates on the twenty-eighth. The last Polish field army surrenders at Kock on the sixth of October."
   },
   {
    "id": "end",
