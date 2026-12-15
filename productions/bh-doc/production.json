@@ -13,9 +13,14 @@
     "paid_services_authorized": false,
     "max_render_hours": 3
   },
-  "source_claims": [],
+  "source_claims": [
+    {
+      "file": "claims.json",
+      "sha256_ref": "see review"
+    }
+  ],
   "shot_ledger": [],
-  "asset_manifest": "",
+  "asset_manifest": "assets.json",
   "tools": [],
   "stages": [
     {
@@ -47,13 +52,32 @@
     },
     {
       "id": "references",
-      "status": "pending",
-      "inputs": [],
-      "outputs": [],
-      "commands": [],
-      "versions": [],
-      "evidence": [],
-      "reviewer": null,
+      "status": "complete",
+      "inputs": [
+        "brief.md"
+      ],
+      "outputs": [
+        "references/dossier.json",
+        "claims.json",
+        "assets.json",
+        "references/README.md"
+      ],
+      "commands": [
+        "python3 -I references/verify_claims.py",
+        "python3 -I references/derive_claims.py"
+      ],
+      "versions": [
+        "curl (system)",
+        "python 3"
+      ],
+      "evidence": [
+        "references/dossier.json",
+        "claims.json",
+        "references/derive_claims.out.json",
+        "review/BH-REF-01-review.json",
+        "review/BH-REF-01-review.md"
+      ],
+      "reviewer": "l1-techdir-sonnet-01 (approved round 2, commit 3365e56)",
       "blockers": []
     },
     {
@@ -224,7 +248,7 @@
     "photorealistic-studio": "Team mode (user-selected). Audit: no GPU; software WebGL2 via SwiftShader; three r170 pinned; starter one-frame smoke + image_qc passed (runs/baseline-qc.json). Raster baseline only; no path tracer pilot needed (no path tracing used).",
     "physics-animation": "",
     "production-workflow": "L0 loaded production/workflow.json DAG, created this record, assigned tasks/*.json contracts (only required specialists: S01/S02 research, editorial, construction, audio, L1, L2), set budget (no paid services, 3 render hours, 3 correction rounds).",
-    "reference-assets": "",
+    "reference-assets": "w-a-sonnet-01 built a licensed local dossier (8 reference-only images, 27 saved pages, sha256 + licence per item), claims C1-C9 with verified quotes and derivations; L1 review approved after one correction round (review/BH-REF-01-review.json).",
     "video-enhancement": "",
     "visual-verification": "",
     "webgl2-rendering": ""

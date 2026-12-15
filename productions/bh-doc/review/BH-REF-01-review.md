@@ -24,3 +24,13 @@ Reviewed: worker w-a-sonnet-01, commit 71ac069 (deliverables unchanged at HEAD 1
 ## Hold items for later tasks
 - `scene/shaders.js` and materials evidence needed before the gate accepts assets.json.
 - JPL images stay reference-only until a human checks the JPL policy page.
+
+## Round 2 (re-verification of minor defects 1 and 2)
+Reviewed: commit 3365e56 (w-a-sonnet-01 correction round 1), checked at current HEAD. The commit touches only `claims.json`, `references/dossier.json` and `references/verify_claims.py`; assets.json, images, pages and derive_claims.* are unchanged since 71ac069.
+**Result: pass. Decision stays approved. No new defects.**
+
+- **Defect 1 resolved**: the NASA "12.8 seconds" quote is gone from `C9.evidence[]` and now lives in `C9.conflicting_or_rejected[]` with a `reason_rejected` citing D2. The figure appears in no `narration_safe_wording`.
+- **Defect 2 resolved**: `ref-nasa-plunge-3rg` now carries the saved SVS 14585 caption (76% c, about 6.3 million km from the horizon); `caption_verbatim` found on the saved page. Items now use `claim_ids` (C1-C9) and an empty `reference_ids` (reserved for ref-* ids); the old `claims` key is gone and nothing reads it.
+- `python3 -I verify_claims.py`: main checkout exit 0, 15 quotes verified, 0 failures (9 skips for the git-ignored pages as before). With the 3 untracked pages overlaid on a scratch copy: exit 0, 22 verified, 0 failures. sha256 of all 35 entries: 0 mismatches.
+- Negative tests on a scratch copy confirm the new checks work: rejected quote re-added to evidence, a fabricated rejected quote, a bad claim id and a bad reference id each produce FAIL and exit 1.
+- Defects 3-5 are unchanged and remain minor/accepted.

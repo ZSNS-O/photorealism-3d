@@ -84,5 +84,24 @@
       "suggested_fix": "None required for the deliverable; L0 may want to remind workers not to retry blocked hosts under alternate client identities."
     }
   ],
-  "notes": "Approved: no critical or major defects. Deliverables are reproducible: all 35 hashes verified, 23 of 23 quotes pass where pages exist, derivations independently recomputed. Physics notes: r_s of Sgr A* (4.0e6 Msun) = 1.18e7 km = 0.204 of Mercury's semimajor axis, so C3 holds; 'half a minute' (26-28 s) is the correct free-fall figure; shadow radius is 2.6x the horizon radius (3*sqrt3/2), consistent with the do_not_say in C3. Hold items for downstream tasks (not defects of BH-REF-01): scene/shaders.js and materials evidence must exist before production_gate accepts assets.json; the two JPL images stay reference-only until a human verifies the JPL policy page (D4). Review done in an independent context, only the two review files were written (all scratch work in the session scratchpad)."
+  "notes": "Approved: no critical or major defects. Deliverables are reproducible: all 35 hashes verified, 23 of 23 quotes pass where pages exist, derivations independently recomputed. Physics notes: r_s of Sgr A* (4.0e6 Msun) = 1.18e7 km = 0.204 of Mercury's semimajor axis, so C3 holds; 'half a minute' (26-28 s) is the correct free-fall figure; shadow radius is 2.6x the horizon radius (3*sqrt3/2), consistent with the do_not_say in C3. Hold items for downstream tasks (not defects of BH-REF-01): scene/shaders.js and materials evidence must exist before production_gate accepts assets.json; the two JPL images stay reference-only until a human verifies the JPL policy page (D4). Review done in an independent context, only the two review files were written (all scratch work in the session scratchpad).",
+  "round2": {
+    "reviewed_commit": "3365e56 (correction round 1 by w-a-sonnet-01); checked at branch HEAD 3365e56",
+    "scope": "Re-verification of minor defects 1 and 2 only (claims.json C9 conflicting_or_rejected; dossier.json ref-nasa-plunge-3rg caption and claim_ids rename; verify_claims.py changes). git diff 3365e56~1 3365e56 touches exactly 3 files: claims.json, references/dossier.json, references/verify_claims.py. assets.json, images, pages and derive_claims.* are unchanged since 71ac069.",
+    "result": "pass",
+    "decision_after_round2": "approved",
+    "defect_status": {
+      "defect_1_C9_12.8s_quote": "resolved: the NASA '12.8 seconds' quote is removed from C9.evidence[] (now only the FAQ 'future corresponds to decreasing r' quote supports it) and sits in a new C9.conflicting_or_rejected[] entry with file, dossier_id, verbatim_quote and reason_rejected citing D2; the string 12.8 is absent from every narration_safe_wording.",
+      "defect_2_3rg_caption_and_reference_ids": "resolved: ref-nasa-plunge-3rg title and caption_verbatim now use the saved SVS 14585 caption ('76% of light speed ... about 3.8 million miles (6.3 million km) from the event horizon'); caption_verbatim confirmed present in pages/nasa-svs-14585.html. items[].'claims' + claim-id-filled 'reference_ids' replaced by 'claim_ids' (C1-C9 only) and 'reference_ids' (empty, reserved for ref-* ids); no item still has the old 'claims' key; schema_note updated.",
+      "defects_3_4_5": "unchanged, still minor and accepted (third-party quotes untracked per D3; NIST licence page and SVS sky provenance; process note about the JPL retry)."
+    },
+    "evidence": [
+      "python3 -I productions/bh-doc/references/verify_claims.py in the main checkout at HEAD: exit 0, 'quotes verified: 15; failures: 0' (down from 16 because the 12.8 s quote moved out of evidence; 9 SKIP lines for the 3 git-ignored pages unchanged).",
+      "Same script on a scratch copy of HEAD with the 3 untracked pages overlaid from the worker worktree: exit 0, 'quotes verified: 22; failures: 0' (23 before, minus the moved quote).",
+      "sha256 of all 35 dossier entries recomputed on that copy: 35 checked, 0 mismatches.",
+      "Negative tests on a scratch copy: adding the rejected quote back into C9.evidence -> 'FAIL C9 rejected quote also listed as evidence', exit 1; a fabricated rejected quote, claim id 'C12' and reference id 'nope' -> 3 FAIL lines, exit 1. So the new verify_claims.py checks really bite.",
+      "assets.json reference_ids still resolve to dossier item ids; no code reads the removed item['claims'] key (grep of scripts and productions found none).",
+      "No new defects found."
+    ]
+  }
 }
