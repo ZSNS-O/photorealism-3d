@@ -45,7 +45,9 @@
     4.56,
     5.11
    ]
-  ]
+  ],
+  "spaghetti_caption_cue_end_s": 39.31,
+  "spaghetti_cue_ends_by_sentence_end": true
  },
  "narration": {
   "voice": "am_michael",
@@ -378,11 +380,11 @@
   ],
   "node": "v22.23.5",
   "all_480x270": true,
-  "frames_sha256_of_per_frame_sha256": "f8879aa0e08c347365029ffaf60f670e3a3eee978c04f6f1bcf9a79df701966f",
+  "frames_sha256_of_per_frame_sha256": "b35b9246a909d2e16091d5bb545f5534a06482f7fc41cacb7e2bfda52f5bc8b3",
   "all_webgl2": true,
   "shot_id_matches_ledger_every_frame": true,
-  "max_ms_per_frame": 1129,
-  "mean_ms_per_frame": 168.4,
+  "max_ms_per_frame": 1268,
+  "mean_ms_per_frame": 172.7,
   "near_black_frames_mean_luma_lt_1_of_255": [
    [
     0,
@@ -393,8 +395,8 @@
     482
    ],
    [
-    1332,
-    1342
+    1318,
+    1318
    ]
   ],
   "mean_luma_min_max_of_255": [
@@ -403,7 +405,7 @@
   ],
   "motion": {
    "mean_abs_luma_diff_at_cuts": {
-    "78": 53.25,
+    "78": 53.26,
     "144": 5.61,
     "192": 36.66,
     "240": 68.54,
@@ -413,73 +415,100 @@
     "690": 30.19,
     "744": 54.51,
     "828": 65.64,
-    "950": 72.25,
-    "1014": 72.3,
-    "1104": 47.79,
-    "1170": 2.58,
-    "1254": 26.79,
-    "1332": 1.79
+    "950": 73.18,
+    "1014": 75.03,
+    "1104": 46.69,
+    "1170": 2.68,
+    "1254": 25.83,
+    "1318": 1.82
    },
    "largest_non_cut_frame_diffs": [
     {
      "frame": 1148,
      "shot": "S14-dive",
-     "diff": 25.72
+     "diff": 26.1
     },
     {
      "frame": 1147,
      "shot": "S14-dive",
-     "diff": 24.71
+     "diff": 24.98
     },
     {
      "frame": 1149,
      "shot": "S14-dive",
-     "diff": 23.49
+     "diff": 24.23
     },
     {
      "frame": 1150,
      "shot": "S14-dive",
-     "diff": 21.15
+     "diff": 21.98
     },
     {
      "frame": 1146,
      "shot": "S14-dive",
-     "diff": 21.12
+     "diff": 21.45
     },
     {
      "frame": 1155,
      "shot": "S14-dive",
-     "diff": 20.47
+     "diff": 21.22
     }
    ],
-   "median_non_cut_diff": 3.439
+   "median_non_cut_diff": 3.468
   },
   "ring_in_frame": {
    "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
-   "frames_out_of_frame_1150_1332": 2,
+   "range": [
+    1150,
+    1317
+   ],
+   "frames_out_of_frame": 1,
    "limit_frames": 9,
    "ranges": [
     [
-     1331,
-     1332
+     1317,
+     1317
     ]
    ]
   },
   "max_frame_diff_S15_S16_excluding_cuts": {
-   "value": 5.26,
-   "frame": 1321,
+   "value": 6.27,
+   "frame": 1249,
    "limit": 20
+  },
+  "d4_disclosure_hold": {
+   "panel_text": [
+    "ABOUT THIS FILM",
+    "A GLSL ray-traced Schwarzschild illustration.",
+    "The view inside the horizon is illustrative.",
+    "Voice and sound: placeholders.",
+    "Sources: references dossier."
+   ],
+   "words_incl_title": 22,
+   "words_body_excl_title": 19,
+   "max_words": 25,
+   "fully_visible_frames": [
+    1320,
+    1439
+   ],
+   "fully_visible_s": 5.0,
+   "contiguous_to_last_frame": true,
+   "min_hold_s": 5.0,
+   "reading_240wpm_s_for_body": 4.75,
+   "rule_words_over_3_plus_2_s": 9.33,
+   "panel_bottom_fraction": 0.6469,
+   "text_found_in_overlay_js": true
   },
   "luma_step_inside_S14_S15": {
    "max_abs_step_mean_luma_of_255": 8.14,
-   "step_at_S14_S15_cut_1169_to_1170": -0.2,
+   "step_at_S14_S15_cut_1169_to_1170": -0.17,
    "limit": 12
   }
  },
  "encoded": {
   "file": "review/animatic.mp4",
-  "bytes": 9954255,
-  "sha256": "e142af5e45af0c51d0bcbd62605dfbbce69e6a093c1257e3dae21174bd26a7b0",
+  "bytes": 9930916,
+  "sha256": "582c50fbf5a408e96f1361e2f429a43bae541eb7c63d208cad54fb2dfbbc68bd",
   "container_duration_s": 60.0,
   "video": {
    "codec_name": "h264",
@@ -513,12 +542,12 @@
   "cue_count": 21,
   "caption_band_top_fraction_measured_over_all_cues": 0.9074,
   "ledger_caption_band_top_fraction": 0.8,
-  "frames_with_an_active_caption": 1181,
-  "graphic_boxes_checked_against_captions": 3198,
+  "frames_with_an_active_caption": 1169,
+  "graphic_boxes_checked_against_captions": 2793,
   "lowest_graphic_edge_fraction_any_frame": {
-   "y1": 0.7804,
-   "frame": 689,
-   "element": "lblw"
+   "y1": 0.7822,
+   "frame": 1439,
+   "element": "credit"
   },
   "collisions_caption_vs_graphic_with_1pct_padding": [],
   "method": "caption bbox (text plus its translucent box) measured from an ffmpeg subtitles render on mid-grey (mid frame of every cue); graphic bboxes are getBoundingClientRect() of every visible overlay element on every rendered frame (render manifests)",
@@ -532,7 +561,7 @@
    }
   }
  },
- "ledger_sha256": "243124ad3da13fa8fe5ea41da7019e4799c93aac244eee1e832b102dcd0e5ee3",
+ "ledger_sha256": "c3cfdcd52f57155ffac970efbd88a40f49ef476e2ba052e3691e1463d750c370",
  "narration_sha256": "0ab17769bb3cdb5f4ad2a81f68a5491cd5cfdced1256ff76354b334e116412f9",
  "versions": {
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
@@ -549,7 +578,7 @@
    "soundfile": "0.14.0",
    "numpy": "2.5.5"
   },
-  "git_head_at_measure": "c9235f3a1c18e253bbe7b139861934bda7442553",
+  "git_head_at_measure": "8d66fe48f5da4e5159f0f4cc65b26fd2b7c8a10e",
   "libass_in_ffmpeg": "subtitles filter present"
  },
  "commands": [

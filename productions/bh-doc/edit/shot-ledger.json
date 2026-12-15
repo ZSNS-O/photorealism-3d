@@ -17,7 +17,7 @@
  "frame_convention": "start inclusive, end_exclusive, frame 0 starts at t=0; shot i ends exactly where shot i+1 starts",
  "events": {
   "horizon_cross_frame": 1150,
-  "singularity_frame": 1332,
+  "singularity_frame": 1318,
   "note": "read by scene/doc.js; the dive camera reaches r=1 rs at horizon_cross_frame and r=0 at singularity_frame"
  },
  "transitions": "hard cuts only, one fade-in from black over the first 12 frames; no dips, wipes or dissolves (brief: avoid excessive transitions)",
@@ -56,7 +56,7 @@
     "starfield"
    ],
    "graphics": [
-    "question title card (centre, below the hole), 'A SHORT DOCUMENTARY' kicker; tag COMPUTED LIGHT PATHS"
+    "film title card 'Falling Into a Black Hole' (centre, below the hole), 'A SHORT DOCUMENTARY' kicker; tag COMPUTED LIGHT PATHS (round 3 D5: the title no longer repeats the spoken question, which the caption carries)"
    ],
    "sound_cues": [
     "low space drone fades in from silence (0-1 s)",
@@ -67,7 +67,10 @@
    ],
    "claims": [],
    "continuity": "Establishes the black hole's screen position (centre) and disk tilt (disk plane slightly above horizontal, bright approaching side on screen-left). S06/S08 keep the hole centred.",
-   "acceptance": "Hole and lensed disk readable at 480x270; title text fully above the caption band; first frame fades from black."
+   "acceptance": "Hole and lensed disk readable at 480x270; title text fully above the caption band; first frame fades from black.",
+   "revision": {
+    "round3_D5": "title text changed from the spoken question to the film title 'Falling Into a Black Hole'; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S02-star",
@@ -273,8 +276,7 @@
     "starfield"
    ],
    "graphics": [
-    "card 'Sagittarius A*: about four million times the Sun's mass'",
-    "tag COMPUTED LIGHT PATHS"
+    "tag COMPUTED LIGHT PATHS (round 3 D5: card removed, it repeated the caption; the S05 marker carries the mass)"
    ],
    "sound_cues": [
     "pad continues, low drone returns"
@@ -286,7 +288,10 @@
     "C2"
    ],
    "continuity": "Hole centred, as in S01; disk tilt differs (higher elevation) to show a new viewpoint without confusing screen direction.",
-   "acceptance": "Disk and shadow readable; no claim beyond the safe wording for C2."
+   "acceptance": "Disk and shadow readable; no claim beyond the safe wording for C2.",
+   "revision": {
+    "round3_D5": "card 'Sagittarius A*: about four million times the Sun's mass' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S07-scale",
@@ -448,8 +453,7 @@
     "black-hole"
    ],
    "graphics": [
-    "card 'In the inner disk, gas can circle at around half the speed of light'",
-    "tag COMPUTED LIGHT PATHS"
+    "tag COMPUTED LIGHT PATHS (round 3 D5: card removed, it repeated the caption)"
    ],
    "sound_cues": [
     "rushing air-like noise, panned; doppler-like pitch swoop"
@@ -461,7 +465,10 @@
     "C6"
    ],
    "continuity": "Camera moves with the disk's rotation direction; disk time-compressed (illustrative).",
-   "acceptance": "No more than one camera move in the shot; card does not state 0.5c as the speed of all gas."
+   "acceptance": "No more than one camera move in the shot; card does not state 0.5c as the speed of all gas.",
+   "revision": {
+    "round3_D5": "card 'In the inner disk, gas can circle at around half the speed of light' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S11-small-bh",
@@ -492,7 +499,6 @@
    ],
    "graphics": [
     "chapter card 04 Size decides your fate",
-    "card 'A small, stellar-mass black hole: tides stretch you like spaghetti'",
     "probe label 'You (a probe)' then 'Spaghettification'",
     "tag ILLUSTRATIVE - TIDES SCALE AS 1/r^3"
    ],
@@ -518,7 +524,8 @@
      "start": 828,
      "end_exclusive": 950
     },
-    "reason": "cut moved to the sentence boundary of line L07: sentence 1 ('...tides stretch you like spaghetti before the horizon.') is audible until 39.31 s, sentence 2 ('At a giant one, you cross it intact.') starts 39.86 s; the silence between them (measured in animatic/L07.wav, RMS < 1 % FS) is 39.31-39.86 s; new cut frame 950 = 39.583 s is inside it (old cut 912 = 38.0 s was 1.3 s before the end of the spaghetti sentence)"
+    "reason": "cut moved to the sentence boundary of line L07: sentence 1 ('...tides stretch you like spaghetti before the horizon.') is audible until 39.31 s, sentence 2 ('At a giant one, you cross it intact.') starts 39.86 s; the silence between them (measured in animatic/L07.wav, RMS < 1 % FS) is 39.31-39.86 s; new cut frame 950 = 39.583 s is inside it (old cut 912 = 38.0 s was 1.3 s before the end of the spaghetti sentence)",
+    "round3_D5": "card 'A small, stellar-mass black hole: tides stretch you like spaghetti' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
    }
   },
   {
@@ -550,7 +557,6 @@
     "probe"
    ],
    "graphics": [
-    "card 'A giant black hole: you cross the horizon intact'",
     "probe label 'You (a probe)'",
     "tag ILLUSTRATIVE - PROBE STANDS IN FOR A PERSON"
    ],
@@ -576,7 +582,8 @@
      "start": 950,
      "end_exclusive": 1014
     },
-    "reason": "see S11-small-bh revision; S12 end unchanged"
+    "reason": "see S11-small-bh revision; S12 end unchanged",
+    "round3_D5": "card 'A giant black hole: you cross the horizon intact' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
    }
   },
   {
@@ -609,7 +616,7 @@
    ],
    "graphics": [
     "chapter card 05 Two points of view",
-    "card 'A distant friend sees you slow down, turn red and fade'",
+    "card 'As you near the horizon' (carries the C8 detail the voice drops; round 3 D5)",
     "clock panel: 'Your clock' vs 'Your clock, seen from far away'",
     "tag ILLUSTRATIVE - PROBE STANDS IN FOR A PERSON"
    ],
@@ -623,7 +630,10 @@
     "C8"
    ],
    "continuity": "Cuts to a different place (distance 40 rs) but the same hole orientation as S01.",
-   "acceptance": "Probe visibly reddens and dims; on-screen text says slow/red/fade, never 'stops forever' (C8 do_not_say)."
+   "acceptance": "Probe visibly reddens and dims; on-screen text says slow/red/fade, never 'stops forever' (C8 do_not_say).",
+   "revision": {
+    "round3_D5": "card text 'A distant friend sees you slow down, turn red and fade' replaced by 'As you near the horizon' (the C8 detail the voice drops); the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S14-dive",
@@ -656,7 +666,6 @@
    "graphics": [
     "chapter card 06 The fall",
     "HUD: distance (rs), speed vs local static observer, horizon bar",
-    "card 'Your clock keeps ticking normally'",
     "banner 'Event horizon crossed' at frame 1150",
     "tag COMPUTED LIGHT PATHS"
    ],
@@ -671,7 +680,10 @@
     "C8"
    ],
    "continuity": "Hard cut from S13: the viewpoint switches from the friend to you. Camera path continues unbroken into S15 (only the lens changes).",
-   "acceptance": "HUD readable; crossing frame matches events.horizon_cross_frame; no flash or visible wall at the crossing."
+   "acceptance": "HUD readable; crossing frame matches events.horizon_cross_frame; no flash or visible wall at the crossing.",
+   "revision": {
+    "round3_D5": "card 'Your clock keeps ticking normally' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S15-interior",
@@ -701,7 +713,6 @@
     "black-hole"
    ],
    "graphics": [
-    "card 'Inside, every path leads inward'",
     "countdown 'TIME TO SINGULARITY, YOUR CLOCK' from about 0:26 (film time compressed)",
     "tag ILLUSTRATION - VIEW INSIDE THE HORIZON"
    ],
@@ -715,20 +726,23 @@
     "C9"
    ],
    "continuity": "Direct continuation of the S14 camera path; lens starts at 74 deg (S14 ends at 72) and widens to 100 deg so the cut is a continuation of the same move.",
-   "acceptance": "Window visibly shrinks and reddens; countdown labelled as film-time compressed."
+   "acceptance": "Window visibly shrinks and reddens; countdown labelled as film-time compressed.",
+   "revision": {
+    "round3_D5": "card 'Inside, every path leads inward' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S16-singularity",
    "start": 1254,
-   "end_exclusive": 1332,
-   "frames": 78,
-   "duration_s": 3.25,
+   "end_exclusive": 1318,
+   "frames": 64,
+   "duration_s": 2.667,
    "chapter": "06 The fall",
    "beat": "8 Inside and the end",
    "shot_size": "tight, looking back",
    "action": "Closer on the shrinking window: the universe collapses to a point as the singularity is reached.",
    "camera": {
-    "position": "radius 0.57 rs falling to 0 at frame 1332 (singularity_frame)",
+    "position": "radius 0.57 rs falling to 0 at frame 1318 (singularity_frame)",
     "move": "same path; lens narrows 42 to 22 deg (push-in on the window)",
     "fov_deg": [
      42,
@@ -744,7 +758,6 @@
     "starfield"
    ],
    "graphics": [
-    "card 'For Sagittarius A*: about half a minute of your own time'",
     "countdown to 0:00",
     "tag ILLUSTRATION - VIEW INSIDE THE HORIZON"
    ],
@@ -757,15 +770,30 @@
    "claims": [
     "C9"
    ],
-   "continuity": "Window centre stays on the optical axis; screen goes fully black at frame 1332.",
-   "acceptance": "Image reaches black by the cut to S17; card does not claim a survivable trip."
+   "continuity": "Window centre stays on the optical axis; screen goes fully black at frame 1318.",
+   "acceptance": "Image reaches black by the cut to S17; card does not claim a survivable trip.",
+   "revision": {
+    "round": 3,
+    "defect": "D4",
+    "old": {
+     "start": 1254,
+     "end_exclusive": 1332
+    },
+    "new": {
+     "start": 1254,
+     "end_exclusive": 1318
+    },
+    "reason": "S16/S17 boundary moved 1332 -> 1318 (55.50 s -> 54.917 s) so the disclosure panel can be fully visible for 5.0 s; singularity_frame moved with it (1332 -> 1318). Evidence (animatic/L10.wav RMS envelope, silence < 1 % FS): L10 is one sentence; its clause break after 'Sagittarius A-star,' is a 0.49 s silence at 54.91-55.40 s; frame 1318 = 54.917 s is the first frame of that silence, so the cut falls between the clauses 'and for a black hole as big as Sagittarius A-star,' and 'the fall lasts only about half a minute of your own time.' (the old cut 1332 = 55.50 s was 0.10 s after the silence ended, i.e. inside the next clause's first word). Shorter S16 = 2.67 s (>= 2 s).",
+    "cards_removed_D5": "card 'For Sagittarius A*: about half a minute of your own time' (repeated the voice/caption)",
+    "round3_D5": "card 'For Sagittarius A*: about half a minute of your own time' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+   }
   },
   {
    "id": "S17-end",
-   "start": 1332,
+   "start": 1318,
    "end_exclusive": 1440,
-   "frames": 108,
-   "duration_s": 4.5,
+   "frames": 122,
+   "duration_s": 5.083,
    "chapter": "06 The fall",
    "beat": "8 Inside and the end",
    "shot_size": "graphic end card",
@@ -786,8 +814,8 @@
    "heroes": [],
    "graphics": [
     "title SINGULARITY + subtitle",
-    "disclosure panel: COMPUTED vs ILLUSTRATIVE",
-    "credit line 'Rendered with Three.js and WebGL2'"
+    "disclosure panel 'ABOUT THIS FILM' (22 words incl. title): 'A GLSL ray-traced Schwarzschild illustration. / The view inside the horizon is illustrative. / Voice and sound: placeholders. / Sources: references dossier.'",
+    "credit line 'Three.js - WebGL2'"
    ],
    "sound_cues": [
     "silence; a distant low tone decays to nothing over the last 2 s"
@@ -798,8 +826,41 @@
    "claims": [
     "C9"
    ],
-   "continuity": "Fully black background; disclosure text is the last on-screen content and holds at least 2 s.",
-   "acceptance": "Disclosure panel complete, readable and above the caption band; holds to the last frame."
+   "continuity": "Fully black background; title and disclosure panel appear together at the cut (2-frame ramp) and hold to the last frame, 5.0 s fully visible (f1320-1439).",
+   "acceptance": "Disclosure panel at most 25 words, fully visible at least 5.0 s, above the caption band; holds to the last frame.",
+   "revision": {
+    "round": 3,
+    "defect": "D4",
+    "old": {
+     "start": 1332,
+     "end_exclusive": 1440
+    },
+    "new": {
+     "start": 1318,
+     "end_exclusive": 1440
+    },
+    "panel_words_including_title": 22,
+    "panel_text": [
+     "ABOUT THIS FILM",
+     "A GLSL ray-traced Schwarzschild illustration.",
+     "The view inside the horizon is illustrative.",
+     "Voice and sound: placeholders.",
+     "Sources: references dossier."
+    ],
+    "credit_line": "Three.js - WebGL2 (2 words, outside the 22)",
+    "fully_visible_frames": [
+     1320,
+     1439
+    ],
+    "fully_visible_s": 5.0,
+    "traceability": {
+     "A GLSL ray-traced Schwarzschild illustration": "brief.md 'Fact / illustration boundary' (Computed: light paths through Schwarzschild spacetime); claims.json C3, C6, C9 are 'derived-verified' from Schwarzschild formulas (C6: ISCO 6GM/c^2); renderer = Three.js r170 + WebGL2/GLSL per brief.md Target",
+     "The view inside the horizon is illustrative": "brief.md 'Fact / illustration boundary' (Illustrative: the view inside the horizon); claims.json C9 do_not_say (no escape / steering claims) - the interior view is not a computed image",
+     "Voice and sound: placeholders": "decisions.md D9 (placeholder voice is a timing proxy; final audio is re-timed); ledger sound_cues are local placeholder designs, no score exists in the animatic",
+     "Sources: references dossier": "decisions.md D3, D4 (sources and hashes recorded in references/dossier.json); claims.json evidence entries point into references/"
+    },
+    "cards_removed_D5": "none in S17"
+   }
   }
  ]
 }

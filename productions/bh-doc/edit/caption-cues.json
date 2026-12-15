@@ -80,8 +80,9 @@
  {
   "line": "L07",
   "start_s": 36.906,
-  "end_s": 39.797,
-  "text": "tides stretch you like spaghetti before the horizon."
+  "end_s": 39.31,
+  "text": "tides stretch you like spaghetti before the horizon.",
+  "end_s_proportional": 39.797
  },
  {
   "line": "L07",

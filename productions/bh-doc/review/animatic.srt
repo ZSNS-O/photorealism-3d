@@ -51,7 +51,7 @@ and inner-disk gas can circle at around half the speed of light.
 Near a small, stellar-mass black hole,
 
 14
-00:00:36,906 --> 00:00:39,797
+00:00:36,906 --> 00:00:39,310
 tides stretch you like spaghetti before the horizon.
 
 15

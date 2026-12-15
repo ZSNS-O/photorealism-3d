@@ -87,6 +87,9 @@ cut_s = sid["S12-giant-bh"]["start"] / FPS
 N_sent = {"line": "L07", "sentence_gap_abs_s": [round(g0, 3), round(g1, 3)], "S11_S12_cut_frame": sid["S12-giant-bh"]["start"], "cut_s": round(cut_s, 3), "cut_inside_gap": g0 <= cut_s <= g1,
           "silent_runs_in_wav_s_over_0.15": [[round(a, 2), round(b, 2)] for a, b in runs if b - a >= 0.15]}
 if not N_sent["cut_inside_gap"]: fails.append("S11/S12 cut is not inside the L07 sentence gap")
+sp = next(c for c in cues if c["line"] == "L07" and c["text"].endswith("before the horizon."))
+N_sent["spaghetti_caption_cue_end_s"] = sp["end_s"]; N_sent["spaghetti_cue_ends_by_sentence_end"] = sp["end_s"] <= g0 + 0.011 and sp["end_s"] * FPS <= sid["S12-giant-bh"]["start"]
+if not N_sent["spaghetti_cue_ends_by_sentence_end"]: fails.append("N4: 'spaghetti' caption cue ends after the sentence end / the S11-S12 cut")
 
 # ---------- 3. rendered frames + manifests ----------
 fr = sorted(glob.glob(str(HERE / "animatic-frames/[0-9]*.png")))
@@ -126,14 +129,33 @@ R["motion"] = {"mean_abs_luma_diff_at_cuts": {str(c): round(dif[c], 2) for c in 
                "largest_non_cut_frame_diffs": [{"frame": i, "shot": by_f[i], "diff": round(d, 2)} for d, i in nc],
                "median_non_cut_diff": round(float(np.median([dif[i] for i in range(1, len(dif)) if i not in cuts])), 3)}
 # N1: interior window/ring must stay in frame through S15/S16 (bright-pixel fraction outside graphics, ring_metric.py)
-rs = ring_metric.series(HERE / "animatic-frames", 1150, 1333)
+SING = led["events"]["singularity_frame"]   # S16 end (exclusive): the window has collapsed to a point
+rs = ring_metric.series(HERE / "animatic-frames", 1150, SING)
 out_of_frame = [f for f, v in rs.items() if v < ring_metric.LIMIT]
-R["ring_in_frame"] = {"criterion": f"fraction of pixels with luma > 50 outside graphic boxes < {ring_metric.LIMIT*100:.1f} % counts as out of frame", "frames_out_of_frame_1150_1332": len(out_of_frame), "limit_frames": 9,
+R["ring_in_frame"] = {"criterion": f"fraction of pixels with luma > 50 outside graphic boxes < {ring_metric.LIMIT*100:.1f} % counts as out of frame", "range": [1150, SING - 1], "frames_out_of_frame": len(out_of_frame), "limit_frames": 9,
                       "ranges": ranges([int(x) for x in out_of_frame])}
-d1516 = {f: float(np.abs(Y[f] - Y[f - 1]).mean()) for f in list(range(1171, 1254)) + list(range(1255, 1333))}
+d1516 = {f: float(np.abs(Y[f] - Y[f - 1]).mean()) for f in [f for f in range(1171, SING) if f != sid["S16-singularity"]["start"]]}
 R["max_frame_diff_S15_S16_excluding_cuts"] = {"value": round(max(d1516.values()), 2), "frame": max(d1516, key=d1516.get), "limit": 20}
-if len(out_of_frame) > 9: fails.append(f"ring out of frame on {len(out_of_frame)} frames in 1150-1332 (limit 9)")
+if len(out_of_frame) > 9: fails.append(f"ring out of frame on {len(out_of_frame)} frames in 1150-{SING - 1} (limit 9)")
 if max(d1516.values()) > 20: fails.append("frame diff spike > 20 inside S15/S16")
+# D4: the S17 disclosure panel must be short and fully visible long enough to read (manifest opacity of the 'disc' box)
+s17 = sid["S17-end"]; src = (HERE / "scene/overlay.js").read_text()
+panel = next(r_ for r_ in led["shots"] if r_["id"] == "S17-end")["revision"]["panel_text"]
+missing = [t_ for t_ in panel if t_ not in src.replace("<b>", "").replace("</b>", "").replace("<p>", "").replace("</p>", "")]
+words = lambda t_: len(t_.split())
+n_all = sum(words(t_) for t_ in panel); n_body = sum(words(t_) for t_ in panel[1:])
+full = [f for f in range(s17["start"], s17["end_exclusive"]) if any(g["k"] == "disc" and g["op"] >= 0.99 for g in man[f]["gfx"])]
+hold_end_ok = bool(full) and full[-1] == s17["end_exclusive"] - 1 and full == list(range(full[0], full[-1] + 1))
+disc_box = [g for g in man[s17["end_exclusive"] - 1]["gfx"] if g["k"] == "disc"]
+R["d4_disclosure_hold"] = {"panel_text": panel, "words_incl_title": n_all, "words_body_excl_title": n_body, "max_words": 25,
+    "fully_visible_frames": [full[0], full[-1]] if full else None, "fully_visible_s": round(len(full) / FPS, 3), "contiguous_to_last_frame": hold_end_ok,
+    "min_hold_s": 5.0, "reading_240wpm_s_for_body": round(n_body / 4.0, 2), "rule_words_over_3_plus_2_s": round(n_all / 3 + 2, 2),
+    "panel_bottom_fraction": disc_box[0]["y1"] if disc_box else None, "text_found_in_overlay_js": not missing}
+if missing: fails.append(f"panel text not found in overlay.js: {missing}")
+if n_all > 25: fails.append(f"disclosure panel has {n_all} words (> 25)")
+if len(full) / FPS < 5.0 or not hold_end_ok: fails.append(f"disclosure panel fully visible {len(full)/FPS:.2f} s (< 5.0 s) or not held to the last frame")
+if len(full) / FPS < n_body / 4.0: fails.append("disclosure hold shorter than 240 wpm reading time")
+if not disc_box or disc_box[0]["y1"] >= 0.80: fails.append("disclosure panel reaches the caption band (y >= 0.80)")
 del Y
 steps = lambda a, b: [round(lum[f] - lum[f - 1], 2) for f in range(a, b)]
 st = steps(1105, 1170) + steps(1171, 1254)

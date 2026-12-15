@@ -1,0 +1,482 @@
+{
+ "task_id": "BH-EDIT-01",
+ "round": 3,
+ "fixes": [
+  "D4 disclosure panel",
+  "D5 cards repeating the caption",
+  "N4 spaghetti caption linger"
+ ],
+ "carried_over_to_BH-BUILD-01": [
+  "D6",
+  "D7",
+  "D8",
+  "D9",
+  "D10",
+  "D11",
+  "N2",
+  "N3"
+ ],
+ "narration_json_changed": false,
+ "caption_text_changed": false,
+ "d4": {
+  "panel_words_including_title": 22,
+  "panel_text": [
+   "ABOUT THIS FILM",
+   "A GLSL ray-traced Schwarzschild illustration.",
+   "The view inside the horizon is illustrative.",
+   "Voice and sound: placeholders.",
+   "Sources: references dossier."
+  ],
+  "credit_line": "Three.js \u00b7 WebGL2 (2 words, small, outside the count)",
+  "fully_visible_frames": [
+   1320,
+   1439
+  ],
+  "fully_visible_s": 5.0,
+  "visible_from_cut": "title and panel ramp in over 2 frames at the S16/S17 cut (f1318 opacity 0, f1319 0.5, f1320 1.0) and hold to f1439",
+  "panel_bottom_fraction_of_frame": 0.6469,
+  "reading_rate_check": {
+   "body_words_excl_title": 19,
+   "measured_rule": "hold >= body words / 4 words per s (240 wpm, the rate the L2 review used)",
+   "required_s": 4.75,
+   "hold_s": 5.0,
+   "passes_240wpm": true,
+   "coordinator_rule_words_over_3_plus_2_s": 9.33,
+   "passes_coordinator_rule": false,
+   "caveat": "The 5.0 s minimum the coordinator required is met, and 240 wpm is met (4.75 s needed), but words/3+2 (9.3 s) is NOT met: it cannot be met inside a 60.0 s film without removing the singularity collapse. The voice (L10) is still speaking for the first 3.5 s of the hold (to 58.39 s)."
+  },
+  "traceability": {
+   "A GLSL ray-traced Schwarzschild illustration": "brief.md 'Fact / illustration boundary' (Computed: light paths through Schwarzschild spacetime); claims.json C3, C6, C9 are 'derived-verified' from Schwarzschild formulas (C6: ISCO 6GM/c^2); renderer = Three.js r170 + WebGL2/GLSL per brief.md Target",
+   "The view inside the horizon is illustrative": "brief.md 'Fact / illustration boundary' (Illustrative: the view inside the horizon); claims.json C9 do_not_say (no escape / steering claims) - the interior view is not a computed image",
+   "Voice and sound: placeholders": "decisions.md D9 (placeholder voice is a timing proxy; final audio is re-timed); ledger sound_cues are local placeholder designs, no score exists in the animatic",
+   "Sources: references dossier": "decisions.md D3, D4 (sources and hashes recorded in references/dossier.json); claims.json evidence entries point into references/"
+  },
+  "dropped_from_old_panel": "Old panel (about 48 words: lists of computed and illustrative items, tidal 1/r^3, aberration, Doppler) reduced to the four essential facts; the star/supernova/galaxy/disk-turbulence/probe items are no longer listed individually (covered only by the word 'illustration' and the on-screen ILLUSTRATIVE tags in S02-S04, S11-S13, S15-S16). 'score' is not in the panel because the animatic has no score; only voice and sound placeholders exist."
+ },
+ "boundary_move_S16_S17": {
+  "old_frame": 1332,
+  "old_s": 55.5,
+  "new_frame": 1318,
+  "new_s": 54.917,
+  "singularity_frame_old": 1332,
+  "singularity_frame_new": 1318,
+  "S16_len_s": 2.667,
+  "S17_len_s": 5.083,
+  "evidence": {
+   "line": "L10",
+   "line_start_s": 49.0,
+   "line_end_s": 58.387,
+   "source": "RMS envelope (10 ms) of animatic/L10.wav, silence = RMS < 1 % FS",
+   "silent_runs_over_0.08s_abs_s": [
+    [
+     49.5,
+     49.6
+    ],
+    [
+     50.46,
+     50.54
+    ],
+    [
+     51.62,
+     52.11
+    ],
+    [
+     54.91,
+     55.4
+    ],
+    [
+     56.18,
+     56.28
+    ],
+    [
+     56.83,
+     56.95
+    ]
+   ],
+   "clause_gap_abs_s": [
+    54.91,
+    55.4
+   ],
+   "cut_in_clause_gap": true,
+   "text_before": "and for a black hole as big as Sagittarius A-star,",
+   "text_after": "the fall lasts only about half a minute of your own time.",
+   "note": "L10 is one sentence (a single full stop), so no cut inside L10 can be at a sentence end; the cut is at the clause break (the only silence of 0.4 s or more after 52.11 s in the line; the earlier one, 51.62-52.11 s after 'singularity,', is 2.8 s before it). The old cut 1332 was 0.10 s after that silence ended."
+  },
+  "side_effects": "S16 shortened 3.25 s -> 2.67 s; the dive timeline is ledger-driven so the interior (S15/S16) runs 7 % faster (singularity_frame 1332 -> 1318); N1 and D1 re-measured below."
+ },
+ "d5": {
+  "removed_or_changed": {
+   "S01-hook": "title text changed from the spoken question to the film title 'Falling Into a Black Hole'; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S06-core": "card 'Sagittarius A*: about four million times the Sun's mass' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S10-flyby": "card 'In the inner disk, gas can circle at around half the speed of light' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S11-small-bh": "card 'A small, stellar-mass black hole: tides stretch you like spaghetti' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S12-giant-bh": "card 'A giant black hole: you cross the horizon intact' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S13-watcher": "card text 'A distant friend sees you slow down, turn red and fade' replaced by 'As you near the horizon' (the C8 detail the voice drops); the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S14-dive": "card 'Your clock keeps ticking normally' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S15-interior": "card 'Inside, every path leads inward' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept",
+   "S16-singularity": "card 'For Sagittarius A*: about half a minute of your own time' removed; the removed text repeated the burned caption (or the voice) at the same moment; captions kept"
+  },
+  "kept": "S02 'A red supergiant', S03/S04 cards, S05/S07/S08/S09 labels (carry what the voice does not say), S13 clocks, S14 HUD, S15/S16 countdown; C3 (S07 card), C4 (S08 'Underside' label), C5 (S09 card) and the C8 detail 'as you near the horizon' (S13 card) still appear on screen"
+ },
+ "n4": {
+  "cue": "tides stretch you like spaghetti before the horizon.",
+  "line": "L07",
+  "changed_cues": [
+   {
+    "line": "L07",
+    "text": "tides stretch you like spaghetti before the horizon.",
+    "old": [
+     36.906,
+     39.797
+    ],
+    "new": [
+     36.906,
+     39.31
+    ]
+   }
+  ],
+  "sentence_end_s_measured_from_L07_wav": 39.31,
+  "cue_end_s_now": 39.31,
+  "cut_s": 39.583,
+  "ends_before_cut": true,
+  "method": "build_animatic.py takes the end from the largest mid-line silence of animatic/L07.wav; text unchanged"
+ },
+ "regression": {
+  "d1_mean_luma_max_abs_step_1130_1175_excluding_cut_1170": 2.7,
+  "d1_limit": 12,
+  "d1_round2_value": 3.01,
+  "d1_step_1149_to_1150": 1.08,
+  "d2_probe_peak_rgb_every_6_frames": [
+   {
+    "frame": 1014,
+    "peak_pixel_rgb": [
+     255,
+     255,
+     255
+    ]
+   },
+   {
+    "frame": 1020,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     254
+    ]
+   },
+   {
+    "frame": 1026,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     255
+    ]
+   },
+   {
+    "frame": 1032,
+    "peak_pixel_rgb": [
+     249,
+     250,
+     252
+    ]
+   },
+   {
+    "frame": 1038,
+    "peak_pixel_rgb": [
+     252,
+     252,
+     253
+    ]
+   },
+   {
+    "frame": 1044,
+    "peak_pixel_rgb": [
+     251,
+     251,
+     252
+    ]
+   },
+   {
+    "frame": 1050,
+    "peak_pixel_rgb": [
+     247,
+     247,
+     247
+    ]
+   },
+   {
+    "frame": 1056,
+    "peak_pixel_rgb": [
+     248,
+     247,
+     246
+    ]
+   },
+   {
+    "frame": 1062,
+    "peak_pixel_rgb": [
+     247,
+     244,
+     241
+    ]
+   },
+   {
+    "frame": 1068,
+    "peak_pixel_rgb": [
+     240,
+     232,
+     223
+    ]
+   },
+   {
+    "frame": 1074,
+    "peak_pixel_rgb": [
+     226,
+     208,
+     184
+    ]
+   },
+   {
+    "frame": 1080,
+    "peak_pixel_rgb": [
+     213,
+     182,
+     136
+    ]
+   },
+   {
+    "frame": 1086,
+    "peak_pixel_rgb": [
+     180,
+     129,
+     71
+    ]
+   },
+   {
+    "frame": 1092,
+    "peak_pixel_rgb": [
+     140,
+     82,
+     33
+    ]
+   },
+   {
+    "frame": 1098,
+    "peak_pixel_rgb": [
+     101,
+     51,
+     17
+    ]
+   }
+  ],
+  "d2_round2_values": [
+   {
+    "frame": 1014,
+    "t_s": 42.25,
+    "peak_pixel_rgb": [
+     255,
+     255,
+     255
+    ],
+    "probe_pixels_over_threshold": 5303
+   },
+   {
+    "frame": 1020,
+    "t_s": 42.5,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     254
+    ],
+    "probe_pixels_over_threshold": 4884
+   },
+   {
+    "frame": 1026,
+    "t_s": 42.75,
+    "peak_pixel_rgb": [
+     253,
+     254,
+     255
+    ],
+    "probe_pixels_over_threshold": 1496
+   },
+   {
+    "frame": 1032,
+    "t_s": 43.0,
+    "peak_pixel_rgb": [
+     249,
+     250,
+     252
+    ],
+    "probe_pixels_over_threshold": 703
+   },
+   {
+    "frame": 1038,
+    "t_s": 43.25,
+    "peak_pixel_rgb": [
+     252,
+     252,
+     253
+    ],
+    "probe_pixels_over_threshold": 579
+   },
+   {
+    "frame": 1044,
+    "t_s": 43.5,
+    "peak_pixel_rgb": [
+     251,
+     251,
+     252
+    ],
+    "probe_pixels_over_threshold": 927
+   },
+   {
+    "frame": 1050,
+    "t_s": 43.75,
+    "peak_pixel_rgb": [
+     247,
+     247,
+     247
+    ],
+    "probe_pixels_over_threshold": 866
+   },
+   {
+    "frame": 1056,
+    "t_s": 44.0,
+    "peak_pixel_rgb": [
+     248,
+     247,
+     246
+    ],
+    "probe_pixels_over_threshold": 691
+   },
+   {
+    "frame": 1062,
+    "t_s": 44.25,
+    "peak_pixel_rgb": [
+     247,
+     244,
+     241
+    ],
+    "probe_pixels_over_threshold": 155
+   },
+   {
+    "frame": 1068,
+    "t_s": 44.5,
+    "peak_pixel_rgb": [
+     240,
+     232,
+     223
+    ],
+    "probe_pixels_over_threshold": 152
+   },
+   {
+    "frame": 1074,
+    "t_s": 44.75,
+    "peak_pixel_rgb": [
+     226,
+     208,
+     184
+    ],
+    "probe_pixels_over_threshold": 150
+   },
+   {
+    "frame": 1080,
+    "t_s": 45.0,
+    "peak_pixel_rgb": [
+     213,
+     182,
+     136
+    ],
+    "probe_pixels_over_threshold": 159
+   },
+   {
+    "frame": 1086,
+    "t_s": 45.25,
+    "peak_pixel_rgb": [
+     180,
+     129,
+     71
+    ],
+    "probe_pixels_over_threshold": 161
+   },
+   {
+    "frame": 1092,
+    "t_s": 45.5,
+    "peak_pixel_rgb": [
+     140,
+     82,
+     33
+    ],
+    "probe_pixels_over_threshold": 146
+   },
+   {
+    "frame": 1098,
+    "t_s": 45.75,
+    "peak_pixel_rgb": [
+     101,
+     51,
+     17
+    ],
+    "probe_pixels_over_threshold": 121
+   }
+  ],
+  "n1_ring_in_frame": {
+   "criterion": "fraction of pixels with luma > 50 outside graphic boxes < 0.3 % counts as out of frame",
+   "range": [
+    1150,
+    1317
+   ],
+   "frames_out_of_frame": 1,
+   "limit_frames": 9,
+   "ranges": [
+    [
+     1317,
+     1317
+    ]
+   ]
+  },
+  "n1_round2_frames_out_of_frame": {
+   "count": 2,
+   "ranges": [
+    [
+     1331,
+     1332
+    ]
+   ],
+   "note": "after: only the last frames before the singularity, where the window has collapsed to a point (natural end of the shrink); S15 and S16 interior otherwise 0 frames out of frame"
+  },
+  "n1_max_frame_diff_S15_S16": {
+   "value": 6.27,
+   "frame": 1249,
+   "limit": 20
+  },
+  "n1_round2_max_frame_diff": 5.26,
+  "d3_sentence_boundary_check": {
+   "line": "L07",
+   "sentence_gap_abs_s": [
+    39.31,
+    39.86
+   ],
+   "S11_S12_cut_frame": 950,
+   "cut_s": 39.583,
+   "cut_inside_gap": true,
+   "silent_runs_in_wav_s_over_0.15": [
+    [
+     1.96,
+     2.29
+    ],
+    [
+     4.56,
+     5.11
+    ]
+   ],
+   "spaghetti_caption_cue_end_s": 39.31,
+   "spaghetti_cue_ends_by_sentence_end": true
+  }
+ },
+ "measure_animatic_checks_added": [
+  "D4 hold: words <= 25 incl. title, fully visible >= 5.0 s and contiguous to the last frame, >= 240 wpm reading time, panel above y = 0.80, panel text present in overlay.js and equal to the ledger",
+  "N4: spaghetti cue ends at/before the L07 sentence end and the S12 cut",
+  "N1 ring/diff checks now follow the ledger singularity_frame"
+ ]
+}

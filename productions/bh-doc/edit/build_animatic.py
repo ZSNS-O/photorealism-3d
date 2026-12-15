@@ -39,6 +39,22 @@ for ln in narr["lines"]:
     for p in parts:
         d = (b - a) * len(p) / tot
         cues.append({"line": ln["id"], "start_s": round(t, 3), "end_s": round(t + d, 3), "text": p}); t += d
+# Round 3 (N4): the 'spaghetti' cue ends where sentence 1 of L07 ends in the placeholder WAV (largest mid-line silence, RMS < 1 % FS),
+# not at the proportional estimate. Caption text is unchanged.
+import wave
+import numpy as np
+with wave.open(str(HERE / "animatic/L07.wav")) as wv:
+    sr_ = wv.getframerate(); x_ = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(float) / 32768
+w10 = int(0.01 * sr_); env = np.array([np.sqrt((x_[i:i + w10] ** 2).mean()) for i in range(0, len(x_) - w10, w10)])
+runs, st_ = [], None
+for i, v in enumerate(env < 0.01):
+    if v and st_ is None: st_ = i
+    if not v and st_ is not None: runs.append((st_ * 0.01, i * 0.01)); st_ = None
+gap0 = max((r for r in runs if 1.0 < r[0] < len(x_) / sr_ - 1.0), key=lambda r: r[1] - r[0])[0]
+l07_start = next(l for l in narr["lines"] if l["id"] == "L07")["start_s"]
+for c in cues:
+    if c["line"] == "L07" and c["text"].endswith("before the horizon."):
+        c["end_s_proportional"] = c["end_s"]; c["end_s"] = round(l07_start + gap0, 3)
 json.dump(cues, open(HERE / "edit/caption-cues.json", "w"), indent=1)
 
 (HERE / "review/animatic.srt").write_text("".join(f"{i+1}\n{ts_srt(c['start_s'])} --> {ts_srt(c['end_s'])}\n{c['text']}\n\n" for i, c in enumerate(cues)))

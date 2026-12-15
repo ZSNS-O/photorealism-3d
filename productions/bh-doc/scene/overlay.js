@@ -34,11 +34,10 @@ const css = `
 #ov .end{position:absolute;left:0;right:0;top:9%;text-align:center}
 #ov .end .a{font-family:'Inter Display';font-weight:200;font-size:4.6em;letter-spacing:.35em;padding-left:.35em}
 #ov .end .b{font-size:1.4em;font-weight:300;margin-top:.5em;color:#d9cfc2}
-#ov .disc{position:absolute;left:8%;right:8%;top:42%;display:flex;gap:3%;font-size:.95em;line-height:1.4}
-#ov .disc div{flex:1;border-top:2px solid #e0a96d;padding-top:.6em;color:#d9cfc2}
-#ov .disc b{display:block;font-size:.85em;letter-spacing:.25em;color:#e0a96d;margin-bottom:.4em}
-#ov .disc .c{position:absolute}
-#ov .credit{position:absolute;left:8%;right:8%;top:68%;font-size:.7em;color:#9c948a;letter-spacing:.08em;text-align:center}
+#ov .disc{position:absolute;left:18%;right:18%;top:40%;border-top:2px solid #e0a96d;padding-top:.7em;font-size:1.2em;line-height:1.5;color:#e8dfd3}
+#ov .disc b{display:block;font-size:.8em;letter-spacing:.3em;color:#e0a96d;margin-bottom:.5em}
+#ov .disc p{margin:0}
+#ov .credit{position:absolute;left:8%;right:8%;top:76%;font-size:.8em;color:#b0a79b;letter-spacing:.12em;text-align:center}
 `;
 let root;
 export function initOverlay(W, H) {
@@ -106,10 +105,10 @@ export function updateOverlay(o, cam, W, H) {
       <div class="row"><div class="k">TIME TO SINGULARITY · YOUR CLOCK</div><div class="v">${fmt(o.countdown.left)}</div><div class="s">Sagittarius A*-sized hole, free fall · film time compressed</div></div></div>`;
   if (o.end && o.end.a > 0) {
     h += `<div class="end" style="${op(o.end.a)}"><div class="a">SINGULARITY</div><div class="b">Where known physics breaks down.</div></div>`;
-    if (o.end.disc > 0) h += `<div class="disc" style="${op(o.end.disc)}">
-      <div><b>COMPUTED</b>Light paths through Schwarzschild spacetime · gravitational and Doppler shift of the disk · aberration for the falling camera · tidal stretch scaling ~1/r³</div>
-      <div><b>ILLUSTRATIVE</b>Star surface, supernova and galaxy · disk turbulence and brightness · the view inside the horizon · time compression · the probe standing in for a person</div></div>
-      <div class="credit" style="${op(o.end.disc)}">Rendered with Three.js and WebGL2</div>`;
+    if (o.end.disc > 0) h += `<div class="disc" style="${op(o.end.disc)}"><b>ABOUT THIS FILM</b>
+      <p>A GLSL ray-traced Schwarzschild illustration.</p><p>The view inside the horizon is illustrative.</p>
+      <p>Voice and sound: placeholders.</p><p>Sources: references dossier.</p></div>
+      <div class="credit" style="${op(o.end.disc)}">Three.js · WebGL2</div>`;
   }
   root.innerHTML = h;
   // Report every visible graphic's bounding box (fractions of the frame) so the caption-collision check is measured, not assumed.

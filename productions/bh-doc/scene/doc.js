@@ -42,7 +42,7 @@ function freezingProbe(dir, tl) {
 const FN = {};
 // ---- Beat 1: hook ----
 FN['S01-hook'] = (u, s) => ({ pos: sph(lerp(170, 150, u), 7, 0.3), target: [0, 0, 0], roll: 0.02,
-  overlay: { tag: TAG_COMP, title: { text: 'What happens if you fall into a black hole?', a: vis(s.tl, 0.25, s.dur) } } });
+  overlay: { tag: TAG_COMP, title: { text: 'Falling Into a Black Hole', a: vis(s.tl, 0.25, s.dur) } } });
 // ---- Beat 2: origin ----
 FN['S02-star'] = (u, s) => ({ mode: 1, pos: sph(lerp(3.7, 3.0, u), 12, lerp(0, 0.35, u)), target: [0.25, 0, 0],
   star: { R: 1, T: 3000, I: 1.25 },
@@ -61,7 +61,7 @@ FN['S05-galaxy'] = (u, s) => { const h = lerp(44, 14, ease(u));
       marks: [{ p: [8.2, 0, 0], text: 'You are here', sub: 'about 26,000 light-years away', a: vis(s.tl, 0.9, 3.0), dx: 1 },
               { p: [0, 0, 0], text: 'Sagittarius A*', sub: 'about 4 million times the Sun’s mass', ring: true, a: vis(s.tl, 2.3, null), dx: -1 }] } }; };
 FN['S06-core'] = (u, s) => ({ pos: sph(lerp(120, 72, ease(u)), lerp(48, 30, ease(u)), lerp(0.2, 0.55, u)), target: [0, 0, 0], roll: 0,
-  overlay: { tag: TAG_COMP, card: { text: 'Sagittarius A*: about four million times the Sun’s mass', a: vis(s.tl, 0.4, s.dur - 0.1) } } });
+  overlay: { tag: TAG_COMP } });   // D5: card removed (repeated the caption; the S05 marker carries the mass)
 FN['S07-scale'] = (u, s) => ({ disk: 0, pos: sph(lerp(38, 34, u), 84, 0.2), target: [0, 0, 0], roll: 0,
   overlay: { tag: TAG_COMP,
     rings: [{ r: 4.9, label: 'Mercury’s orbit', sub: '(to scale)', ang: 0.62, a: vis(s.tl, 0.3, null), dash: true },
@@ -79,7 +79,7 @@ FN['S09-edge-on'] = (u, s) => ({ pos: sph(lerp(30, 26, u), lerp(1.2, 3.0, u), le
 FN['S10-flyby'] = (u, s) => { const az = lerp(3.5, 4.6, u), r = lerp(11, 8.8, u);
   const tangent = [Math.cos(az), 0, -Math.sin(az)];
   return { pos: sph(r, lerp(7.5, 4.5, u), az), target: tangent.map((x) => x * -2.2), roll: 0.18 * Math.sin(u * Math.PI * 1.3),
-    overlay: { tag: TAG_COMP, card: { text: 'In the inner disk, gas can circle at around half the speed of light', a: vis(s.tl, 0.25, s.dur - 0.1) } } }; };
+    overlay: { tag: TAG_COMP } }; };   // D5: card removed (repeated the caption)
 // ---- Beat 5: size decides your fate ----
 FN['S11-small-bh'] = (u, s) => { const pos = sph(15, 10, 0.8);
   const fwd = norm(sub([0, 0, 0], pos));
@@ -90,14 +90,13 @@ FN['S11-small-bh'] = (u, s) => { const pos = sph(15, 10, 0.8);
   return { disk: 0, pos, target: dir.map((x) => x * 1.6),
     probe: { pos: dir.map((x) => x * rp), intensity: 30, temp: 6500, stretch },
     overlay: { tag: 'ILLUSTRATIVE · TIDES SCALE AS 1/r³', chapter: { n: '04', text: 'Size decides your fate', a: vis(s.tl, 0.1, 1.5) },
-      card: { text: 'A small, stellar-mass black hole: tides stretch you like spaghetti', a: vis(s.tl, 1.0, null) },
       marks: [{ p: dir.map((x) => x * rp), text: u > 0.55 ? 'Spaghettification' : 'You (a probe)', a: vis(s.tl, 0.5, null), dx: 1, small: true }] } }; };
 FN['S12-giant-bh'] = (u, s) => { const dirP = norm([0.9, 0.12, 0.42]);
   const pos = sph(9, 16, 0.9);
   const rp = lerp(3.4, 1.2, ease(u));
   return { pos, target: dirP.map((x) => x * lerp(2.4, 1.2, u)),
     probe: { pos: dirP.map((x) => x * rp), intensity: 40, temp: 6500, stretch: 1.0 },
-    overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON', card: { text: 'A giant black hole: you cross the horizon intact', a: vis(s.tl, 0.4, null) },
+    overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON',
       marks: [{ p: dirP.map((x) => x * rp), text: 'You (a probe)', a: vis(s.tl, 0.8, null), dx: 1, small: true }] } }; };
 // ---- Beat 6: two points of view ----
 FN['S13-watcher'] = (u, s) => { const tl = s.tl;
@@ -108,7 +107,7 @@ FN['S13-watcher'] = (u, s) => { const tl = s.tl;
   let seen = 0; for (let k = 0; k < 200; k++) seen += freezingProbe(dir, tl * (k + 0.5) / 200).g * tl / 200;
   return { pos, target: dir.map((x) => x * lerp(4, 1.3, ease(u))), probe: fp.probe,
     overlay: { tag: 'ILLUSTRATIVE · PROBE STANDS IN FOR A PERSON', chapter: { n: '05', text: 'Two points of view', a: vis(tl, 0.1, 1.6) },
-      card: { text: 'A distant friend sees you slow down, turn red and fade', a: vis(tl, 0.9, null) },
+      card: { text: 'As you near the horizon', a: vis(tl, 0.9, null) },
       clocks: { a: vis(tl, 0.6, null), you: tl, seen } } }; };
 // ---- Beat 7/8: crossing, inside, end ----
 function ego(t, s) {
@@ -127,21 +126,18 @@ FN['S14-dive'] = (u, s, t) => { const c = ego(t, s);
   const hudA = 1 - smooth(T_CROSS - 0.1, T_CROSS + 0.7, t);   // HUD and card fade over 0.8 s around the crossing instead of vanishing
   const o = { tag: TAG_COMP, chapter: { n: '06', text: 'The fall', a: vis(s.tl, 0.1, 1.5) } };
   o.hud = { a: vis(s.tl, 0.3, null) * hudA, dist: c.r, speed: Math.sqrt(1 / Math.max(c.r, 1)), bar: clamp01((R_BAR - c.r) / (R_BAR - 1)) };
-  o.card = { text: 'Your clock keeps ticking normally', a: vis(s.tl, 0.7, null) * hudA };
   o.banner = { text: 'Event horizon crossed', a: bannerA(t) };
   return { ...c, inside: insideP(t), mix: mixP(t), overlay: o }; };
 const R_BAR = 12.4;
 FN['S15-interior'] = (u, s, t) => { const c = ego(t, s);
   return { ...c, inside: insideP(t), mix: 1, overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
     banner: { text: 'Event horizon crossed', a: bannerA(t) },
-    card: { text: 'Inside, every path leads inward', a: vis(s.tl, 0.5, null) },
     countdown: { a: vis(s.tl, 0.4, null), left: left(t) } } }; };
 FN['S16-singularity'] = (u, s, t) => { const c = ego(t, s);
   return { ...c, inside: insideP(t), mix: 1, overlay: { tag: 'ILLUSTRATION · VIEW INSIDE THE HORIZON',
-    card: { text: 'For Sagittarius A*: about half a minute of your own time', a: vis(s.tl, 0.3, s.dur - 0.1) },
     countdown: { a: 1, left: left(t) } } }; };
 FN['S17-end'] = (u, s, t) => ({ pos: [0.001, 0.0004, 0.001], fwd: [-0.7, -0.3, -0.65], roll: 0, r: 0.0015, beta: 0, inside: 1, mix: 1,
-  overlay: { end: { a: vis(s.tl, 0.2, null, 0.5), disc: vis(s.tl, 1.0, null, 0.5) } } });
+  overlay: { end: { a: vis(s.tl, 0, null, 2 / 24), disc: vis(s.tl, 0, null, 2 / 24) } } });   // D4: title and disclosure panel appear together at the cut (2-frame ramp) and hold to the last frame
 
 for (const s of SH) if (!FN[s.id]) throw new Error('ledger shot without scene function: ' + s.id);
 for (const k of Object.keys(FN)) if (!byId[k]) throw new Error('scene function without ledger shot: ' + k);
