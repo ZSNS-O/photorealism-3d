@@ -9,9 +9,17 @@ export const MAP = { lon0: 17, lat0: 49.5, k: 0.108, lonMin: -14, lonMax: 48, la
 export const proj = (lon, lat) => [(lon - MAP.lon0) * Math.cos(MAP.lat0 * Math.PI / 180) * MAP.k, -(lat - MAP.lat0) * MAP.k];
 export const CITIES = { London: [-0.13, 51.51], Paris: [2.35, 48.86], Berlin: [13.40, 52.52], Warsaw: [21.01, 52.23], Moscow: [37.62, 55.75], Rome: [12.50, 41.90],
   Munich: [11.58, 48.14], Prague: [14.42, 50.08], Vienna: [16.37, 48.21], Danzig: [18.65, 54.35], Gleiwitz: [18.67, 50.29], 'Wieluń': [18.57, 51.22] };
-const LABEL_OFFSET = { London: [-0.2, 0.0], Paris: [-0.12, 0.15], Berlin: [-0.1, -0.16], Warsaw: [0.3, -0.02], Moscow: [0.0, 0.17], Rome: [0, 0.16], Munich: [-0.25, 0.14], Prague: [-0.3, 0.02], Vienna: [0.25, 0.14], Danzig: [0.02, -0.17], Gleiwitz: [0.32, 0.14], 'Wieluń': [-0.36, 0.02] };
+// R1: labels sit directly beside their pin on a fixed side ('r' = text starts 0.03 m right of the pin, 'l' = text ends 0.03 m left of it), same z as the pin,
+// so no label is nearer another city's pin than its own (Polish cluster: Wieluń 'l', Gleiwitz 'r', Warsaw 'r', Danzig 'r', Prague 'l').
+const LABEL_SIDE = { London: 'l', Paris: 'l', Berlin: 'l', Warsaw: 'r', Moscow: 'r', Rome: 'r', Munich: 'l', Prague: 'l', Vienna: 'r', Danzig: 'r', Gleiwitz: 'r', 'Wieluń': 'l' };
+const LABEL_W = 0.34, LABEL_H = 0.085, LABEL_GAP = 0.03;
+// The ledger's map camera paths (S01/S03/S08) assume a 22 x 13 m map world with 1 deg latitude = 0.32 m; the built map uses k = 0.108 m/deg.
+// Pass worldScale: LEDGER_WORLD_SCALE (= 0.32 / 0.108 = 2.963, i.e. the reviewer's 0.3375 factor inverted) to build the map at ledger scale, or keep worldScale 1
+// and multiply the ledger camera positions/heights by LEDGER_CAMERA_FACTOR (0.3375).
+export const LEDGER_WORLD_SCALE = 0.32 / MAP.k;
+export const LEDGER_CAMERA_FACTOR = MAP.k / 0.32;
 
-export async function buildMapTable({ kit = createKit(), landUrl = new URL('./data/europe-land.json', import.meta.url).href, seed = 1939 } = {}) {
+export async function buildMapTable({ kit = createKit(), landUrl = new URL('./data/europe-land.json', import.meta.url).href, seed = 1939, worldScale = 1 } = {}) {
   const root = new THREE.Group(); root.name = 'europe_map_table';
   const land = await (await fetch(landUrl)).json();
   const T = MAP.tableTop;
@@ -59,7 +67,13 @@ export async function buildMapTable({ kit = createKit(), landUrl = new URL('./da
   // ---------- city pins and labels ----------
   const pinMat = new THREE.MeshPhysicalMaterial({ color: 0x8a1812, roughness: 0.22, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.1, emissive: 0x000000 });
   const needleMat = new THREE.MeshStandardMaterial({ color: 0xc9c9c9, metalness: 1.0, roughness: 0.3 });
-  const pins = {}, labels = {};
+  const pins = {}, labels = {}, pivots = {}, labelCv = {};
+  const paintLabel = (lc, name, side) => {
+    const lx = lc.getContext('2d'); lx.clearRect(0, 0, lc.width, lc.height);
+    lx.font = "bold 76px 'Bitstream Charter','DejaVu Serif',serif"; lx.textAlign = side === 'r' ? 'left' : side === 'l' ? 'right' : 'center'; lx.textBaseline = 'middle'; lx.lineWidth = 12; lx.strokeStyle = 'rgba(236,228,208,0.92)'; lx.lineJoin = 'round';
+    const tx = side === 'r' ? 8 : side === 'l' ? 504 : 256, ty = lc.height / 2 + 3; lx.strokeText(name, tx, ty); lx.fillStyle = '#1c1812'; lx.fillText(name, tx, ty);
+  };
+  const drawLabel = (name, side) => { paintLabel(labelCv[name], name, side); labels[name].material.map.needsUpdate = true; };
   const labelMat = {};
   for (const [name, [lo, la]] of Object.entries(CITIES)) {
     const [x, z] = proj(lo, la); const g = new THREE.Group(); g.position.set(x, T + 0.006, z); g.name = 'pin_' + name;
@@ -67,12 +81,15 @@ export async function buildMapTable({ kit = createKit(), landUrl = new URL('./da
     const needle = new THREE.Mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.071, 6), needleMat); needle.position.y = 0.0355; needle.castShadow = true;
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.006, 0.01, 10), brass); collar.position.y = 0.055;
     g.add(head, needle, collar); root.add(g); pins[name] = { group: g, head };
-    // label: flat printed tag lying on the chart next to the pin
-    const lc = document.createElement('canvas'); lc.width = 512; lc.height = 128; const lx = lc.getContext('2d');
-    lx.font = "bold 66px 'Bitstream Charter','DejaVu Serif',serif"; lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.lineWidth = 12; lx.strokeStyle = 'rgba(236,228,208,0.92)'; lx.lineJoin = 'round'; lx.strokeText(name, 256, 66); lx.fillStyle = '#1c1812'; lx.fillText(name, 256, 66);
+    // label: flat printed tag lying on the chart directly beside the pin; drawn after (over) the route tubes (depthTest off, high renderOrder)
+    const side = LABEL_SIDE[name] || 'r';
+    const lc = document.createElement('canvas'); lc.width = 512; lc.height = Math.round(512 * LABEL_H / LABEL_W); labelCv[name] = lc; paintLabel(lc, name, side);
     const lt = new THREE.CanvasTexture(lc); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
-    const lm = new THREE.MeshStandardMaterial({ map: lt, transparent: true, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); labelMat[name] = lm;
-    const lp = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), lm); lp.rotation.x = -Math.PI / 2; const off = LABEL_OFFSET[name] || [0, 0.1]; lp.position.set(x + off[0], T + 0.0075, z + off[1]); lp.name = 'label_' + name; lp.receiveShadow = false; root.add(lp); labels[name] = lp;
+    const lm = new THREE.MeshBasicMaterial({ map: lt, transparent: true, depthWrite: false, depthTest: false, color: 0xd8d2c4 }); labelMat[name] = lm;
+    const lp = new THREE.Mesh(new THREE.PlaneGeometry(LABEL_W, LABEL_H), lm); lp.rotation.x = -Math.PI / 2; lp.renderOrder = 20;
+    // pivot at the pin so the whole label can be yawed to read upright for any camera bearing (api.setLabelYaw)
+    const piv = new THREE.Group(); piv.position.set(x, T + 0.0075, z); piv.name = 'labelpivot_' + name; lp.position.set((side === 'r' ? 1 : -1) * (LABEL_GAP + LABEL_W / 2), 0, 0);
+    lp.name = 'label_' + name; lp.receiveShadow = false; piv.add(lp); root.add(piv); labels[name] = lp; pivots[name] = piv;
   }
 
   // ---------- animated route tubes (schematic) ----------
@@ -95,14 +112,31 @@ export async function buildMapTable({ kit = createKit(), landUrl = new URL('./da
   addRoute('paris_berlin', [[2.35, 48.86, 0.05], [7.5, 50, 0.3], [12.8, 52.2, 0.05]], { color: 0x1a3a8a, radius: 0.012 });
 
   root.userData.api = {
-    proj, cities: CITIES, pins, labels, routes, bounds: { x0, x1, z0, z1, width: MW, height: MH }, tableTop: T,
+    proj, cities: CITIES, worldScale, ledgerWorldScale: LEDGER_WORLD_SCALE, ledgerCameraFactor: LEDGER_CAMERA_FACTOR, toWorld: (lon, lat) => { const [x, z] = proj(lon, lat); return [x * worldScale, z * worldScale]; }, pins, labels, routes, bounds: { x0, x1, z0, z1, width: MW, height: MH }, tableTop: T,
     lightPin(name, f, color = 0xff2a10) { const p = pins[name]; p.head.material.emissive.setHex(color); p.head.material.emissiveIntensity = 3 * f; },
+    // Yaws every label about its pin so the text reads left-to-right for a camera looking along compass bearing b (degrees, 0 = north/-z, 90 = east/+x).
+    // Side choice is re-solved in the camera's ground frame (greedy: default side first, flipped if the label would overlap an already placed label or another city's pin).
+    setLabelYaw(bearingDeg = 0) {
+      const b = bearingDeg * Math.PI / 180, cb = Math.cos(b), sb = Math.sin(b); const scr = (x, z) => [x * cb + z * sb, -x * sb + z * cb];
+      const P = {}; for (const n in CITIES) { const [x, z] = proj(...CITIES[n]); P[n] = scr(x, z); }
+      const placed = []; const m = 0.012; const order = ['Wieluń', 'Gleiwitz', 'Warsaw', 'Danzig', 'Prague', 'Berlin', 'Munich', 'Vienna', 'Moscow', 'Rome', 'Paris', 'London'];
+      const off = (side) => side === 'r' ? [LABEL_GAP + LABEL_W / 2, 0] : side === 'l' ? [-(LABEL_GAP + LABEL_W / 2), 0] : [0, (side === 'u' ? -1 : 1) * (LABEL_GAP + LABEL_H / 2 + 0.01)];
+      const rect = (n, side) => { const [u, v] = P[n]; const [du, dv] = off(side); return [u + du - LABEL_W / 2 - m, v + dv - LABEL_H / 2 - m, u + du + LABEL_W / 2 + m, v + dv + LABEL_H / 2 + m]; };
+      const hit = (a, c) => a[0] < c[2] && a[2] > c[0] && a[1] < c[3] && a[3] > c[1];
+      for (const n of order) {
+        const def = LABEL_SIDE[n] || 'r'; let pick = def;
+        for (const side of [def, def === 'r' ? 'l' : 'r', 'u', 'd']) { const r = rect(n, side); const bad = placed.some((q) => hit(r, q)) || Object.keys(P).some((k) => k !== n && P[k][0] > r[0] - 0.02 && P[k][0] < r[2] + 0.02 && P[k][1] > r[1] - 0.02 && P[k][1] < r[3] + 0.02); if (!bad) { pick = side; break; } }
+        placed.push(rect(n, pick)); (root.userData.sides ||= {})[n] = pick; const lp = labels[n]; const lt = lp.material.map; lp.position.set(off(pick)[0], 0, off(pick)[1]); drawLabel(n, pick); pivots[n].rotation.y = -b;
+      }
+    },
     reset() { for (const k in routes) routes[k].set(0); for (const n in pins) pins[n].head.material.emissiveIntensity = 0; },
     update(t) { /* t in seconds: gentle pin pulse hook */ for (const n in pins) { const e = pins[n].head.material.emissiveIntensity; if (e > 0) pins[n].head.material.emissiveIntensity = Math.max(0.5, e * (0.9 + 0.1 * Math.sin(t * 3))); } }
   };
+  root.scale.setScalar(worldScale);
+  root.userData.worldScale = worldScale;
   root.userData.setNight = (f) => { for (const n in pins) pins[n].head.material.emissiveIntensity = 0.0 * f; };
   const tri = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3; let tris = 0; root.traverse((o) => { if (o.isMesh) tris += tri(o.geometry); });
-  root.userData.info = { rings: land.rings.length, land_vertices: land.rings.reduce((a, r) => a + r.length, 0), map_m: [MW, MH], table_m: [TW, TD], triangles: tris, borders: 'none drawn', source: land.source, sea_canvas_px: [cw, ch] };
+  root.userData.info = { rings: land.rings.length, land_vertices: land.rings.reduce((a, r) => a + r.length, 0), map_m: [MW, MH], table_m: [TW, TD], triangles: tris, borders: 'none drawn', world_scale: worldScale, ledger_world_scale: LEDGER_WORLD_SCALE, ledger_camera_factor: LEDGER_CAMERA_FACTOR, source: land.source, sea_canvas_px: [cw, ch] };
   return root;
 }
 export default buildMapTable;

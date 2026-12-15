@@ -22,7 +22,7 @@ export class MeshBatch {
     this.idx.push(this.n, this.n + 1, this.n + 2); this.n += 3;
   }
   // axis-aligned box in a local frame transformed by matrix m (Matrix4); faces: bitmask optional (all by default)
-  box(x0, y0, z0, x1, y1, z1, m, color = 0xffffff, tile = this.tile, skipBottom = true) {
+  box(x0, y0, z0, x1, y1, z1, m, color = 0xffffff, tile = this.tile, skipBottom = true, skipTop = false) {
     const P = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(m);
     // +z front
     this.quad(P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1), color, tile);
@@ -33,7 +33,7 @@ export class MeshBatch {
     // -x
     this.quad(P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1), P(x0, y1, z0), color, tile);
     // top
-    this.quad(P(x0, y1, z1), P(x1, y1, z1), P(x1, y1, z0), P(x0, y1, z0), color, tile);
+    if (!skipTop) this.quad(P(x0, y1, z1), P(x1, y1, z1), P(x1, y1, z0), P(x0, y1, z0), color, tile);
     if (!skipBottom) this.quad(P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1), color, tile);
   }
   build() {

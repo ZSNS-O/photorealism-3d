@@ -11,9 +11,10 @@
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/gleiwitz_tower_closeup_iter3.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/gleiwitz_tower_base_closeup_r1.png",
       "attribution": "CC0 sets need no attribution (credit: ambientCG, Poly Haven). Reference photo Gliwice_Radio_Tower_01.jpg CC BY 4.0 by Derbrauni: attribute only if ever reproduced, which it is not.",
-      "notes": "112 m, platforms 40.4/55.3/80/109.7 m, top deck 2.13 m square. Base outer width 23.3 m (range 21-26) from a pinhole fit to the reference photo (RMS 8 px of 1280); taper exponent 1.88; the T2 raw-ratio estimate of 28-34 m was superseded. Station building is procedural and UNREFERENCED. Night hooks: userData.setNight(f). Render shows a lighter, less dense lattice than the reference. Author self-review only."
+      "notes": "112 m, platforms 40.4/55.3/80/109.7 m, top deck 2.13 m square. Base outer width 23.3 m (range 21-26) from a pinhole fit to the reference photo (RMS 8 px of 1280); taper exponent 1.88; the T2 raw-ratio estimate of 28-34 m was superseded. Station building is procedural and UNREFERENCED. Night hooks: userData.setNight(f). Render shows a lighter, less dense lattice than the reference. Author self-review only. R1 (repair round 1): wood darkened (0x2b2420/0x261e19), footings now metric box UVs (no stretched streaks), full X panels on every quarter bay + extra mid-panel struts in the lower shaft (denser, nearer the reference). Night S04 tilt renders at overviews/closeups gleiwitz_tower_S04_night_tilt*_r1. Lantern is still a closed box (open frame not done). Author self-review only; materials_verified stays false for the reviewer.",
+      "repair_round": 1
     },
     {
       "id": "town",
@@ -22,13 +23,14 @@
         "runs/ww2-1939-v2/references/images/town_wielun/Wielun_zbombardowaneCentrum.jpg",
         "runs/ww2-1939-v2/references/images/town_wielun/Zniszczenia1939_0.jpg"
       ],
-      "license": "Procedural (seeded), CC0 textures (Poly Haven roof_tiles_14, worn_plaster_wall, worn_brick_wall, gravel_road, ambientCG PaintedPlaster017, Grass004). Johnsburg church NOT used.",
+      "license": "Procedural (seeded), CC0 textures (Poly Haven roof_tiles_14, bricks105, gravel043, ambientCG PaintedPlaster017, Grass004). Johnsburg church NOT used.",
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/town_closeup_iter2.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/town_church_front_r1.png",
       "attribution": "CC0, no attribution required (ambientCG, Poly Haven).",
-      "notes": "Wielun-style, not a survey: 192 houses (2-3 storeys), twin-tower church (dimensions estimated), ~246k triangles. Intact (pre-bombing) state only; no ruin variant. Trees are procedural low-fidelity. Night hook userData.setNight. Author self-review only."
+      "notes": "Wielun-style, not a survey: 192 houses (2-3 storeys), twin-tower church (dimensions estimated), ~246k triangles. Intact (pre-bombing) state only; no ruin variant. Trees are procedural low-fidelity. Night hook userData.setNight. Author self-review only. R1: rebuilt trees.js (curved trunks, 3 branch levels, ~200 alpha-tested leaf-cluster cards, spruce with whorled branch sprays, no banded cones); in the S06 camera all trees are >=450 m away (no field belt), in the town they sit in the square/street. Church corrected: facade 18 m wide, towers 5 m wide, cornice 15.5 m, belfry 20.5 m, tip 34.9 m (1.94 x facade width), arched recessed openings (extruded), 8-sided slate helms. Walls only painted_plaster017 (tinted) and bricks105 (12 percent): leopard-spot worn_plaster_wall/worn_brick_wall removed. Exported S06 camera constants (135 mm equiv, [-92,1.7,780], final bearing +6.5, elevation +4 deg) and options (view wedge culling, southExtent 330). S06 ledger text asks for an 8-12 deg sun; orchestrator decision is twilight (-2.5 deg), rendered with the procedural twilight sky (envYaw 2.44). Intact state only. Author self-review only.",
+      "repair_round": 1
     },
     {
       "id": "munich_document",
@@ -40,9 +42,10 @@
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/munich_document_closeup_iter3.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/munich_S02_h032_r1.png",
       "attribution": "CC0 sets need no attribution (Poly Haven, ambientCG).",
-      "notes": "Abstract seeded signature scribbles, not reproductions. No Fraktur font among accepted assets: masthead is a serif (open defect). Table scaled x1.3665 to match lamp scale. Desk-wood close-up texture is soft. Author self-review only."
+      "notes": "Abstract seeded signature scribbles, not reproductions. No Fraktur font among accepted assets: masthead is a serif (open defect). Table scaled x1.3665 to match lamp scale. Desk-wood close-up texture is soft. Author self-review only. R1: desk re-textured with wood_table_worn on metric box UVs (1.2 m tile, ~1.2 mm/texel; no banding); lamp scaled x0.6 (0.48 m), chimney is clear glass (alpha-blended, no depth write), flame is an additive emissive card; lamp point light follows the flame. Real legible agreement text KEPT (orchestrator decision overrides the greeked-text ledger line). Author self-review only.",
+      "repair_round": 1
     },
     {
       "id": "europe_map",
@@ -54,9 +57,10 @@
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/europe_map_closeup_iter2.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/europe_map_poland_labels_top_r1.png",
       "attribution": "Natural Earth is public domain (credit courtesy: naturalearthdata.com).",
-      "notes": "No political borders drawn. Routes (pact, invasion arrows, London/Paris-Berlin) and the protocol line are schematic. Flat paper land, no relief. Animated routes via userData.api. No flags or insignia. Author self-review only."
+      "notes": "No political borders drawn. Routes (pact, invasion arrows, London/Paris-Berlin) and the protocol line are schematic. Flat paper land, no relief. Animated routes via userData.api. No flags or insignia. Author self-review only. R1: labels 0.34 x 0.085 m placed directly beside their pin (0.03 m gap) and drawn over the route tubes (depthTest off, renderOrder 20); api.setLabelYaw(bearingDeg) yaws labels to read upright for a camera bearing and re-solves sides (r/l/u/d) against overlaps. World scale: buildMapTable({worldScale}) ; LEDGER_WORLD_SCALE = 0.32/0.108 = 2.963 builds the 22 x 13 m ledger world (1 deg lat = 0.32 m); equivalently keep worldScale 1 and multiply ledger camera positions by LEDGER_CAMERA_FACTOR = 0.3375. api.toWorld(lon,lat) returns scaled coordinates. Author self-review only.",
+      "repair_round": 1
     },
     {
       "id": "ocean",
@@ -68,9 +72,10 @@
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/ocean_closeup_iter2.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/ocean_harbour_closeup_r1.png",
       "attribution": "CC0, no attribution required (ambientCG).",
-      "notes": "Hs 1.2 m, six waves 3.3-46 m. Foam coverage uncalibrated against real Baltic data. Twilight render set provided: overviews/twilight_*. Author self-review only."
+      "notes": "Hs 1.2 m, six waves 3.3-46 m. Foam coverage uncalibrated against real Baltic data. Twilight render set provided: overviews/twilight_*. Author self-review only. R1: presets OCEAN_PRESETS.open_sea (Hs 1.2, foam 1.0) and calm_harbour = HARBOUR_S05 (Hs 0.3, foamAmount 0.4, detail normals x0.4) via buildOcean({preset}); userData.setSkyLuminance(l) dims foam albedo with sky luminance (use about 0.3 in twilight). Author self-review only.",
+      "repair_round": 1
     },
     {
       "id": "border_set",
@@ -82,9 +87,10 @@
       "rights_verified": true,
       "geometry": "final",
       "materials_verified": false,
-      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/border_set_closeup_iter2.png",
+      "material_evidence": "runs/ww2-1939-v2/assets/environments/closeups/border_hut_closeup_r1.png",
       "attribution": "CC0, no attribution required.",
-      "notes": "Barrier pole red/white stripes are a generic pattern, no flags, signs or insignia. Pole and hut scale are eyeball estimates. Cobbles are procedural. Lollipop-style procedural trees. Author self-review only."
+      "notes": "Barrier pole red/white stripes are a generic pattern, no flags, signs or insignia. Pole and hut scale are eyeball estimates. Cobbles are procedural. Lollipop-style procedural trees. Author self-review only. R1: ledger frame (road along +x, east = screen-right, centreline z=0, 6000 m long to the horizon; exports BARRIER_X, HUT_POS, S07 camera {[0,1.2,25], 50 mm, look +z->north}); barrier raised to a vertical pole via userData.setBarrierAngle(78); double-sided hipped roof with eave fascia, canopy slab with rafters and posts; pale procedural clapboard upper storey; ivy clipped to wall planes below the canopy band; feathered cobble apron and gravel shoulders; trees rebuilt (new trees.js), none within 45 m of the S07 camera. Author self-review only.",
+      "repair_round": 1
     }
   ]
 }

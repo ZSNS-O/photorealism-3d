@@ -6,7 +6,7 @@
 // photo Gliwice_Radio_Tower_01.jpg with a pinhole fit (see BASE_WIDTH_ESTIMATE below) = 23.3 m outer width (range 21-26 m).
 // The radio-station building has NO reference image: it is procedural, plausible and flagged unreferenced.
 import * as THREE from 'three';
-import { BoxBatch, createKit, mulberry32, planarUV } from './_common.js';
+import { BoxBatch, createKit, mulberry32, planarUV, boxUV } from './_common.js';
 
 export const TOWER_HEIGHT = 112.0;
 export const PLATFORMS = [40.4, 55.3, 80.0, 109.7];
@@ -37,8 +37,8 @@ export async function buildGleiwitzTower({ kit = createKit(), seed = 1935, groun
 
   // ---------- materials (CC0 only) ----------
   // Larch is dark brown-black with silvery weathering: ambientCG Planks023A tinted darker; roughness from the map.
-  const wood = await kit.pbr('planks023a', { color: new THREE.Color(0x4d4038), roughness: 1.0, normalScale: 1.6, aoIntensity: 1.0, extra: { vertexColors: true } });
-  const woodAged = await kit.pbr('wood_table_worn', { color: new THREE.Color(0x3f3128), roughness: 1.0, normalScale: 1.3, extra: { vertexColors: true } });
+  const wood = await kit.pbr('planks023a', { color: new THREE.Color(0x2b2420), roughness: 1.0, normalScale: 1.6, aoIntensity: 1.0, extra: { vertexColors: true } });
+  const woodAged = await kit.pbr('wood_table_worn', { color: new THREE.Color(0x261e19), roughness: 1.0, normalScale: 1.3, extra: { vertexColors: true } });
 
   // ---------- timber members ----------
   const batch = new BoxBatch({ tileLen: 1.0, planks: 4 });
@@ -130,8 +130,8 @@ export async function buildGleiwitzTower({ kit = createKit(), seed = 1935, groun
       const o = nrm.clone().multiplyScalar(legThick((z0 + z1) / 2) * 0.5 + 0.06);
       const a0 = legPt(ca, z0).add(o), b0 = legPt(cb, z0).add(o), a1 = legPt(ca, z1).add(o), b1 = legPt(cb, z1).add(o);
       const t = 0.1 + 0.05 * (1 - z0 / 110);
-      if (z0 >= 40) { batch.beam(a0, b1, t, 0.07, nrm); batch.beam(b0, a1, t, 0.07, nrm.clone().multiplyScalar(1)); } // upper shaft: full small X panels as in the photos
-      else if ((ri + (ca === 0 ? 1 : 0)) % 2 === 0) { batch.beam(a0, b1, t, 0.07, nrm); } else { batch.beam(b0, a1, t, 0.07, nrm); }
+      batch.beam(a0, b1, t, 0.07, nrm); batch.beam(b0, a1, t, 0.07, nrm.clone().multiplyScalar(1)); // full small X panels on EVERY quarter bay, upper and lower shaft (repair round 1: lower shaft was half-empty)
+      if (z0 < 40 && ri % 2 === 0) { const t2 = t * 0.8; const mA = a0.clone().lerp(b0, 0.5), mB = a1.clone().lerp(b1, 0.5); batch.beam(a0.clone().lerp(b0, 0.5), b1.clone().lerp(a1, 0.5), t2, 0.06, nrm); batch.beam(mA, mB, t2, 0.06, nrm); } // extra mid-panel strut in the lower shaft (reference is denser there)
     }
   }
 
@@ -192,7 +192,7 @@ export async function buildGleiwitzTower({ kit = createKit(), seed = 1935, groun
   const foot = new BoxBatch(); // used only for geometry; UVs replaced
   const footings = new THREE.Group(); footings.name = 'footings';
   for (const c of corners) {
-    const g = new THREE.BoxGeometry(3.4, 1.0, 3.4); planarUV(g, 1.2, ['x', 'z']);
+    const g = new THREE.BoxGeometry(3.4, 1.0, 3.4); boxUV(g, 1.2); // per-face metric UVs (planar x/z UVs stretched the side faces)
     const m = new THREE.Mesh(g, conc); const h = legHalf(0); m.position.set(c[0] * (h + 0.3), 0.15, c[1] * (h + 0.3)); m.castShadow = m.receiveShadow = true; footings.add(m);
   }
   root.add(footings);

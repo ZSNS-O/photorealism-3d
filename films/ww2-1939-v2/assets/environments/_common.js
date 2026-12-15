@@ -202,3 +202,30 @@ export function boxUV(geometry, tile = 1.0, offset = [0, 0]) {
   }
   geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geometry;
 }
+
+// Procedural cobble (Worley) albedo + normal, tileable; tile ~1.6 m (stones ~ 0.11 m).
+export function cobbleTextures(n = 1024, cells = 14, seed = 11) {
+  const r = mulberry32(seed); const pts = []; for (let j = 0; j < cells; j++) for (let i = 0; i < cells; i++) pts.push([(i + 0.15 + r() * 0.7) / cells, (j + 0.15 + r() * 0.7) / cells, r()]);
+  const h = new Float32Array(n * n), alb = new Uint8ClampedArray(n * n * 4);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const u = x / n, v = y / n; const ci = Math.floor(u * cells), cj = Math.floor(v * cells); let f1 = 9, f2 = 9, id = 0;
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const ii = (ci + di + cells) % cells, jj = (cj + dj + cells) % cells; const p = pts[jj * cells + ii]; const px = p[0] + (ci + di < 0 ? -1 : ci + di >= cells ? 1 : 0), py = p[1] + (cj + dj < 0 ? -1 : cj + dj >= cells ? 1 : 0);
+      const d = Math.hypot((u - px) * 1.0, (v - py) * 1.0) * cells; if (d < f1) { f2 = f1; f1 = d; id = p[2]; } else if (d < f2) f2 = d;
+    }
+    const e = Math.min(1, (f2 - f1) * 2.6); const dome = Math.sqrt(Math.max(0, 1 - f1 * f1 * 0.9)); const hh = Math.min(e, 1) * (0.6 + 0.4 * dome) * (0.85 + id * 0.15);
+    h[y * n + x] = hh; const tone = 0.62 + id * 0.35; const m = 0.5 + 0.5 * Math.min(1, e * 1.6);
+    const i4 = (y * n + x) * 4; alb[i4] = 138 * tone * m + 8; alb[i4 + 1] = 128 * tone * m + 8; alb[i4 + 2] = 112 * tone * m + 8; alb[i4 + 3] = 255;
+  }
+  const map = new THREE.DataTexture(new Uint8Array(alb.buffer), n, n, THREE.RGBAFormat); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.colorSpace = THREE.SRGBColorSpace; map.generateMipmaps = true; map.minFilter = THREE.LinearMipmapLinearFilter; map.anisotropy = 8; map.needsUpdate = true;
+  const normal = heightToNormalTexture(h, n, n, 4.5); normal.anisotropy = 8;
+  return { map, normal };
+}
+
+
+export function edgeAlphaTexture() { // soft, noisy fade from the road edge (opaque) outward (transparent): road-edge wear
+  const w = 256, h = 16; const c = makeCanvas(w, h); const x = c.getContext('2d'); const img = x.createImageData(w, h); const r = mulberry32(21);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const t = j / (h - 1); const n = (r() - 0.5) * 0.55 + (Math.sin(i * 0.21) * 0.12); const a = Math.max(0, Math.min(1, 1 - t * 1.25 + n * (0.4 + t))); const o = (j * w + i) * 4; img.data[o] = img.data[o + 1] = img.data[o + 2] = a * 255; img.data[o + 3] = 255; }
+  x.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+

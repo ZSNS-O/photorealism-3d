@@ -5,7 +5,7 @@
 // no CC0/PD Fraktur font is among the accepted assets. Signatures are abstract seeded strokes, not reproductions.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { createKit, mulberry32, DEFAULT_MODEL_BASE } from './_common.js';
+import { createKit, mulberry32, DEFAULT_MODEL_BASE, boxUV } from './_common.js';
 
 export const AGREEMENT_TEXT = {
   titleDe: ['Abkommen', 'zwischen Deutschland, dem Vereinigten Königreich, Frankreich und Italien,', 'getroffen in München, am 29. September 1938.'],
@@ -96,14 +96,42 @@ export function typesetAgreement(canvas, paperImage = null, seed = 1938) {
 
 async function loadGLTF(url) { return new Promise((res, rej) => new GLTFLoader().load(url, res, undefined, rej)); }
 
-export async function buildMunichDesk({ kit = createKit(), modelBase = DEFAULT_MODEL_BASE, lampLight = true, tableScale = 1.3665, seed = 1938, paperSize = [0.215, 0.305] } = {}) {
+export async function buildMunichDesk({ kit = createKit(), modelBase = DEFAULT_MODEL_BASE, lampLight = true, tableScale = 1.3665, lampScale = 0.6, seed = 1938, paperSize = [0.215, 0.305] } = {}) {
   const root = new THREE.Group(); root.name = 'munich_desk';
   const [tableG, lampG, statG] = await Promise.all([
     loadGLTF(`${modelBase}polyhaven-WoodenTable_01/WoodenTable_01_1k.gltf`), loadGLTF(`${modelBase}polyhaven-vintage_oil_lamp/vintage_oil_lamp_1k.gltf`), loadGLTF(`${modelBase}polyhaven-stationery_supplies/stationery_supplies_1k.gltf`)]);
   const enableShadows = (o) => o.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; if (c.material?.map) c.material.map.anisotropy = 4; } });
-  const table = tableG.scene; table.name = 'WoodenTable_01 (Poly Haven CC0)'; table.scale.setScalar(tableScale); table.updateMatrixWorld(true); enableShadows(table); root.add(table); // native model is 0.549 m high (measured); scaled x1.3665 to a 0.75 m working-desk height so it is consistent with the 0.8 m lamp
+  let table = tableG.scene; table.name = 'WoodenTable_01 (Poly Haven CC0)'; table.scale.setScalar(tableScale); table.updateMatrixWorld(true); enableShadows(table); root.add(table); // native model is 0.549 m high (measured); scaled x1.3665 to a 0.75 m working-desk height so it is consistent with the 0.8 m lamp
+  // R1: the 1k WoodenTable_01 maps are magnified x1.37 over the whole top (~2.4 mm/texel, soft + contour banding at 0.3-0.55 m). Re-texture the
+  // desk with the tileable CC0 wood_table_worn set on metric box-projected UVs (1.2 m tile on a 1k map = 1.2 mm/texel, no banding).
+  const woodMat = await kit.pbr('wood_table_worn', { color: 0xd9cdbd, roughness: 1, normalScale: 0.8, extra: { side: THREE.DoubleSide } });
+  const tileM = kit.tile('wood_table_worn');
+  const newTable = new THREE.Group(); const tableMeshes = []; table.traverse((c) => { if (c.isMesh) tableMeshes.push(c); });
+  for (const m of tableMeshes) {
+    const g = m.geometry.clone(); g.applyMatrix4(m.matrixWorld); if (!g.attributes.normal) g.computeVertexNormals(); boxUV(g, tileM);
+    const nm = new THREE.Mesh(g, woodMat); nm.name = m.name + '_r1wood'; nm.castShadow = nm.receiveShadow = true; m.parent.remove(m); newTable.add(nm);
+  }
+  root.remove(table); newTable.name = 'WoodenTable_01 geometry (Poly Haven CC0) + wood_table_worn re-texture'; root.add(newTable); table = newTable;
+  root.userData.tableDetail = { texture_set: 'wood_table_worn', tile_m: tileM, texel_mm: +(tileM / 1024 * 1000).toFixed(2) };
   const tb = new THREE.Box3().setFromObject(table); const topY = tb.max.y; // desk top height
   const lamp = lampG.scene; lamp.name = 'vintage_oil_lamp (Poly Haven CC0)'; enableShadows(lamp); root.add(lamp);
+  // R1: native lamp is 0.80 m tall (a porcelain table lamp ~0.8 m next to a 0.30 m sheet): scale to 0.48 m (lampScale 0.6) = a plausible desk oil lamp.
+  lamp.scale.setScalar(lampScale); lamp.updateMatrixWorld(true);
+  // R1: chimney glass was an opaque dark glossy rod with no visible flame. Make it clear, faintly smoked glass (transmissive-looking alpha blend,
+  // no depth write, fresnel-ish spec from env map) and the flame an additive emissive card so it reads inside the glass.
+  let flameMesh = null;
+  lamp.traverse((c) => {
+    if (!c.isMesh) return; const n = (c.material?.name || c.name || '').toLowerCase();
+    if (n.includes('glass')) {
+      c.material = new THREE.MeshPhysicalMaterial({ color: 0xdfe6e2, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.2, ior: 1.5, specularIntensity: 1 });
+      c.material.name = 'lamp_glass_clear_r1'; c.castShadow = false; c.renderOrder = 3;
+    } else if (n.includes('flame')) {
+      flameMesh = c; const old = c.material;
+      c.material = new THREE.MeshBasicMaterial({ map: old.emissiveMap || old.map || null, color: 0xffc070, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false });
+      c.material.name = 'lamp_flame_r1'; c.castShadow = false; c.receiveShadow = false; c.renderOrder = 2;
+    }
+  });
+  const flameBox = flameMesh ? new THREE.Box3().setFromObject(flameMesh) : null;
   const stat = statG.scene; stat.name = 'stationery_supplies (Poly Haven CC0)'; enableShadows(stat); root.add(stat);
   // placement on the desk top (table centre assumed at origin by the asset; verified from the bounding box)
   const tc = tb.getCenter(new THREE.Vector3());
@@ -132,7 +160,7 @@ export async function buildMunichDesk({ kit = createKit(), modelBase = DEFAULT_M
   sheet.userData.paperSize = paperSize; sheet.userData.canvas = canvas;
 
   // lamp flame light (warm) + night hook
-  const flamePos = new THREE.Vector3(lamp.position.x, topY + 0.52, lamp.position.z);
+  const flamePos = flameBox ? new THREE.Vector3(lamp.position.x, topY + (flameBox.min.y + flameBox.max.y) / 2 - 0, lamp.position.z) : new THREE.Vector3(lamp.position.x, topY + 0.52 * lampScale / 0.6, lamp.position.z);
   const lampL = new THREE.PointLight(0xffb15a, lampLight ? 1.3 : 0, 5, 2); lampL.position.copy(flamePos); lampL.castShadow = false; root.add(lampL);
   root.userData.setNight = (f) => { lampL.intensity = 4 * f + (lampLight ? 1.3 : 0) * (1 - f); };
   root.userData.parts = { table, lamp, stationery: stat, sheet, lampLight: lampL };

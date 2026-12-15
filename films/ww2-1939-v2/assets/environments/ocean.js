@@ -8,6 +8,10 @@ import * as THREE from 'three';
 import { createKit, mulberry32, periodicNoise, heightToNormalTexture } from './_common.js';
 
 const G = 9.81;
+// R1 presets. open_sea = the original Baltic-dawn state (Hs 1.2 m). calm_harbour = ledger S05 (sheltered harbour, Hs 0.2-0.4 m, little foam:
+// whitecaps need steep crests, which a 0.3 m sea does not have; foamAmount 0.3-0.5 keeps only faint wind-lanes/crest lace).
+export const OCEAN_PRESETS = { open_sea: { hs: 1.2, foamAmount: 1.0, detail: 1.0 }, calm_harbour: { hs: 0.3, foamAmount: 0.4, detail: 0.4 } };
+export const HARBOUR_S05 = OCEAN_PRESETS.calm_harbour;
 export function gerstnerSpec({ hs = 0.9, wind = [1, 0.3], seed = 1939 } = {}) {
   const r = mulberry32(seed); const w0 = Math.atan2(wind[1], wind[0]);
   const lambdas = [46, 29, 18, 11, 6.4, 3.3]; const share = [0.36, 0.28, 0.18, 0.1, 0.06, 0.02];
@@ -37,7 +41,9 @@ function polarDisc({ radius = 4000, inner = 90, nA = 256, step0 = 0.9 }) {
   return g;
 }
 
-export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, wind = [1, 0.3], radius = 4000, foamAmount = 1.0, deepColor = 0x0b1a1c, shallowColor = 0x1d3b38 } = {}) {
+export async function buildOcean({ kit = createKit(), seed = 1939, preset = null, hs: hsIn, wind = [1, 0.3], radius = 4000, foamAmount: foamIn, deepColor = 0x0b1a1c, shallowColor = 0x1d3b38 } = {}) {
+  const P = OCEAN_PRESETS[preset || 'open_sea']; if (!P) throw new Error('unknown ocean preset ' + preset);
+  const hs = hsIn ?? P.hs, foamAmount = foamIn ?? P.foamAmount, detailAmt = P.detail;
   const waves = gerstnerSpec({ hs, wind, seed });
   // ---- procedural detail normals generated in code ----
   const mk = (n, s, oct, base, strength) => { const h = periodicNoise(n, n, s, oct, 0.55, base); return heightToNormalTexture(h, n, n, strength); };
@@ -52,7 +58,7 @@ export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, win
   const U = {
     uTime: { value: 0 }, uWaves: { value: waves.map((w) => new THREE.Vector4(w.dir[0], w.dir[1], w.k, w.a)) }, uWaveP: { value: waves.map((w) => new THREE.Vector3(w.q, w.w, w.phi)) },
     uDetailA: { value: detailA }, uDetailB: { value: detailB }, uFoamCol: { value: foamCol }, uFoamOp: { value: foamOp }, uFoamNor: { value: foamNor },
-    uDeep: { value: new THREE.Color(deepColor) }, uShallow: { value: new THREE.Color(shallowColor) }, uFoamAmt: { value: foamAmount }, uWind: { value: new THREE.Vector2(wind[0], wind[1]).normalize() }
+    uDeep: { value: new THREE.Color(deepColor) }, uShallow: { value: new THREE.Color(shallowColor) }, uFoamAmt: { value: foamAmount }, uWind: { value: new THREE.Vector2(wind[0], wind[1]).normalize() }, uFoamDim: { value: 1.0 }, uDetail: { value: detailAmt }
   };
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
@@ -75,7 +81,7 @@ export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, win
           d.x += p.x * w.w * w.x * c; d.z += p.x * w.w * w.y * c; d.y += w.w * s; }
         transformed += d; vH = d.y; vOW = P0 + vec3(d.x, 0.0, d.z); }`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      uniform float uTime; uniform sampler2D uDetailA, uDetailB, uFoamCol, uFoamOp, uFoamNor; uniform vec3 uDeep, uShallow; uniform float uFoamAmt; uniform vec2 uWind;
+      uniform float uTime; uniform sampler2D uDetailA, uDetailB, uFoamCol, uFoamOp, uFoamNor; uniform vec3 uDeep, uShallow; uniform float uFoamAmt; uniform vec2 uWind; uniform float uFoamDim; uniform float uDetail;
       varying vec3 vOW; varying float vJac; varying float vH; float gFoam;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       {
@@ -85,7 +91,7 @@ export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, win
         float lace = texture2D(uFoamOp, fuv).r * 0.65 + texture2D(uFoamOp, fuv2).r * 0.55;
         float cover = smoothstep(0.935, 0.86, vJac) * uFoamAmt; float crest = smoothstep(0.35, 0.8, vH) * 0.3 * uFoamAmt;
         gFoam = clamp((cover + crest) * (0.35 + lace), 0.0, 1.0); vec3 fcol = texture2D(uFoamCol, fuv).rgb * 0.85 + 0.1;
-        diffuseColor.rgb = mix(water, fcol * vec3(0.9, 0.93, 0.92), gFoam);
+        diffuseColor.rgb = mix(water, fcol * vec3(0.9, 0.93, 0.92) * uFoamDim, gFoam);
       }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       roughnessFactor = mix(roughnessFactor, 0.55, gFoam);`)
@@ -96,7 +102,7 @@ export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, win
         vec3 nA = texture2D(uDetailA, uA).xyz * 2.0 - 1.0; vec3 nB = texture2D(uDetailB, uB).xyz * 2.0 - 1.0;
         vec3 nF = texture2D(uFoamNor, vOW.xz * 0.19).xyz * 2.0 - 1.0;
         float dist = length(vViewPosition); float fade = 1.0 / (1.0 + dist / 220.0); // detail normals fade with distance (no shimmering at the horizon)
-        vec3 mapN = vec3((nA.xy * 0.55 + nB.xy * 0.75) * fade + nF.xy * 0.5 * gFoam, 1.0); mapN = normalize(mapN);
+        vec3 mapN = vec3((nA.xy * 0.55 + nB.xy * 0.75) * fade * uDetail + nF.xy * 0.5 * gFoam, 1.0); mapN = normalize(mapN);
         normal = normalize(tbn * mapN);
       }
       #endif`);
@@ -107,9 +113,11 @@ export async function buildOcean({ kit = createKit(), seed = 1939, hs = 1.2, win
   root.userData.waves = waves;
   root.userData.update = (t) => { U.uTime.value = t; };
   root.userData.follow = (camera) => { const p = camera.getWorldPosition(new THREE.Vector3()); mesh.position.set(Math.round(p.x), 0, Math.round(p.z)); };
+  // R1: foam albedo follows the sky: pass the sky luminance relative to the neutral daylight rig (1.0). Twilight (sun about -2.5 deg, exposure 3.0) is roughly 0.2-0.35.
+  root.userData.setSkyLuminance = (l) => { U.uFoamDim.value = Math.min(1, Math.max(0.12, l)); };
   root.userData.heightAt = (x, z, t) => oceanHeight(waves, x, z, t);
   root.userData.uniforms = U;
-  root.userData.info = { waves: waves.map((w) => ({ lambda_m: +w.L.toFixed(1), amp_m: +w.a.toFixed(3), period_s: +(2 * Math.PI / w.w).toFixed(2), dir_deg: +(Math.atan2(w.dir[1], w.dir[0]) * 180 / Math.PI).toFixed(0), Q: +w.q.toFixed(2) })), hs_target_m: hs, triangles: geo.index.count / 3, radius_m: radius };
+  root.userData.info = { waves: waves.map((w) => ({ lambda_m: +w.L.toFixed(1), amp_m: +w.a.toFixed(3), period_s: +(2 * Math.PI / w.w).toFixed(2), dir_deg: +(Math.atan2(w.dir[1], w.dir[0]) * 180 / Math.PI).toFixed(0), Q: +w.q.toFixed(2) })), hs_target_m: hs, preset: preset || 'open_sea', foam_amount: foamAmount, triangles: geo.index.count / 3, radius_m: radius };
   return root;
 }
 export default buildOcean;

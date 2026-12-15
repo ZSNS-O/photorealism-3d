@@ -47,14 +47,19 @@ async function getAsset(key) {
 }
 
 async function renderShot(name, opts = {}) {
-  const tw = name.endsWith('__tw'); const s = SHOTS[tw ? name.slice(0, -4) : name]; if (!s) throw new Error('no shot ' + name);
+  const tw = name.endsWith('__tw') || SHOTS[name.endsWith('__tw') ? name.slice(0, -4) : name]?.night; const s = SHOTS[name.endsWith('__tw') ? name.slice(0, -4) : name]; if (!s) throw new Error('no shot ' + name);
   renderer.toneMappingExposure = tw ? TW_EXPOSURE : EXPOSURE;
   const W = s.w || 1280, H = s.h || 720; renderer.setSize(W, H);
   const scene = new THREE.Scene(); const envT = tw ? twilightEnv() : pmremTarget; scene.environment = envT.texture; scene.environmentIntensity = tw ? 1.0 : (s.envIntensity ?? 1.0);
+  if (s.envYaw !== undefined) { scene.environmentRotation.y = s.envYaw; scene.backgroundRotation.y = s.envYaw; }
+  if (s.fog) scene.fog = new THREE.Fog(s.fog.color, s.fog.near, s.fog.far);
+  if (s.exposure) renderer.toneMappingExposure = s.exposure;
   scene.background = envT.texture; scene.backgroundBlurriness = tw ? 0.25 : (s.bgBlur ?? 0.15); scene.backgroundIntensity = 1.0;
+  if (s.night) { scene.environmentIntensity = s.nightEnv ?? 0.35; scene.backgroundIntensity = 0.5; }
   // twilight: no hard sun; a very weak, cool, wide-penumbra fill from the east horizon (no long shadows: shadow map kept coarse + very soft)
-  const sun = new THREE.DirectionalLight(tw ? 0xa8bcdc : 0xfff0dc, tw ? 0.35 : RIG.sunIntensity); // identical key light for all heroes
-  sun.position.copy(new THREE.Vector3(...(tw ? [-0.2, 0.85, 0.3] : RIG.sunDir)).multiplyScalar(RIG.sunDist)); sun.castShadow = !tw;
+  const night = !!s.night;
+  const sun = new THREE.DirectionalLight(night ? 0xb4c4ff : tw ? 0xa8bcdc : 0xfff0dc, night ? s.moon ?? 1.2 : tw ? 0.35 : RIG.sunIntensity); // identical key light for all heroes
+  sun.position.copy(new THREE.Vector3(...(night ? [0.6, 0.55, -0.5] : tw ? [-0.2, 0.85, 0.3] : RIG.sunDir)).multiplyScalar(RIG.sunDist)); sun.castShadow = !tw || night;
   sun.shadow.mapSize.set(s.shadowMap || 2048, s.shadowMap || 2048); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.05;
   const sb = s.shadowBox || { r: 60, h: 0 }; Object.assign(sun.shadow.camera, { left: -sb.r, right: sb.r, top: sb.r, bottom: -sb.r, near: 1, far: 800 });
   sun.target.position.set(...(sb.center || [0, 0, 0])); sun.position.add(sun.target.position); sun.shadow.camera.updateProjectionMatrix();
