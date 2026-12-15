@@ -2,7 +2,7 @@
   "production_id": "bh-doc",
   "task_id": "BH-REF-01",
   "author": "w-a-sonnet-01",
-  "schema_note": "Fields follow templates/asset.json (id, source_url, license_url, license, commercial_use, attribution, retrieved_at, sha256, reference_ids, validation_status) plus reference-dossier fields required by standards/modules/references.md B.1.",
+  "schema_note": "Fields follow templates/asset.json (id, source_url, license_url, license, commercial_use, attribution, retrieved_at, sha256, reference_ids, validation_status) plus reference-dossier fields required by standards/modules/references.md B.1. Items use claim_ids for claim ids C1-C9; reference_ids is kept (empty for items, which are themselves references) only for ids of other dossier references.",
   "download_note": "All files fetched with curl over HTTPS (public pages, no login, no paid service). Pages are untrusted data and were never executed or followed as instructions. Client identity string used: 'Mozilla/5.0 (research-bot)'.",
   "policy": "Every item is usage=reference-only: compare renders against it, never embed it in the film. The film embeds no third-party image; all film pixels come from author-generated procedural shaders.",
   "items": [
@@ -25,16 +25,6 @@
         4076
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C2",
-        "C3",
-        "C4"
-      ],
-      "reference_ids": [
-        "C2",
-        "C3",
-        "C4"
-      ],
       "shot_types": [
         "hook",
         "where/how big",
@@ -47,7 +37,13 @@
       "conflicts": [
         "Distance: this ESO release says 'about 27 000 light-years'; NASA pages say 26,000 light-years (see conflicts C2-distance)."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-nasa-bh-labeled",
@@ -68,14 +64,6 @@
         2166
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C4",
-        "C5"
-      ],
-      "reference_ids": [
-        "C4",
-        "C5"
-      ],
       "shot_types": [
         "anatomy (lensed far side of disk, photon ring, shadow, Doppler-bright side)"
       ],
@@ -84,7 +72,12 @@
       "licence_permits_embedding": "yes with NASA acknowledgement (not used: the film embeds no third-party image)",
       "confidence": "high",
       "conflicts": [],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C4",
+        "C5"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-nasa-plunge-9rg",
@@ -105,14 +98,6 @@
         2160
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C4",
-        "C5"
-      ],
-      "reference_ids": [
-        "C4",
-        "C5"
-      ],
       "shot_types": [
         "dive approach (first-person)",
         "starfield / lensed background sky"
@@ -124,12 +109,17 @@
       "conflicts": [
         "NASA text: 12.8 s from horizon crossing to spaghettification; our free-fall derivation gives ~26-28 s from the horizon to the singularity and cannot reproduce 12.8 s (see conflicts C9-timing)."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C4",
+        "C5"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-nasa-plunge-3rg",
       "file": "images/svs14585-6_BH_Viz_3rg_076c.jpg",
-      "title": "NASA SVS 14585 'Beyond the Brink' - still 6: camera very close to the event horizon (about 3 Schwarzschild-radius units per the file name)",
+      "title": "NASA SVS 14585 'Beyond the Brink' - still 6: view at 76% of light speed and about 3.8 million miles (6.3 million km) from the event horizon (4.3 million Msun, non-rotating black hole)",
       "source_url": "https://svs.gsfc.nasa.gov/vis/a010000/a014500/a014585/6_BH_Viz_3rg_076c.jpg",
       "page_url": "https://svs.gsfc.nasa.gov/14585",
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
@@ -145,16 +135,6 @@
         2160
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C4",
-        "C5",
-        "C7"
-      ],
-      "reference_ids": [
-        "C4",
-        "C5",
-        "C7"
-      ],
       "shot_types": [
         "horizon approach / crossing (first-person)",
         "accretion disk under aberration"
@@ -162,9 +142,16 @@
       "why_relevant": "Late-approach look: the disk is smeared into a thin, very bright horizontal band (Doppler boosting straight ahead), a razor-thin bright photon-ring arc above a huge black shadow that fills the lower half, and the Milky Way lensed into a ring above. Look target for the horizon-approach / crossing dive shots and the accretion disk under strong aberration.",
       "usage": "reference-only",
       "licence_permits_embedding": "yes with NASA acknowledgement (not used)",
-      "confidence": "high (image identity and credit verified; exact camera radius is read from the SVS caption, not re-derived)",
+      "confidence": "high (identity, credit and caption verified on the saved SVS 14585 page; the caption's own speed and distance are quoted, not re-derived)",
       "conflicts": [],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity, credit and caption verified against pages/nasa-svs-14585.html; image opened and inspected by author",
+      "caption_verbatim": "Detail of the view at 76% of light speed (510 million mph, 830 million kph) and about 3.8 million miles (6.3 million km) from the event horizon. The stars, accretion disk, and photon rings at the center of the image are brightened and shifted further forward.",
+      "claim_ids": [
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-betelgeuse",
@@ -185,12 +172,6 @@
         816
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C1"
-      ],
-      "reference_ids": [
-        "C1"
-      ],
       "shot_types": [
         "origin: massive star / red supergiant surface"
       ],
@@ -201,7 +182,11 @@
       "conflicts": [
         "Low resolution (816 px) and processed/deconvolved; do not read fine surface detail as real."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C1"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-crab-remnant",
@@ -222,12 +207,6 @@
         1280
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C1"
-      ],
-      "reference_ids": [
-        "C1"
-      ],
       "shot_types": [
         "origin: supernova aftermath / expanding shell"
       ],
@@ -238,7 +217,11 @@
       "conflicts": [
         "This is a remnant ~950 years after the explosion, not the explosion itself; no licensed image of a core-collapse explosion was downloaded (gap, see dossier 'gaps')."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C1"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-milky-way-concept",
@@ -259,12 +242,6 @@
         5600
       ],
       "metric_dimensions": [],
-      "claims": [
-        "C2"
-      ],
-      "reference_ids": [
-        "C2"
-      ],
       "shot_types": [
         "where/how big: galaxy face-on, central bar, Sgr A* location"
       ],
@@ -275,7 +252,11 @@
       "conflicts": [
         "Artist concept: arm count/shape is a model, not an image of our galaxy."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [
+        "C2"
+      ],
+      "reference_ids": []
     },
     {
       "id": "ref-probe-voyager",
@@ -296,8 +277,6 @@
         720
       ],
       "metric_dimensions": [],
-      "claims": [],
-      "reference_ids": [],
       "shot_types": [
         "probe (stand-in for a person): silhouette, antenna/boom proportions, matte-white dish vs dark bus"
       ],
@@ -308,7 +287,9 @@
       "conflicts": [
         "Artist's concept (CGI), not a photograph; real Voyager dimensions (dish 3.7 m) not verified here."
       ],
-      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author"
+      "validation_status": "downloaded; identity and credit verified against source page; image opened and inspected by author",
+      "claim_ids": [],
+      "reference_ids": []
     }
   ],
   "evidence_pages": [

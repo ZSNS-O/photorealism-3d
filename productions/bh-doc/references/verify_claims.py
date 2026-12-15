@@ -29,6 +29,10 @@ for it in dos["items"] + dos["evidence_pages"]:
         continue
     if sha(p) != it["sha256"]: fail.append("sha mismatch " + it["file"])
     if it.get("usage", "").startswith("reference-only") is False and "usage" in it: fail.append("usage " + it["id"])
+    for cid_ in it.get("claim_ids", []):
+        if not re.fullmatch(r"C[1-9]", cid_): fail.append("bad claim id %s in %s" % (cid_, it["id"]))
+    for rid in it.get("reference_ids", []):
+        if rid not in {i["id"] for i in dos["items"]}: fail.append("bad reference id %s in %s" % (rid, it["id"]))
 cl = json.load(open(os.path.join(PROD, "claims.json")))
 n = 0
 for cid, c in cl["claims"].items():
@@ -39,6 +43,10 @@ for cid, c in cl["claims"].items():
         if not os.path.exists(p): print("SKIP (file untracked/absent):", cid, e["file"]); continue
         if html.unescape(e["verbatim_quote"]) not in text(p): fail.append(f"{cid}: quote not found in {e['file']}: {e['verbatim_quote'][:60]}")
         else: n += 1
+    for e in c.get("conflicting_or_rejected", []):      # must exist on the page but never count as support
+        p = os.path.join(PROD, e["file"])
+        if os.path.exists(p) and html.unescape(e["verbatim_quote"]) not in text(p): fail.append(f"{cid}: rejected quote not found in {e['file']}")
+        if any(e["verbatim_quote"] == s_["verbatim_quote"] for s_ in c.get("evidence", [])): fail.append(cid + " rejected quote also listed as evidence")
     for lr in c.get("look_references", []):
         if not os.path.exists(os.path.join(PROD, lr)): fail.append(cid + " missing look ref " + lr)
 out = subprocess.run([sys.executable, "-I", os.path.join(BASE, "derive_claims.py")], capture_output=True, text=True, check=True).stdout

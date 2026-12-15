@@ -327,11 +327,6 @@
           "file": "references/pages/nasa-faq-black-holes.html",
           "dossier_id": "pg-nasa-faq",
           "verbatim_quote": "inside the event horizon, t is actually a *spatial* direction, and the future corresponds instead to decreasing r."
-        },
-        {
-          "file": "references/pages/nasa-beyond-the-brink.html",
-          "dossier_id": "pg-nasa-beyond-brink",
-          "verbatim_quote": "Once the camera crosses the horizon, its destruction by spaghettification is just 12.8 seconds away"
         }
       ],
       "look_references": [
@@ -342,6 +337,14 @@
         "Non-rotating black hole assumed; Sgr A* spin changes the interior (Kerr) and the singularity structure, but not the 'tens of seconds' scale.",
         "Tidal forces would end a real traveller's life before the singularity (NASA: ~128,000 km from singularity); the narration speaks of the fall's duration, not survival.",
         "The singularity is where known physics fails (NASA: 'laws of physics as we know them cease to operate'), a point to state with humility."
+      ],
+      "conflicting_or_rejected": [
+        {
+          "file": "references/pages/nasa-beyond-the-brink.html",
+          "dossier_id": "pg-nasa-beyond-brink",
+          "verbatim_quote": "Once the camera crosses the horizon, its destruction by spaghettification is just 12.8 seconds away",
+          "reason_rejected": "Decision D2: the 12.8 s figure is not used. It could not be reproduced by free-fall derivation (~28 s from the horizon to 128,000 km from the singularity for 4.3e6 Msun); see dossier conflict C9-timing. Listed only so editors do not reintroduce it."
+        }
       ]
     }
   }
