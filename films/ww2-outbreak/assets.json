@@ -1,0 +1,14 @@
+{
+ "assets": [
+  {"id": "europe-map", "file": "data/europe-1938.json", "reference": "historical-basemaps world_1930 + world_1938 (https://github.com/aourednik/historical-basemaps)",
+   "license": "GPL-3.0 (data/LICENSE-historical-basemaps-GPL-3.0.txt)", "rights_verified": true, "geometry": "final",
+   "notes": "Simplified (0.03 deg). Hand-corrected in tools/prep_map.py: Upper Silesia 1922 border (Gleiwitz German), Bratislava, Sudetenland, Moravia/Slovakia split, Carpatho-Ukraine, Memel, partition lines. Corrections are approximate."},
+  {"id": "gleiwitz-tower", "file": "scene/vignettes.js", "reference": "https://en.wikipedia.org/wiki/Gliwice_Radio_Tower", "license": "original procedural geometry", "rights_verified": true, "geometry": "proxy",
+   "notes": "Siberian larch lattice tower, ~111-112 m (completed 1935), modelled with a tapering square section; proportions approximate."},
+  {"id": "schleswig-holstein", "file": "scene/vignettes.js", "reference": "https://en.wikipedia.org/wiki/SMS_Schleswig-Holstein", "license": "original procedural geometry", "rights_verified": true, "geometry": "proxy",
+   "notes": "Stylised pre-dreadnought silhouette, ~127 m; superstructure, funnels and turret layout are not measured."},
+  {"id": "wireless-set", "file": "scene/vignettes.js", "reference": "generic 1930s cathedral-style cabinet radio", "license": "original procedural geometry", "rights_verified": true, "geometry": "proxy"},
+  {"id": "narration", "file": "audio/line_*.wav", "reference": "narration.json", "license": "Kokoro-82M Apache-2.0, kokoro-onnx MIT", "rights_verified": true, "geometry": "n/a"},
+  {"id": "score", "file": "score.py", "reference": "procedural synthesis, no samples", "license": "original", "rights_verified": true, "geometry": "n/a"}
+ ]
+}
