@@ -1,0 +1,25 @@
+{
+  "hdris": {"satara_night_no_lamps": "1k", "moonless_golf": "1k", "cobblestone_street_night":"1k"},
+  "textures": {"asphalt_02": "2k", "asphalt_04":"2k", "concrete_pavement_02": "2k", "concrete_pavers_02":"2k", "road_damaged_clean":"2k"},
+  "models": {
+    "modular_urban_apartments_facade": "2k",
+    "modular_factory_facade": "2k",
+    "modular_fire_escape": "1k",
+    "covered_car": "2k",
+    "modular_electricity_poles": "1k",
+    "modular_electric_cables": "1k",
+    "korean_public_payphone_01": "1k",
+    "utility_box_01": "1k",
+    "trashbag": "1k",
+    "metal_trash_can": "1k",
+    "cardboard_box_01": "1k",
+    "exterior_aircon_unit": "1k",
+    "rollershutter_door": "1k",
+    "water_manhole_cover": "1k",
+    "security_light": "1k",
+    "industrial_wall_lamp": "1k",
+    "tree_small_02": "1k",
+    "street_lamp_01": "1k",
+    "fire_hydrant": "1k"
+  }
+}
